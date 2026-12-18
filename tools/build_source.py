@@ -194,7 +194,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     <p>{intro}</p>
     {'<p class="hint">Pick one version. Only enable one at a time.</p>' if len(m["links"]) > 1 else ''}
     <div class="btns">{btns}</div>
-    <p class="small">No DMM? Manual download: {zips}</p>
+    <p class="small">Buttons do nothing? Download {zips} and drag the file onto the DMM window.</p>
   </div>
 </section>""")
     # Browser tools hosted next to the source (folders under docs/ that this script never rewrites).
@@ -245,7 +245,7 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
 <div class="steps">
   <strong>How to install</strong>
   <ol>
-    <li>Get <a href="https://deadlockmods.app/">Deadlock Mod Manager</a> and open it once.</li>
+    <li>Get <a href="https://deadlockmods.app/">Deadlock Mod Manager</a> and open it once. The buttons need DMM 2.4 or newer. Until 2.4 is out, switch DMM to the Nightly channel: <b>Settings &gt; Application &gt; Update Channel &gt; Nightly</b>, then restart DMM.</li>
     <li>Add the mod source (one time only, updates then come in by themselves):<br><a class="btn primary" href="{e(add_link)}">Add {e(cfg['name'])} to DMM</a><br>Your browser asks to open Deadlock Mod Manager; allow it, then press <b>Add</b> in DMM.</li>
     <li>Click an <b>Install</b> button below. DMM downloads and installs it.</li>
   </ol>
