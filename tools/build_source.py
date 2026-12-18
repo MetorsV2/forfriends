@@ -580,7 +580,8 @@ h3 {{ font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }}
 .card.special {{ border: 2px solid #ff7417; box-shadow: 0 0 0 4px #2a0a03, 0 0 28px rgba(255, 116, 23, .35); }}
 .hero-media {{ position: relative; }}
 .hero-media video {{ display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }}
-.hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,.6); padding: 2px 8px; border-radius: 6px; }}
+.hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #effff1; background: rgba(18, 60, 26, .55); padding: 2px 8px; border-radius: 6px;
+  border: 1px solid #5dff7a; box-shadow: 0 0 8px rgba(93, 255, 122, .6), inset 0 0 6px rgba(93, 255, 122, .35); text-shadow: 0 0 4px rgba(93, 255, 122, .6); }}
 {special_css}
 .sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
 .small {{ font-size: 13px; color: #aaa; }}
