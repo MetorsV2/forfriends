@@ -48,6 +48,123 @@ def write_json(path, data):
 
 
 
+SPECIAL_CSS = """
+.card.special { border: 2px solid #ff7417; box-shadow: 0 0 0 4px #2a0a03, 0 0 28px rgba(255, 116, 23, .35); }
+.card.special .btn.primary { background: #ff7417; border-color: #ffc93a; color: #2a0a03; }
+.card.special-rin { border: 2px solid transparent;
+  background: linear-gradient(#161214, #161214) padding-box, linear-gradient(90deg, #3aa0ff, #1d6bff 46%, #0e2a17 50%, #39ff7a) border-box;
+  box-shadow: -14px 0 30px -10px rgba(58, 160, 255, .5), 14px 0 30px -10px rgba(57, 255, 122, .45); }
+.card.special-rin .btn.primary { background: linear-gradient(90deg, #1d6bff, #0f8a48); border-color: #6fd0ff; color: #fff; }
+.card.special-blackflash { border: 2px solid #b3122a; box-shadow: 0 0 0 4px #050505, 0 0 26px rgba(200, 20, 45, .35); }
+.card.special-blackflash .btn.primary { background: #0a0a0a; border-color: #e0303f; color: #fff; box-shadow: 0 0 10px rgba(224, 48, 63, .4); }
+.card h2.st { margin: 10px 0 0; text-align: center; font: 400 clamp(48px, 11vw, 92px)/1.05 "StTitle", Impact, sans-serif; letter-spacing: .06em; }
+.st-word { position: relative; display: inline-block; }
+.st-ver { margin: 0 0 6px; text-align: center; }
+/* Kunigami: orange name, slow glow pulse */
+.ember { color: #ffb066; animation: kpulse 3.2s ease-in-out infinite; }
+@keyframes kpulse {
+  0%, 100% { text-shadow: 0 0 4px rgba(255, 140, 40, .55), 0 0 14px rgba(255, 110, 20, .30); }
+  50% { text-shadow: 0 0 8px rgba(255, 160, 60, .95), 0 0 26px rgba(255, 116, 23, .75), 0 0 52px rgba(255, 90, 10, .45); }
+}
+/* Rin: left half flowing water, right half black + green Destroyer (clean diagonal split) */
+.st-rin .st-word { padding: 0 .1em; }
+.rin-glow, .rin-water { display: block; clip-path: polygon(-40% -50%, 65% -50%, 37% 150%, -40% 150%); }
+.rin-glow { color: #2f8cff; animation: wpulse 3.2s ease-in-out infinite; }
+.rin-water { position: absolute; inset: 0; padding: 0 .1em; color: transparent;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='40'><rect width='160' height='40' fill='%23125fd0'/><path d='M0 8 Q20 2 40 8 T80 8 T120 8 T160 8 V20 H0Z' fill='%232f8cff'/><path d='M0 22 Q20 16 40 22 T80 22 T120 22 T160 22 V30 H0Z' fill='%230b4fb3'/><path d='M0 10 Q20 4 40 10 T80 10 T120 10 T160 10' stroke='%23d4f2ff' stroke-width='2' fill='none' opacity='.8'/><path d='M0 31 Q20 26 40 31 T80 31 T120 31 T160 31' stroke='%238fd3ff' stroke-width='1.5' fill='none' opacity='.6'/></svg>") 0 0 / 0.9em 0.45em repeat, #125fd0; -webkit-background-clip: text; background-clip: text;
+  animation: rinflow 2.4s linear infinite; }
+@keyframes rinflow { from { background-position: 0 0; } to { background-position: 0.9em 0; } }
+@keyframes wpulse {
+  0%, 100% { text-shadow: 0 0 4px rgba(58, 160, 255, .5), 0 0 14px rgba(30, 120, 255, .3); }
+  50% { text-shadow: 0 0 8px rgba(120, 200, 255, .95), 0 0 26px rgba(58, 160, 255, .7), 0 0 36px rgba(20, 90, 220, .4); }
+}
+.rin-destroyer { position: absolute; inset: 0; padding: 0 .1em; color: #040704; -webkit-text-stroke: .018em #39ff7a;
+  clip-path: polygon(65% -50%, 140% -50%, 140% 150%, 37% 150%);
+  animation: dpulse 3.2s ease-in-out infinite; }
+@keyframes dpulse {
+  0%, 100% { text-shadow: 0 0 4px rgba(57, 255, 122, .45), 0 0 14px rgba(20, 200, 80, .25); }
+  50% { text-shadow: 0 0 8px rgba(90, 255, 140, .9), 0 0 26px rgba(57, 255, 122, .65), 0 0 36px rgba(10, 160, 60, .35); }
+}
+/* Black Flash: black name, red rim, black lightning strikes */
+.bf-text { color: #070707; -webkit-text-stroke: .018em #d4102a; animation: bfglow 3.6s infinite; }
+@keyframes bfglow {
+  0%, 15%, 32%, 65%, 82%, 100% { text-shadow: 0 0 6px rgba(212, 16, 42, .45), 0 0 18px rgba(212, 16, 42, .2); }
+  17%, 67% { text-shadow: 0 0 10px rgba(255, 40, 60, 1), 0 0 34px rgba(212, 16, 42, .8), 0 0 48px rgba(150, 0, 20, .5); }
+}
+.bf-bolts { position: absolute; left: -6%; top: -12%; width: 112%; height: 124%; overflow: visible; pointer-events: none;
+  opacity: 0; animation: bflash 3.6s infinite; }
+.bf-bolts.b { animation-delay: 1.8s; }
+.bf-bolts path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: miter; stroke-linecap: round; }
+.bf-bolts .h { stroke: #ff2140; stroke-width: 14; opacity: .2; }
+.bf-bolts .g { stroke: #ff3a52; stroke-width: 7.5; opacity: .6; }
+.bf-bolts .k { stroke: #000; stroke-width: 4; }
+.bf-bolts .h.br { stroke-width: 9; }
+.bf-bolts .g.br { stroke-width: 4.5; }
+.bf-bolts .k.br { stroke-width: 2.2; }
+@keyframes bflash { 0%, 15% { opacity: 0; } 16% { opacity: 1; } 19% { opacity: .25; } 21% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ember, .rin-glow, .rin-water, .rin-destroyer, .bf-text, .bf-bolts { animation: none; }
+  .bf-bolts.a { opacity: 1; }
+}
+"""
+
+
+
+def _bolt(rng, x0, y0, x1, y1, rough, depth=6):
+    """Jagged lightning path from (x0,y0) to (x1,y1) by midpoint displacement."""
+    pts = [(x0, y0), (x1, y1)]
+    for d in range(depth):
+        out = [pts[0]]
+        amp = rough / (1.7 ** d)
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            dx, dy = bx - ax, by - ay
+            ln = max((dx * dx + dy * dy) ** 0.5, 1e-6)
+            off = rng.uniform(-amp, amp)
+            out += [((ax + bx) / 2 - dy / ln * off, (ay + by) / 2 + dx / ln * off), (bx, by)]
+        pts = out
+    return pts
+
+
+def _path(pts):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+
+
+def _bolt_set(seed, spans):
+    """A few bolts across the title box (viewBox 0 0 100 40) with side branches."""
+    import random
+    rng = random.Random(seed)
+    paths = []
+    for x0, y0, x1, y1 in spans:
+        main = _bolt(rng, x0, y0, x1, y1, 10)
+        paths.append((_path(main), ""))
+        for _ in range(2):
+            i = rng.randrange(len(main) // 4, 3 * len(main) // 4)
+            bx, by = main[i]
+            ex, ey = bx + rng.uniform(6, 14) * (1 if x1 > x0 else -1), by + rng.uniform(-12, 12)
+            paths.append((_path(_bolt(rng, bx, by, ex, ey, 4, 4)), " br"))
+    return "".join(f'<path class="h{c}" d="{d}"/><path class="g{c}" d="{d}"/><path class="k{c}" d="{d}"/>' for d, c in paths)
+
+
+def special_title(t, fallback, version):
+    """Big animated name for a special card. Styles: ember (Kunigami), rin, blackflash."""
+    e = html.escape
+    text = e(t.get("text", fallback).upper())
+    style = t["style"]
+    ver = f'<div class="ver st-ver">{e(version)}</div>'
+    if style == "rin":
+        inner = (f'<span class="st-word"><span class="rin-glow">{text}</span><span class="rin-water" aria-hidden="true">{text}</span>'
+                 f'<span class="rin-destroyer" aria-hidden="true">{text}</span></span>')
+    elif style == "blackflash":
+        bolts_a = _bolt_set(7, [(2, 12, 98, 27), (30, -4, 56, 44)])
+        bolts_b = _bolt_set(19, [(98, 9, 2, 31), (74, -4, 84, 44)])
+        inner = (f'<span class="st-word"><span class="bf-text">{text}</span>'
+                 f'<svg class="bf-bolts a" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">{bolts_a}</svg>'
+                 f'<svg class="bf-bolts b" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">{bolts_b}</svg></span>')
+    else:
+        inner = f'<span class="st-word ember">{text}</span>'
+    return f'<h2 class="st st-{style}">{inner}</h2>{ver}'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site-url", required=True, help="public HTTPS base URL of the site, no trailing slash")
@@ -208,16 +325,12 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
                       + (f'<span class="credit">{e(sp["credit"])}</span>' if sp.get("credit") else "") + '</div>')
         else:
             header = f'<img src="./{e(m["img"])}" alt="{e(mod["title"])}" style="object-position: {e(mod.get("imageFocus", "center"))}">'
-        if sp.get("glowTitle"):
-            gt = sp["glowTitle"]
-            font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", gt["font"]), "rb").read()).decode()
-            title_html = (f'<style>@font-face {{ font-family: "GlowTitle"; src: url(data:font/woff2;base64,{font_b64}) format("woff2"); font-display: block; }}</style>'
-                          f'<h2 class="glow-h2">{e(gt.get("text", mod["title"]))}</h2>'
-                          f'<div class="ver glow-ver">{e(m["version"])}</div>')
+        if sp.get("title"):
+            title_html = special_title(sp["title"], mod["title"], m["version"])
         else:
             title_html = f'<h2>{e(mod["title"])} <span class="ver">{e(m["version"])}</span></h2>'
         cards.append(f"""
-<section class="card{' special' if sp else ''}" id="{e(mod['id'])}">
+<section class="card{(' special special-' + sp['title']['style']) if sp.get('title') else (' special' if sp else '')}" id="{e(mod['id'])}">
   {header}
   <div class="body">
     {title_html}
@@ -239,6 +352,11 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     <div class="btns"><a class="btn primary" href="./{e(tl['path'])}">Open {e(tl['title'])}</a></div>
   </div>
 </section>""" for tl in cfg.get("tools", []))
+    special_css = ""
+    if any((x["mod"].get("special") or {}).get("title") for x in page_mods):
+        font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", "anton_title.woff2"), "rb").read()).decode()
+        special_css = ('@font-face { font-family: "StTitle"; src: url(data:font/woff2;base64,' + font_b64
+                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS)
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -272,15 +390,7 @@ h3 {{ font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }}
 .hero-media {{ position: relative; }}
 .hero-media video {{ display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }}
 .hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,.6); padding: 2px 8px; border-radius: 6px; }}
-.card .glow-h2 {{ margin: 6px 0 0; text-align: center; font: 400 clamp(48px, 11vw, 92px)/1.05 "GlowTitle", Impact, sans-serif;
-  letter-spacing: .06em; color: #ffb066; animation: kpulse 3.2s ease-in-out infinite; }}
-@keyframes kpulse {{
-  0%, 100% {{ text-shadow: 0 0 4px rgba(255, 140, 40, .55), 0 0 14px rgba(255, 110, 20, .30); }}
-  50% {{ text-shadow: 0 0 8px rgba(255, 160, 60, .95), 0 0 26px rgba(255, 116, 23, .75), 0 0 52px rgba(255, 90, 10, .45); }}
-}}
-@media (prefers-reduced-motion: reduce) {{ .card .glow-h2 {{ animation: none; text-shadow: 0 0 6px rgba(255, 140, 40, .7), 0 0 20px rgba(255, 110, 20, .45); }} }}
-.glow-ver {{ margin: 0 0 6px; text-align: center; }}
-.card.special .btn.primary {{ background: #ff7417; border-color: #ffc93a; color: #2a0a03; }}
+{special_css}
 .sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
 .small {{ font-size: 13px; color: #aaa; }}
 .small a, .steps a:not(.btn) {{ color: #ff8a95; }}

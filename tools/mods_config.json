@@ -52,7 +52,13 @@
           }
         ]
       },
-      "cleared": true
+      "cleared": true,
+      "special": {
+        "title": {
+          "style": "blackflash",
+          "text": "BLACK FLASH"
+        }
+      }
     },
     {
       "id": "rin",
@@ -87,7 +93,13 @@
         ]
       },
       "imageFocus": "center 24%",
-      "cleared": true
+      "cleared": true,
+      "special": {
+        "title": {
+          "style": "rin",
+          "text": "RIN"
+        }
+      }
     },
     {
       "id": "kunigami",
@@ -107,8 +119,8 @@
         "headerVideo": "kunigami_tg.mp4",
         "headerPoster": "kunigami_tg_poster.jpg",
         "credit": "Animation by TG Anims",
-        "glowTitle": {
-          "font": "anton_kuni.woff2",
+        "title": {
+          "style": "ember",
           "text": "KUNIGAMI"
         }
       },
