@@ -1,0 +1,5 @@
+{
+  "descriptor": "https://metorsv2.github.io/metors-mods/dmm-source.json",
+  "addSource": "deadlock-mod-manager://sources/add?url=https%3A%2F%2Fmetorsv2.github.io%2Fmetors-mods%2Fdmm-source.json",
+  "mods": {}
+}

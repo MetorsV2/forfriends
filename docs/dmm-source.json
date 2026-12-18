@@ -1,0 +1,25 @@
+{
+  "format": "dmm-source",
+  "protocolVersion": "1.0",
+  "sourceId": "metors-mods",
+  "name": "MetorS Mods",
+  "gameId": "deadlock",
+  "description": "MetorS's own Deadlock mods, shared with friends. Install and update them straight from Deadlock Mod Manager.",
+  "iconUrl": "./media/icon.png",
+  "homepageUrl": "https://metorsv2.github.io/metors-mods/",
+  "catalog": {
+    "kind": "static",
+    "indexUrl": "./catalog.json"
+  },
+  "networkOrigins": {
+    "api": [
+      "https://metorsv2.github.io"
+    ],
+    "downloads": [
+      "https://metorsv2.github.io"
+    ],
+    "media": [
+      "https://metorsv2.github.io"
+    ]
+  }
+}

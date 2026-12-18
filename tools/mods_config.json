@@ -1,0 +1,50 @@
+{
+  "sourceId": "metors-mods",
+  "name": "MetorS Mods",
+  "description": "MetorS's own Deadlock mods, shared with friends. Install and update them straight from Deadlock Mod Manager.",
+  "author": "MetorS",
+  "mods": [
+    {
+      "id": "black-flash",
+      "title": "Black Flash",
+      "hero": null,
+      "contentType": "other",
+      "tags": ["black flash", "jujutsu kaisen", "jjk", "heavy melee", "kokusen", "effects"],
+      "image": "black-flash.jpg",
+      "isNsfw": false,
+      "descriptionFile": "black-flash.md",
+      "release": {
+        "id": "black-flash-v20",
+        "contentRevision": "black-flash-v20-r1",
+        "version": "v20",
+        "changelog": "v20: three chance variants (Normal, High chance, Test). Zone streak counter, big third Black Flash with screen cracks, impact frames for the hitter only.",
+        "filesDir": "black-flash/v20",
+        "choiceLabel": "Black Flash chance",
+        "variants": [
+          {
+            "id": "normal",
+            "label": "Normal: 5% chance, 33% in the zone",
+            "artifactId": "black-flash-normal",
+            "filename": "black_flash_normal.zip",
+            "vpkPath": "black_flash_normal_dir.vpk",
+            "default": true
+          },
+          {
+            "id": "high",
+            "label": "High chance: 40%, 65% in the zone",
+            "artifactId": "black-flash-high",
+            "filename": "black_flash_high.zip",
+            "vpkPath": "black_flash_high_dir.vpk"
+          },
+          {
+            "id": "test",
+            "label": "Test: 50%, 75% in the zone",
+            "artifactId": "black-flash-test",
+            "filename": "black_flash_test.zip",
+            "vpkPath": "black_flash_test_dir.vpk"
+          }
+        ]
+      }
+    }
+  ]
+}
