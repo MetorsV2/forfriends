@@ -1,5 +1,5 @@
 {
-  "snapshotId": "snap-0eb0311290fac31e",
+  "snapshotId": "snap-f57d4e2606402c44",
   "items": [
     {
       "id": "black-flash",
@@ -29,7 +29,8 @@
         "rin itoshi",
         "blue lock",
         "drifter",
-        "skin"
+        "skin",
+        "model change"
       ],
       "detailUrl": "./mods/rin.json"
     }

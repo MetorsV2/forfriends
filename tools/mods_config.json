@@ -70,17 +70,18 @@
         "rin itoshi",
         "blue lock",
         "drifter",
-        "skin"
+        "skin",
+        "model change"
       ],
       "image": "rin.jpg",
       "isNsfw": false,
       "descriptionFile": "rin.md",
       "release": {
-        "id": "rin-v23",
-        "contentRevision": "rin-v23-r1",
-        "version": "v23",
-        "changelog": "v23: voice lines, ult look, stock dash, moving fingers.",
-        "filesDir": "rin/v23",
+        "id": "rin-v28",
+        "contentRevision": "rin-v28-r1",
+        "version": "v28",
+        "changelog": "v28: model change for Drifter. Rin voice, full-screen ult, reload vein glow with back spikes.",
+        "filesDir": "rin/v28",
         "variants": [
           {
             "id": "rin",

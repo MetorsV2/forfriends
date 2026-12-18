@@ -3,7 +3,7 @@
   "title": "Rin",
   "availability": "available",
   "isNsfw": false,
-  "description": "Rin from blue lock",
+  "description": "Rin from blue lock. Model change for Drifter.\n\nThe ult music plays only if Rin is above any other mod that changes Drifter's ult sound in DMM.",
   "descriptionFormat": "markdown",
   "author": "Tim Sweeny",
   "contentType": "skins",
@@ -11,30 +11,31 @@
     "rin itoshi",
     "blue lock",
     "drifter",
-    "skin"
+    "skin",
+    "model change"
   ],
   "images": [
     "../media/rin.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#rin",
-  "updatedAt": "2026-12-18T02:54:48Z",
+  "updatedAt": "2026-12-18T04:39:38Z",
   "release": {
-    "id": "rin-v23",
-    "contentRevision": "rin-v23-r1",
-    "version": "v23",
-    "publishedAt": "2026-12-18T02:54:48Z",
-    "changelog": "v23: voice lines, ult look, stock dash, moving fingers.",
+    "id": "rin-v28",
+    "contentRevision": "rin-v28-r1",
+    "version": "v28",
+    "publishedAt": "2026-12-18T04:39:38Z",
+    "changelog": "v28: model change for Drifter. Rin voice, full-screen ult, reload vein glow with back spikes.",
     "artifacts": [
       {
         "id": "rin-drifter",
         "filename": "rin_drifter.zip",
         "format": "zip",
         "download": {
-          "url": "../files/rin/v23/rin_drifter.zip"
+          "url": "../files/rin/v28/rin_drifter.zip"
         },
-        "size": 13608468,
+        "size": 20584676,
         "hashes": {
-          "sha256": "55fc1a1a2c49174f95b7d6205dafcbecb1cbcf602a11ef97d8b62c0c27faa657"
+          "sha256": "62b6abffce2f73887cfa7236b74bec18513aed4a5c58dbba24bde5e7e51a7800"
         }
       }
     ],
