@@ -1,4 +1,20 @@
 {
-  "snapshotId": "snap-821bf06b4dcb406e",
-  "items": []
+  "snapshotId": "snap-5e68616a3342c07b",
+  "items": [
+    {
+      "id": "rin",
+      "title": "Rin",
+      "availability": "available",
+      "isNsfw": false,
+      "author": "Tim Sweeny",
+      "contentType": "skins",
+      "tags": [
+        "rin itoshi",
+        "blue lock",
+        "drifter",
+        "skin"
+      ],
+      "detailUrl": "./mods/rin.json"
+    }
+  ]
 }

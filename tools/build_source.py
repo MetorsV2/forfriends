@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+GENERATED = ["dmm-source.json", "catalog.json", "links.json", "index.html", ".nojekyll", "mods", "files", "media"]
 
 
 def sha256_size(path):
@@ -64,9 +65,14 @@ def main():
     roots = dict(r.split("=", 1) for r in a.release_root)
 
     cfg = json.load(open(a.config, encoding="utf-8"))
-    if os.path.exists(a.out):
-        shutil.rmtree(a.out)
-    os.makedirs(a.out)
+    # Only clear what this script generates; other folders under --out (browser tools) stay.
+    os.makedirs(a.out, exist_ok=True)
+    for name in GENERATED:
+        target = os.path.join(a.out, name)
+        if os.path.isdir(target):
+            shutil.rmtree(target)
+        elif os.path.exists(target):
+            os.remove(target)
 
     descriptor_url = f"{site}/dmm-source.json"
     source_id = cfg["sourceId"]
@@ -82,7 +88,7 @@ def main():
         "catalog": {"kind": "static", "indexUrl": "./catalog.json"},
         "networkOrigins": {"api": [origin], "downloads": [origin], "media": [origin]},
     })
-    os.makedirs(os.path.join(a.out, "media"))
+    os.makedirs(os.path.join(a.out, "media"), exist_ok=True)
     shutil.copy(os.path.join(HERE, "media", "icon.png"), os.path.join(a.out, "media", "icon.png"))
 
     items, page_mods = [], []

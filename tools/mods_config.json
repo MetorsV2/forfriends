@@ -85,7 +85,8 @@
           }
         ]
       },
-      "imageFocus": "center 24%"
+      "imageFocus": "center 24%",
+      "cleared": true
     }
   ],
   "tools": [
