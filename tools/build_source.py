@@ -208,13 +208,12 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
                       + (f'<span class="credit">{e(sp["credit"])}</span>' if sp.get("credit") else "") + '</div>')
         else:
             header = f'<img src="./{e(m["img"])}" alt="{e(mod["title"])}" style="object-position: {e(mod.get("imageFocus", "center"))}">'
-        if sp.get("fireTitle"):
-            ft = sp["fireTitle"]
-            snippet = open(os.path.join(HERE, "media", ft["template"]), encoding="utf-8").read()
-            font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", ft["font"]), "rb").read()).decode()
-            snippet = snippet.replace("{FONT_B64}", font_b64).replace("{TEXT}", e(ft["text"]))
-            title_html = (f'<h2 class="fire-h2"><span class="sr">{e(mod["title"])}</span>{snippet}</h2>'
-                          f'<div class="ver fire-ver">{e(m["version"])}</div>')
+        if sp.get("glowTitle"):
+            gt = sp["glowTitle"]
+            font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", gt["font"]), "rb").read()).decode()
+            title_html = (f'<style>@font-face {{ font-family: "GlowTitle"; src: url(data:font/woff2;base64,{font_b64}) format("woff2"); font-display: block; }}</style>'
+                          f'<h2 class="glow-h2">{e(gt.get("text", mod["title"]))}</h2>'
+                          f'<div class="ver glow-ver">{e(m["version"])}</div>')
         else:
             title_html = f'<h2>{e(mod["title"])} <span class="ver">{e(m["version"])}</span></h2>'
         cards.append(f"""
@@ -273,8 +272,14 @@ h3 {{ font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }}
 .hero-media {{ position: relative; }}
 .hero-media video {{ display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }}
 .hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,.6); padding: 2px 8px; border-radius: 6px; }}
-.card .fire-h2 {{ margin: -120px 0 0; position: relative; }}
-.fire-ver {{ margin: -6px 0 6px; text-align: center; }}
+.card .glow-h2 {{ margin: 6px 0 0; text-align: center; font: 400 clamp(48px, 11vw, 92px)/1.05 "GlowTitle", Impact, sans-serif;
+  letter-spacing: .06em; color: #ffb066; animation: kpulse 3.2s ease-in-out infinite; }}
+@keyframes kpulse {{
+  0%, 100% {{ text-shadow: 0 0 4px rgba(255, 140, 40, .55), 0 0 14px rgba(255, 110, 20, .30); }}
+  50% {{ text-shadow: 0 0 8px rgba(255, 160, 60, .95), 0 0 26px rgba(255, 116, 23, .75), 0 0 52px rgba(255, 90, 10, .45); }}
+}}
+@media (prefers-reduced-motion: reduce) {{ .card .glow-h2 {{ animation: none; text-shadow: 0 0 6px rgba(255, 140, 40, .7), 0 0 20px rgba(255, 110, 20, .45); }} }}
+.glow-ver {{ margin: 0 0 6px; text-align: center; }}
 .card.special .btn.primary {{ background: #ff7417; border-color: #ffc93a; color: #2a0a03; }}
 .sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
 .small {{ font-size: 13px; color: #aaa; }}
