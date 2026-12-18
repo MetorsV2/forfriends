@@ -124,16 +124,16 @@
         "headerPoster": "kunigami_tg_poster.jpg",
         "credit": "Animation by TG Anims",
         "title": {
-          "style": "ember",
+          "style": "kunigami",
           "text": "KUNIGAMI"
         }
       },
       "release": {
-        "id": "kunigami-v27",
-        "contentRevision": "kunigami-v27-r1",
-        "version": "v27",
-        "changelog": "v27: Kunigami model, animations, voice, cards and ability names for Abrams.",
-        "filesDir": "kunigami/v27",
+        "id": "kunigami-v30",
+        "contentRevision": "kunigami-v30-r1",
+        "version": "v30",
+        "changelog": "v30: Kunigami model, animations, voice, cards and ability names for Abrams.",
+        "filesDir": "kunigami/v30",
         "variants": [
           {
             "id": "kunigami",

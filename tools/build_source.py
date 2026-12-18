@@ -66,6 +66,51 @@ SPECIAL_CSS = """
   0%, 100% { text-shadow: 0 0 4px rgba(255, 140, 40, .55), 0 0 14px rgba(255, 110, 20, .30); }
   50% { text-shadow: 0 0 8px rgba(255, 160, 60, .95), 0 0 26px rgba(255, 116, 23, .75), 0 0 52px rgba(255, 90, 10, .45); }
 }
+/* Kunigami: Wild Card "cyborg" (cold steel) -> the hero comes back (orange heat), 8 s loop */
+@property --ka { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.card.special-kunigami { border: 2px solid transparent;
+  background: linear-gradient(#161214, #161214) padding-box,
+    conic-gradient(from var(--ka), #ff7417, #ffd27a 8%, #ff7417 16%, #3a1405 40%, #ff7417 60%, #ffd27a 68%, #ff7417 76%, #3a1405 92%, #ff7417) border-box;
+  box-shadow: 0 0 0 4px #2a0a03, 0 0 30px rgba(255, 116, 23, .35); animation: kuborder 8s linear infinite; }
+@keyframes kuborder { to { --ka: 360deg; } }
+.card.special-kunigami .btn.primary { background: #ff7417; border-color: #ffc93a; color: #2a0a03; }
+.st-kunigami { margin-top: 30px !important; }
+.st-kunigami .st-word { padding: 0 .06em; isolation: isolate; }
+.ku-cold { position: relative; display: block; color: #6f7780; -webkit-text-stroke: .01em #c6d0da;
+  text-shadow: 0 0 6px rgba(160, 190, 210, .25); }
+.ku-scan { position: absolute; inset: 0; padding: 0 .06em; color: transparent;
+  background: linear-gradient(180deg, transparent 0 46%, rgba(220, 240, 255, .9) 49% 51%, transparent 54% 100%) 0 0 / 100% 300% no-repeat;
+  -webkit-background-clip: text; background-clip: text; animation: kuscan 8s linear infinite; }
+@keyframes kuscan { 0% { background-position: 0 100%; opacity: 1; } 12% { background-position: 0 0; opacity: 1; } 13%, 80% { opacity: 0; }
+  81% { background-position: 0 100%; opacity: 1; } 99% { background-position: 0 0; opacity: 1; } 100% { background-position: 0 100%; opacity: 1; } }
+.ku-hot { position: absolute; inset: 0; padding: 0 .06em; color: #ffb066;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%); mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: kuheat 8s ease-in-out infinite, kpulse 2.6s ease-in-out infinite; }
+@keyframes kuheat { 0%, 12% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  32%, 74% { -webkit-mask-position: 0 0; mask-position: 0 0; } 94%, 100% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+/* Wild Card: three black cards fan open behind the name while the hero burns */
+.ku-fan { position: absolute; left: 50%; top: -.6em; width: 0; height: 0; z-index: -1; }
+.ku-c { position: absolute; left: -.29em; top: 0; width: .58em; height: .84em; border-radius: .05em; background: #0b0705;
+  border: .02em solid #ff7417; box-shadow: 0 0 .12em rgba(255, 116, 23, .55), inset 0 0 .12em rgba(255, 116, 23, .35);
+  transform-origin: 50% 120%; animation: kufan 8s ease-in-out infinite; display: flex; align-items: center; justify-content: center;
+  font-size: 1em; color: #ff7417; }
+.ku-c b { font: 400 .34em/1 "StTitle", Impact, sans-serif; letter-spacing: 0; text-shadow: 0 0 .2em rgba(255, 140, 40, .8); }
+.ku-c.c1 { --r: -24deg; } .ku-c.c2 { --r: 24deg; } .ku-c.c3 { --r: 0deg; }
+@keyframes kufan { 0%, 14% { transform: translateY(.3em) rotate(0deg) scale(.85); opacity: 0; }
+  34%, 72% { transform: translateY(0) rotate(var(--r)) scale(1); opacity: .95; }
+  92%, 100% { transform: translateY(.3em) rotate(0deg) scale(.85); opacity: 0; } }
+/* faint story words: WILD CARD while cold, HERO while burning */
+.ku-ws { position: absolute; white-space: nowrap; font-size: .15em; letter-spacing: .12em; opacity: 0; pointer-events: none; }
+.ku-ws.cold { color: #c6d0da; text-shadow: 0 0 6px rgba(160, 190, 210, .5); animation: kuwcold 8s ease-in-out infinite; }
+.ku-ws.hot { color: #ffb066; text-shadow: 0 0 6px rgba(255, 140, 40, .6); animation: kuwhot 8s ease-in-out infinite; }
+@keyframes kuwcold { 0%, 100% { opacity: .22; } 16%, 88% { opacity: 0; } }
+@keyframes kuwhot { 0%, 26% { opacity: 0; } 40%, 66% { opacity: .22; } 80%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.special-kunigami, .ku-scan, .ku-hot, .ku-c, .ku-ws { animation: none; }
+  .ku-hot { -webkit-mask: none; mask: none; } .ku-scan, .ku-ws { display: none; }
+  .ku-c { opacity: .95; transform: rotate(var(--r)); }
+}
 /* Black Flash: black name, red rim, black lightning strikes */
 .bf-text { color: #070707; -webkit-text-stroke: .018em #d4102a; animation: bfglow 3.6s infinite; }
 @keyframes bfglow {
@@ -264,6 +309,14 @@ def special_title(t, fallback, version):
     text = e(t.get("text", fallback).upper())
     style = t["style"]
     ver = f'<div class="ver st-ver">{e(version)}</div>'
+    if style == "kunigami":
+        ws = [("WILD CARD", "cold", "top:10%;left:103%"), ("WILD CARD", "cold", "top:78%;right:102%"),
+              ("HERO", "hot", "top:-6%;right:104%"), ("HERO", "hot", "top:84%;left:100%")]
+        words = "".join(f'<span class="ku-ws {c}" aria-hidden="true" style="{st}">{w}</span>' for w, c, st in ws)
+        inner = (f'<span class="st-word"><span class="ku-fan" aria-hidden="true"><span class="ku-c c1"></span><span class="ku-c c2"></span>'
+                 f'<span class="ku-c c3"><b>W</b></span></span><span class="ku-cold">{text}</span>'
+                 f'<span class="ku-scan" aria-hidden="true">{text}</span><span class="ku-hot" aria-hidden="true">{text}</span>{words}</span>')
+        return f'<h2 class="st st-{style}">{inner}</h2>{ver}'
     if style == "rin":
         inner = (f'<span class="st-word">{rin_spikes_svg()}<span class="rin-glow">{text}</span><span class="rin-water" aria-hidden="true">{text}</span><span class="rin-foam" aria-hidden="true">{text}</span>'
                  f'<span class="rin-dglow" aria-hidden="true">{text}</span><span class="rin-destroyer" aria-hidden="true">{text}</span>'
