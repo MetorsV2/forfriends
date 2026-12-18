@@ -173,7 +173,10 @@ grid.addEventListener("dragover",e=>{const c=e.target.closest(".card");if(c){e.p
 grid.addEventListener("dragleave",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.classList.remove("drag")});
 grid.addEventListener("drop",e=>{const c=e.target.closest(".card");if(!c)return;e.preventDefault();c.classList.remove("drag");const f=[...e.dataTransfer.files];if(f.length){stop();addFiles(c.dataset.k,f)}});
 $("q").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();for(const [n,k] of H)$("c_"+k).style.display=n.includes(q)?"":"none"});
-$("clearAll").addEventListener("click",()=>{if(!confirm("Remove every song from every hero?"))return;stop();for(const k in S){S[k].songs=[];upd(k)}});
+let armed=null;
+$("clearAll").addEventListener("click",e=>{const b=e.currentTarget;
+ if(!armed){b.textContent="Click again to clear";armed=setTimeout(()=>{armed=null;b.textContent="Clear all"},3000);return}
+ clearTimeout(armed);armed=null;b.textContent="Clear all";stop();for(const k in S){S[k].songs=[];upd(k)}});
 
 // ---------- binary helpers ----------
 const te=new TextEncoder();
