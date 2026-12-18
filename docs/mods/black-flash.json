@@ -1,0 +1,120 @@
+{
+  "id": "black-flash",
+  "title": "Black Flash",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice, music, screen cracks, a bigger inverted ripple, rumble and a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Kanji and sounds show for anyone nearby. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Hits on troopers, bosses and props never trigger it.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.",
+  "descriptionFormat": "markdown",
+  "author": "MetorS",
+  "contentType": "other",
+  "tags": [
+    "black flash",
+    "jujutsu kaisen",
+    "jjk",
+    "heavy melee",
+    "kokusen",
+    "effects"
+  ],
+  "images": [
+    "../media/black-flash.jpg"
+  ],
+  "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
+  "updatedAt": "2026-12-18T02:33:39Z",
+  "release": {
+    "id": "black-flash-v22",
+    "contentRevision": "black-flash-v22-r1",
+    "version": "v22",
+    "publishedAt": "2026-12-18T02:33:39Z",
+    "changelog": "v22: new lightning art made from scratch, Zone counter fix, smaller download. Three chance versions: Normal, High chance, Test.",
+    "artifacts": [
+      {
+        "id": "black-flash-normal",
+        "filename": "black_flash_normal.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/black-flash/v22/black_flash_normal.zip"
+        },
+        "size": 6880866,
+        "hashes": {
+          "sha256": "d93f5c37df50a610d686755b8b52d3ab9277acab8859fed57d56cd1044caba20"
+        }
+      },
+      {
+        "id": "black-flash-high",
+        "filename": "black_flash_high.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/black-flash/v22/black_flash_high.zip"
+        },
+        "size": 6880863,
+        "hashes": {
+          "sha256": "c52bd1afac50810fe848058f0d5b5cb916df07294c4df05c8c24f800d55a1ee3"
+        }
+      },
+      {
+        "id": "black-flash-test",
+        "filename": "black_flash_test.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/black-flash/v22/black_flash_test.zip"
+        },
+        "size": 6880857,
+        "hashes": {
+          "sha256": "0561e603ff9b832bef37adeb1a4fcdba03749ad7dffa0700dfd1674e5ecf8d20"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "components",
+      "components": [
+        {
+          "id": "normal",
+          "label": "Normal: 5% chance, 33% in the zone",
+          "files": [
+            {
+              "artifactId": "black-flash-normal",
+              "path": "black_flash_normal_dir.vpk"
+            }
+          ]
+        },
+        {
+          "id": "high",
+          "label": "High chance: 40%, 65% in the zone",
+          "files": [
+            {
+              "artifactId": "black-flash-high",
+              "path": "black_flash_high_dir.vpk"
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "label": "Test: 50%, 75% in the zone",
+          "files": [
+            {
+              "artifactId": "black-flash-test",
+              "path": "black_flash_test_dir.vpk"
+            }
+          ]
+        }
+      ],
+      "requiredComponents": [],
+      "choiceGroups": [
+        {
+          "id": "variant",
+          "label": "Black Flash chance",
+          "minSelections": 1,
+          "maxSelections": 1,
+          "componentIds": [
+            "normal",
+            "high",
+            "test"
+          ],
+          "defaultComponentIds": [
+            "normal"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,23 @@
 {
-  "snapshotId": "snap-5e68616a3342c07b",
+  "snapshotId": "snap-b95940fdfb0bb1fe",
   "items": [
+    {
+      "id": "black-flash",
+      "title": "Black Flash",
+      "availability": "available",
+      "isNsfw": false,
+      "author": "MetorS",
+      "contentType": "other",
+      "tags": [
+        "black flash",
+        "jujutsu kaisen",
+        "jjk",
+        "heavy melee",
+        "kokusen",
+        "effects"
+      ],
+      "detailUrl": "./mods/black-flash.json"
+    },
     {
       "id": "rin",
       "title": "Rin",

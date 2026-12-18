@@ -51,7 +51,8 @@
             "vpkPath": "black_flash_test_dir.vpk"
           }
         ]
-      }
+      },
+      "cleared": true
     },
     {
       "id": "rin",
