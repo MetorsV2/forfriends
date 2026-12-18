@@ -191,6 +191,15 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     <p class="small">No DMM? Manual download: {zips}</p>
   </div>
 </section>""")
+    # Browser tools hosted next to the source (folders under docs/ that this script never rewrites).
+    tools_html = "".join(f"""
+<section class="card" id="tool-{e(tl['id'])}">
+  <div class="body">
+    <h2>{e(tl['title'])} <span class="ver">tool</span></h2>
+    <p>{e(tl['text'])}</p>
+    <div class="btns"><a class="btn primary" href="./{e(tl['path'])}">Open {e(tl['title'])}</a></div>
+  </div>
+</section>""" for tl in cfg.get("tools", []))
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -237,6 +246,7 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
   <p class="small">Buttons do nothing? In DMM open <b>Settings &gt; Mods &gt; Mod sources &gt; Add source</b> and paste <code>{e(descriptor_url)}</code>, then pick {e(cfg['name'])} in the Mods store.</p>
 </div>
 {''.join(cards) if cards else '<section class="card"><div class="body"><h2>Mods coming soon</h2><p>Nothing here yet. Check back later.</p></div></section>'}
+{tools_html}
 </main>
 </body>
 </html>

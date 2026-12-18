@@ -87,5 +87,13 @@
       },
       "imageFocus": "center 24%"
     }
+  ],
+  "tools": [
+    {
+      "id": "hero-themes",
+      "title": "Hero theme songs",
+      "path": "hero-themes/",
+      "text": "Make your own hero select music mod: drop songs on heroes (one or a few each), trim them, and download one VPK for Deadlock Mod Manager. Runs in your browser (Chrome, Edge or Firefox on a computer). No songs included."
+    }
   ]
 }
