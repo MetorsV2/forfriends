@@ -6,7 +6,7 @@
   "gameId": "deadlock",
   "description": "Mods for friends",
   "iconUrl": "./media/icon.png",
-  "homepageUrl": "https://metorsv2.github.io/For-friends/",
+  "homepageUrl": "https://metorsv2.github.io/forfriends/",
   "catalog": {
     "kind": "static",
     "indexUrl": "./catalog.json"
