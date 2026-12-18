@@ -83,20 +83,18 @@ SPECIAL_CSS = """
   -webkit-background-clip: text; background-clip: text; animation: kuscan 8s linear infinite; }
 @keyframes kuscan { 0% { background-position: 0 100%; opacity: 1; } 12% { background-position: 0 0; opacity: 1; } 13%, 80% { opacity: 0; }
   81% { background-position: 0 100%; opacity: 1; } 99% { background-position: 0 0; opacity: 1; } 100% { background-position: 0 100%; opacity: 1; } }
-.ku-hot { position: absolute; inset: 0; padding: 0 .06em; color: #ffb066;
+.ku-hot { position: absolute; inset: -.4em; padding: .4em .46em; color: #ffb066;
   -webkit-mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%); mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%);
   -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   animation: kuheat 8s ease-in-out infinite, kpulse 2.6s ease-in-out infinite; }
 @keyframes kuheat { 0%, 12% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
   32%, 74% { -webkit-mask-position: 0 0; mask-position: 0 0; } 94%, 100% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
-/* Wild Card: three black cards fan open behind the name while the hero burns */
-.ku-fan { position: absolute; left: 50%; top: -.6em; width: 0; height: 0; z-index: -1; }
-.ku-c { position: absolute; left: -.29em; top: 0; width: .58em; height: .84em; border-radius: .05em; background: #0b0705;
-  border: .02em solid #ff7417; box-shadow: 0 0 .12em rgba(255, 116, 23, .55), inset 0 0 .12em rgba(255, 116, 23, .35);
-  transform-origin: 50% 120%; animation: kufan 8s ease-in-out infinite; display: flex; align-items: center; justify-content: center;
-  font-size: 1em; color: #ff7417; }
-.ku-c b { font: 400 .34em/1 "StTitle", Impact, sans-serif; letter-spacing: 0; text-shadow: 0 0 .2em rgba(255, 140, 40, .8); }
-.ku-c.c1 { --r: -24deg; } .ku-c.c2 { --r: 24deg; } .ku-c.c3 { --r: 0deg; }
+/* Wild Card: the four aces fan open behind the name while the hero burns */
+.ku-fan { position: absolute; left: 50%; top: -.5em; width: 0; height: 0; z-index: -1; }
+.ku-c { position: absolute; left: -.25em; top: 0; width: .5em; height: .72em; transform-origin: 50% 130%;
+  filter: drop-shadow(0 0 .08em rgba(255, 140, 40, .7)); animation: kufan 8s ease-in-out infinite; }
+.ku-c svg { display: block; width: 100%; height: 100%; }
+.ku-c.c1 { --r: -39deg; } .ku-c.c2 { --r: -13deg; } .ku-c.c3 { --r: 13deg; } .ku-c.c4 { --r: 39deg; }
 @keyframes kufan { 0%, 14% { transform: translateY(.3em) rotate(0deg) scale(.85); opacity: 0; }
   34%, 72% { transform: translateY(0) rotate(var(--r)) scale(1); opacity: .95; }
   92%, 100% { transform: translateY(.3em) rotate(0deg) scale(.85); opacity: 0; } }
@@ -268,6 +266,25 @@ def rin_spikes_svg(steps=60, dur=6):
     return ('<svg class="rin-spikes" viewBox="0 0 155 100" aria-hidden="true">' + "".join(shards) + '</svg>')
 
 
+SUITS = {
+    "h": ("#d0161e", "M0 .42C-.62 -.02 -.56 -.56 -.27 -.56C-.12 -.56 0 -.45 0 -.3C0 -.45 .12 -.56 .27 -.56C.56 -.56 .62 -.02 0 .42Z"),
+    "d": ("#d0161e", "M0 -.56L.38 0L0 .56L-.38 0Z"),
+    "c": ("#111", "M0 -.56A.2 .2 0 1 1 0 -.16A.2 .2 0 1 1 0 -.16ZM-.24 -.12A.2 .2 0 1 1 -.24 .28A.2 .2 0 1 1 -.24 -.12ZM.24 -.12A.2 .2 0 1 1 .24 .28A.2 .2 0 1 1 .24 -.12ZM-.06 0H.06L.14 .52H-.14Z"),
+    "s": ("#111", "M0 -.56C.62 -.06 .56 .34 .27 .34C.14 .34 .05 .27 .02 .18L.14 .52H-.14L-.02 .18C-.05 .27 -.14 .34 -.27 .34C-.56 .34 -.62 -.06 0 -.56Z"),
+}
+
+
+def _ace_svg(suit):
+    """A manga-style ace: white card, black ink outline, corner indices and a big centre pip."""
+    col, d = SUITS[suit]
+    pip = lambda x, y, k, rot=0: f'<path d="{d}" fill="{col}" transform="translate({x} {y}) rotate({rot}) scale({k})"/>'
+    idx = (f'<text x="7" y="15" font-family="StTitle, Impact, sans-serif" font-size="12" fill="{col}" text-anchor="middle">A</text>'
+           + pip(7, 21, 6))
+    return ('<svg viewBox="0 0 50 72" aria-hidden="true">'
+            '<rect x="1.5" y="1.5" width="47" height="69" rx="4" fill="#f6f3ee" stroke="#ff7417" stroke-width="3"/>'
+            f'<g>{idx}</g><g transform="rotate(180 25 36)">{idx}</g>' + pip(25, 36, 20) + '</svg>')
+
+
 def _bolt(rng, x0, y0, x1, y1, rough, depth=6):
     """Jagged lightning path from (x0,y0) to (x1,y1) by midpoint displacement."""
     pts = [(x0, y0), (x1, y1)]
@@ -313,8 +330,9 @@ def special_title(t, fallback, version):
         ws = [("WILD CARD", "cold", "top:10%;left:103%"), ("WILD CARD", "cold", "top:78%;right:102%"),
               ("HERO", "hot", "top:-6%;right:104%"), ("HERO", "hot", "top:84%;left:100%")]
         words = "".join(f'<span class="ku-ws {c}" aria-hidden="true" style="{st}">{w}</span>' for w, c, st in ws)
-        inner = (f'<span class="st-word"><span class="ku-fan" aria-hidden="true"><span class="ku-c c1"></span><span class="ku-c c2"></span>'
-                 f'<span class="ku-c c3"><b>W</b></span></span><span class="ku-cold">{text}</span>'
+        inner = (f'<span class="st-word"><span class="ku-fan" aria-hidden="true">'
+                 + "".join(f'<span class="ku-c c{i}">{_ace_svg(su)}</span>' for i, su in enumerate("hcds", 1))
+                 + f'</span><span class="ku-cold">{text}</span>'
                  f'<span class="ku-scan" aria-hidden="true">{text}</span><span class="ku-hot" aria-hidden="true">{text}</span>{words}</span>')
         return f'<h2 class="st st-{style}">{inner}</h2>{ver}'
     if style == "rin":
