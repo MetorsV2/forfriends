@@ -10,6 +10,7 @@ A mod is only built when its config has "cleared": true (shareable, permissions
 sorted). --draft builds every mod anyway, for local checks only, never upload it.
 """
 import argparse
+import base64
 import hashlib
 import html
 import json
@@ -207,10 +208,13 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
                       + (f'<span class="credit">{e(sp["credit"])}</span>' if sp.get("credit") else "") + '</div>')
         else:
             header = f'<img src="./{e(m["img"])}" alt="{e(mod["title"])}" style="object-position: {e(mod.get("imageFocus", "center"))}">'
-        if sp.get("titleSvg"):
-            title_html = (f'<h2 class="fire-h2"><span class="sr">{e(mod["title"])}</span>'
-                          + open(os.path.join(HERE, "media", sp["titleSvg"]), encoding="utf-8").read()
-                          + f'</h2><div class="ver fire-ver">{e(m["version"])}</div>')
+        if sp.get("fireTitle"):
+            ft = sp["fireTitle"]
+            snippet = open(os.path.join(HERE, "media", ft["template"]), encoding="utf-8").read()
+            font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", ft["font"]), "rb").read()).decode()
+            snippet = snippet.replace("{FONT_B64}", font_b64).replace("{TEXT}", e(ft["text"]))
+            title_html = (f'<h2 class="fire-h2"><span class="sr">{e(mod["title"])}</span>{snippet}</h2>'
+                          f'<div class="ver fire-ver">{e(m["version"])}</div>')
         else:
             title_html = f'<h2>{e(mod["title"])} <span class="ver">{e(m["version"])}</span></h2>'
         cards.append(f"""
@@ -270,7 +274,6 @@ h3 {{ font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }}
 .hero-media video {{ display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }}
 .hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,.6); padding: 2px 8px; border-radius: 6px; }}
 .card .fire-h2 {{ margin: -120px 0 0; position: relative; }}
-.fire-h2 svg {{ display: block; width: 100%; height: auto; }}
 .fire-ver {{ margin: -6px 0 6px; text-align: center; }}
 .card.special .btn.primary {{ background: #ff7417; border-color: #ffc93a; color: #2a0a03; }}
 .sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}

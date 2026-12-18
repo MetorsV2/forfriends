@@ -106,8 +106,12 @@
       "special": {
         "headerVideo": "kunigami_tg.mp4",
         "headerPoster": "kunigami_tg_poster.jpg",
-        "titleSvg": "kunigami_title.svg",
-        "credit": "Animation by TG Anims"
+        "credit": "Animation by TG Anims",
+        "fireTitle": {
+          "template": "kunigami_fire_template.html",
+          "font": "anton_kuni.woff2",
+          "text": "KUNIGAMI"
+        }
       },
       "release": {
         "id": "kunigami-v26",
