@@ -226,10 +226,10 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     for m in page_mods:
         mod = m["mod"]
         btns = "\n".join(
-            f'<a class="btn{" primary" if l["default"] or len(m["links"]) == 1 else ""}" href="{e(l["install"])}">Install {e(l["label"])}</a>'
+            f'<a class="btn" href="{e(l["install"])}">Install {e(l["label"])}</a>'
             for l in m["links"])
         zips = "\n".join(
-            f'<a class="btn" href="{e(l["bundle"])}">Download {e(l["label"].split(":")[0])} ({l["bundleSize"] / 1e6:.1f} MB)</a>'
+            f'<a class="btn{" primary" if l["default"] or len(m["links"]) == 1 else ""}" href="{e(l["bundle"])}">Download {e(l["label"].split(":")[0])} ({l["bundleSize"] / 1e6:.1f} MB)</a>'
             for l in m["links"])
         desc = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read()
         intro = "</p><p>".join(e(x) for x in desc.strip().split("\n\n")[:2]).replace("**", "")
@@ -240,11 +240,11 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     <h2>{e(mod['title'])} <span class="ver">{e(m['version'])}</span></h2>
     <p>{intro}</p>
     {'<p class="hint">Pick one version. Only enable one at a time.</p>' if len(m["links"]) > 1 else ''}
-    <h3>DMM Nightly or 2.4+: one click</h3>
-    <div class="btns">{btns}</div>
-    <h3>Normal (stable) DMM</h3>
+    <h3>Install (normal DMM)</h3>
     <div class="btns">{zips}</div>
     <p class="small">Unzip the download. In DMM go to <b>My Mods</b>, open the <b>Add mods</b> menu, choose <b>Open export file…</b> and pick <code>mod-interchange.json</code> inside the unzipped folder, then press Import.</p>
+    <h3>One click (DMM 2.4 and newer, not out yet)</h3>
+    <div class="btns">{btns}</div>
   </div>
 </section>""")
     # Browser tools hosted next to the source (folders under docs/ that this script never rewrites).
@@ -296,11 +296,11 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
 <div class="steps">
   <strong>How to install</strong>
   <ol>
-    <li>Get <a href="https://deadlockmods.app/">Deadlock Mod Manager</a> and open it once. One-click installs and automatic updates need DMM 2.4 or newer. Until 2.4 is out, switch DMM to the Nightly channel (<b>Settings &gt; Application &gt; Update Channel &gt; Nightly</b>, restart DMM), or use the <b>Normal DMM</b> download under each mod instead.</li>
-    <li>Add the mod source (one time only, updates then come in by themselves):<br><a class="btn primary" href="{e(add_link)}">Add {e(cfg['name'])} to DMM</a><br>Your browser asks to open Deadlock Mod Manager; allow it, then press <b>Add</b> in DMM.</li>
-    <li>Click an <b>Install</b> button below. DMM downloads and installs it.</li>
+    <li>Get <a href="https://deadlockmods.app/">Deadlock Mod Manager</a> (DMM).</li>
+    <li>Under the mod you want, press <b>Download</b>, unzip it, then in DMM: <b>My Mods &gt; Add mods &gt; Open export file…</b> and pick <code>mod-interchange.json</code> in the unzipped folder.</li>
+    <li>Only enable one version of a mod at a time.</li>
   </ol>
-  <p class="small">Buttons do nothing? In DMM open <b>Settings &gt; Mods &gt; Mod sources &gt; Add source</b> and paste <code>{e(descriptor_url)}</code>, then pick {e(cfg['name'])} in the Mods store.</p>
+  <p class="small">When DMM 2.4 is out (stable), you can instead <a href="{e(add_link)}">add For friends as a mod source</a> once and use the one-click buttons, and updates arrive automatically. If DMM asks, press <b>Add</b>. Manual: <b>Settings &gt; Mods &gt; Mod sources &gt; Add source</b>, paste <code>{e(descriptor_url)}</code>.</p>
 </div>
 {''.join(cards) if cards else '<section class="card"><div class="body"><h2>Mods coming soon</h2><p>Nothing here yet. Check back later.</p></div></section>'}
 {tools_html}
