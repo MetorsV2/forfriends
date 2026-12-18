@@ -93,7 +93,16 @@
         ]
       },
       "imageFocus": "center 24%",
-      "cleared": true
+      "cleared": true,
+      "special": {
+        "title": {
+          "style": "rin",
+          "text": "RIN"
+        },
+        "headerAlt": "rin_destroyer.jpg",
+        "headerAltAnim": "rin-alt",
+        "headerAltFocus": "center 30%"
+      }
     },
     {
       "id": "kunigami",
