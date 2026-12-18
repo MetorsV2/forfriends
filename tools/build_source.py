@@ -88,6 +88,7 @@ SPECIAL_CSS = """
   .rin-glow, .rin-water { clip-path: polygon(-40% -50%, 52% -50%, 46% 150%, -40% 150%); }
   .rin-dglow, .rin-destroyer { clip-path: polygon(52% -50%, 140% -50%, 140% 150%, 46% 150%); }
   .rin-foam, .rin-spikes { display: none; }
+  .rin-alt { animation: none; }
   .bf-bolts.a { opacity: 1; }
 }
 """
@@ -121,6 +122,11 @@ def rin_css(steps=60, dur=6.0):
         kf["rin-d"].append(f"{pct} {{ clip-path: polygon(140% -50%, {', '.join(edge)}, 140% 150%); }}")
         foam = [f"{x - 1.6:.2f}% {y}%" for x, y in zip(xs, ys)] + [f"{x + 0.5:.2f}% {y}%" for x, y in reversed(list(zip(xs, ys)))]
         kf["rin-f"].append(f"{pct} {{ clip-path: polygon({', '.join(foam)}); }}")
+    alt = []
+    for i in range(steps + 1):
+        g = min(1.0, max(0.0, (_rin_win((i % steps) / steps) - 0.45) / 0.35))
+        alt.append(f"{100 * i / steps:.3f}% {{ opacity: {g * g * (3 - 2 * g):.3f}; }}")
+    kf["rin-alt"] = alt
     out = []
     for name, frames in kf.items():
         out.append(f"@keyframes {name} {{\n  " + "\n  ".join(frames) + "\n}")
@@ -145,6 +151,8 @@ RIN_CSS = """/* Rin: water floods the name, the black + green Destroyer side pus
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='49.8' cy='59.3' r='1.8' fill='%2370b5bb' opacity='0.61'/><circle cx='75.5' cy='51.9' r='0.8' fill='%2370b5bb' opacity='0.61'/><circle cx='19.7' cy='43.5' r='1.8' fill='%2370b5bb' opacity='0.75'/><circle cx='32.7' cy='14.6' r='1.3' fill='%2370b5bb' opacity='0.79'/><circle cx='11.1' cy='49.4' r='0.8' fill='%2370b5bb' opacity='0.88'/><circle cx='0.4' cy='61.9' r='0.8' fill='%234ff5e6' opacity='0.51'/><circle cx='76.9' cy='43.1' r='0.8' fill='%2370b5bb' opacity='0.88'/><circle cx='15.8' cy='77.2' r='1.3' fill='%2370b5bb' opacity='0.55'/><circle cx='13.3' cy='11.7' r='0.6' fill='%2370b5bb' opacity='0.80'/><circle cx='46.9' cy='47.7' r='1' fill='%2370b5bb' opacity='0.55'/><circle cx='24.5' cy='55.7' r='0.8' fill='%230e3b47' opacity='0.74'/><circle cx='4.6' cy='78.0' r='0.6' fill='%23a8302a' opacity='0.55'/><circle cx='32.3' cy='43.9' r='1.3' fill='%230e3b47' opacity='0.67'/><circle cx='0.7' cy='3.7' r='0.8' fill='%230e3b47' opacity='0.87'/><circle cx='9.5' cy='19.7' r='1.3' fill='%2370b5bb' opacity='0.55'/><circle cx='42.0' cy='62.0' r='0.6' fill='%230e3b47' opacity='0.78'/><circle cx='29.4' cy='23.7' r='1.3' fill='%23a8302a' opacity='0.40'/><circle cx='27.3' cy='48.9' r='0.8' fill='%2370b5bb' opacity='0.86'/><circle cx='43.6' cy='25.0' r='1' fill='%2370b5bb' opacity='0.79'/><circle cx='50.1' cy='57.7' r='1' fill='%23a8302a' opacity='0.44'/><circle cx='3.9' cy='78.9' r='1.8' fill='%23a8302a' opacity='0.37'/><circle cx='59.2' cy='27.5' r='1' fill='%230e3b47' opacity='0.58'/><circle cx='4.5' cy='73.3' r='0.6' fill='%234ff5e6' opacity='0.53'/><circle cx='16.6' cy='78.5' r='1.8' fill='%23a8302a' opacity='0.70'/><circle cx='63.0' cy='8.5' r='1.3' fill='%230e3b47' opacity='0.38'/><circle cx='33.7' cy='11.3' r='1.8' fill='%234ff5e6' opacity='0.89'/><circle cx='36.3' cy='39.1' r='1' fill='%230e3b47' opacity='0.51'/><circle cx='32.3' cy='11.7' r='1.3' fill='%234ff5e6' opacity='0.64'/><circle cx='14.4' cy='75.0' r='1' fill='%2370b5bb' opacity='0.62'/><circle cx='41.2' cy='43.8' r='1.8' fill='%230e3b47' opacity='0.78'/><circle cx='62.0' cy='55.6' r='0.6' fill='%230e3b47' opacity='0.55'/><circle cx='56.4' cy='22.5' r='1.3' fill='%2370b5bb' opacity='0.89'/><circle cx='57.3' cy='76.6' r='1' fill='%230e3b47' opacity='0.67'/><circle cx='0.9' cy='43.8' r='1' fill='%2370b5bb' opacity='0.50'/><circle cx='23.1' cy='40.0' r='1' fill='%2370b5bb' opacity='0.70'/><circle cx='59.0' cy='66.3' r='1' fill='%23a8302a' opacity='0.44'/><circle cx='69.4' cy='36.0' r='1' fill='%23a8302a' opacity='0.63'/><circle cx='42.3' cy='13.3' r='1' fill='%23a8302a' opacity='0.61'/><circle cx='55.3' cy='57.6' r='1.3' fill='%2370b5bb' opacity='0.78'/><circle cx='46.5' cy='53.2' r='1.3' fill='%2370b5bb' opacity='0.65'/><circle cx='69.4' cy='21.7' r='0.6' fill='%2370b5bb' opacity='0.67'/><circle cx='49.9' cy='14.5' r='0.8' fill='%230e3b47' opacity='0.37'/><circle cx='37.7' cy='18.1' r='0.6' fill='%234ff5e6' opacity='0.41'/><circle cx='77.4' cy='38.6' r='1.8' fill='%2370b5bb' opacity='0.61'/><circle cx='30.4' cy='48.9' r='1.8' fill='%2370b5bb' opacity='0.74'/><circle cx='29.9' cy='28.0' r='1' fill='%234ff5e6' opacity='0.83'/><circle cx='55.1' cy='43.8' r='0.6' fill='%230e3b47' opacity='0.52'/><circle cx='23.6' cy='41.0' r='1.8' fill='%2370b5bb' opacity='0.54'/><circle cx='10.3' cy='32.7' r='1.8' fill='%230e3b47' opacity='0.55'/><circle cx='11.4' cy='47.7' r='1.8' fill='%230e3b47' opacity='0.46'/><circle cx='10.6' cy='7.3' r='0.6' fill='%230e3b47' opacity='0.53'/><circle cx='73.3' cy='43.2' r='1' fill='%230e3b47' opacity='0.84'/><circle cx='30.1' cy='34.5' r='0.8' fill='%230e3b47' opacity='0.61'/><circle cx='56.7' cy='30.7' r='0.8' fill='%230e3b47' opacity='0.49'/><circle cx='78.5' cy='39.7' r='1.3' fill='%2370b5bb' opacity='0.87'/><circle cx='24.6' cy='74.4' r='0.8' fill='%230e3b47' opacity='0.42'/><circle cx='49.7' cy='35.5' r='1' fill='%2370b5bb' opacity='0.43'/><circle cx='31.4' cy='38.4' r='1.8' fill='%2370b5bb' opacity='0.86'/><circle cx='62.6' cy='19.7' r='1' fill='%234ff5e6' opacity='0.75'/><circle cx='22.9' cy='39.4' r='1.3' fill='%230e3b47' opacity='0.82'/><circle cx='70.5' cy='71.6' r='0.6' fill='%230e3b47' opacity='0.52'/><circle cx='42.7' cy='26.9' r='1' fill='%230e3b47' opacity='0.36'/><circle cx='28.0' cy='54.5' r='1.8' fill='%2370b5bb' opacity='0.35'/><circle cx='44.3' cy='54.9' r='0.6' fill='%234ff5e6' opacity='0.65'/><circle cx='1.2' cy='62.3' r='1.3' fill='%230e3b47' opacity='0.73'/><circle cx='76.3' cy='51.9' r='1.3' fill='%230e3b47' opacity='0.73'/><circle cx='57.6' cy='71.9' r='1.3' fill='%234ff5e6' opacity='0.39'/><circle cx='66.9' cy='55.6' r='1.3' fill='%230e3b47' opacity='0.71'/><circle cx='37.8' cy='24.9' r='0.8' fill='%230e3b47' opacity='0.65'/><circle cx='39.8' cy='26.5' r='0.8' fill='%230e3b47' opacity='0.65'/></svg>") 0 0 / 0.7em 0.7em repeat, radial-gradient(ellipse at 60% 40%, #0e3b47 0%, #04101d 55%, #010b1d 100%);
   -webkit-background-clip: text; background-clip: text; animation-name: rin-d, rinspeck; }
 @keyframes rinspeck { from { background-position: 0 0, 0 0; } to { background-position: 0 -1.4em, 0 0; } }
+.card .hero-alt { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; opacity: 0; }
+.rin-alt { animation: rin-alt 6s linear infinite; }
 .rin-spikes { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   filter: drop-shadow(0 0 3px rgba(79, 245, 230, .55)); }
 .rin-spikes polygon { fill: #03140f; stroke: #4ff5e6; stroke-width: .5; vector-effect: non-scaling-stroke; stroke-linejoin: miter; }
@@ -363,7 +371,7 @@ def main():
             }
         img_rel = f"media/{mod['image']}"
         shutil.copy(os.path.join(HERE, "media", mod["image"]), os.path.join(a.out, img_rel))
-        for key in ("headerVideo", "headerPoster"):
+        for key in ("headerVideo", "headerPoster", "headerAlt"):
             if (mod.get("special") or {}).get(key):
                 shutil.copy(os.path.join(HERE, "media", mod["special"][key]), os.path.join(a.out, "media", mod["special"][key]))
         description = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read().strip()
@@ -431,6 +439,10 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
                       + (f'<span class="credit">{e(sp["credit"])}</span>' if sp.get("credit") else "") + '</div>')
         else:
             header = f'<img src="./{e(m["img"])}" alt="{e(mod["title"])}" style="object-position: {e(mod.get("imageFocus", "center"))}">'
+            if sp.get("headerAlt"):
+                # Second picture that fades in over the first (Rin: shown while the Destroyer side is winning).
+                header = (f'<div class="hero-media">{header}<img class="hero-alt {e(sp.get("headerAltAnim", ""))}" src="./media/{e(sp["headerAlt"])}" '
+                          f'alt="" aria-hidden="true" style="object-position: {e(sp.get("headerAltFocus", "center"))}"></div>')
         if sp.get("title"):
             title_html = special_title(sp["title"], mod["title"], m["version"])
         else:
