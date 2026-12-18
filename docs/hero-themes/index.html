@@ -31,19 +31,20 @@ button:disabled,label.btn.off{opacity:.45;cursor:not-allowed}
 input[type=search]{font:16px system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);width:200px}
 main{padding:20px 0 48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;transition:border-color .25s,box-shadow .25s}
 .card.drag{outline:3px dashed var(--link);outline-offset:-3px}
 .card.mine{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.card.mine{grid-column:span 2;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
-.card .rs{display:none}.card.mine .rs{display:inline-flex;align-items:center;justify-content:center}
+
 .pic{position:relative;aspect-ratio:3/4;background:#241c1f var(--n) center top/cover no-repeat;display:grid;place-items:center}
-.card.mine .pic{background-image:var(--g)}
+.pic::after{content:"";position:absolute;inset:0;background:var(--g) center top/cover no-repeat;opacity:0;transition:opacity .4s ease}
+.card.mine .pic::after{opacity:1}
+.pic{cursor:pointer}.pic .nm,.pic .badge{z-index:1}
 .pic .ini{font:800 64px system-ui,sans-serif;color:#ffffff33}
 .nm{position:absolute;left:0;right:0;bottom:0;margin:0;padding:36px 8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88) 55%);font:900 17px/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:center;color:#fff;text-shadow:0 2px 3px #000}
-.badge{position:absolute;top:8px;right:8px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;display:none}
-.card.mine .badge{display:block}
+.badge{position:absolute;top:8px;right:8px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+.card.mine .badge{opacity:1;transform:none}
 .body{padding:10px;display:grid;gap:8px}
-.src{font-size:13px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.mine .src{color:var(--link)}
 .songs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .songs:empty{display:none}
@@ -57,6 +58,21 @@ main{padding:20px 0 48px}
 .row{display:flex;gap:6px}
 .row .btn,.row button{flex:1 1 auto;min-height:38px;padding:0 8px;font-size:14px}
 .row button{flex:0 1 auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(420px,100vw);background:var(--panel);border-left:1px solid var(--line2);box-shadow:-16px 0 40px #000a;display:grid;grid-template-rows:auto minmax(0,1fr) auto;transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+.drawer.open{transform:none;visibility:visible;transition:transform .28s ease}
+.drawer:focus{outline:none}
+.card.sel{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.drawer.drag{outline:3px dashed var(--link);outline-offset:-6px}
+.dh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.th{flex:none;width:60px;height:81px;border-radius:8px;background:#241c1f center top/cover no-repeat}
+.dh h2{margin:0;font:900 22px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase}
+.dh .grow{flex:1}
+.dl{overflow:auto;padding:14px 16px;align-content:start}
+.dl .song{padding:8px 10px}
+.dl .fn{font-size:14px}
+.empty{color:var(--mute);font-size:14px;padding:4px 0}
+.df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.df .btn{flex:1}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
 .warn{background:var(--acc);color:#fff;padding:10px 20px;display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -83,6 +99,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  <button class="main" id="build" disabled>Download VPK</button>
 </div></div>
 <main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+<aside class="drawer" id="drawer" data-k="" tabindex="-1" aria-label="Songs for this hero">
+ <div class="dh"><div class="th" id="dth"></div><div class="grow"><h2 id="dname"></h2><div class="src" id="dsrc"></div></div><button id="dclose" aria-label="Close">✕</button></div>
+ <ul class="songs dl" id="dlist"></ul>
+ <div class="df"><label class="btn" id="dadd">Add song<input type="file" multiple accept="audio/*,.mp3,.ogg,.wav,.m4a,.webm,.flac,.opus" data-a="file"></label><button data-a="clear" id="dclear">Remove all</button></div>
+</aside>
 <footer><div class="wrap">
  <p>The hover script is from <a href="https://gamebanana.com/sounds/92990">Hero Specific Theme Songs</a> by its GameBanana author, used with their reupload-with-credit permission. This page only adds a song list to it. A hero switches to their gloat picture once they have a song. No songs are included in this page. Everything runs in your browser and nothing is uploaded.</p>
  <p>Songs are saved as Opus audio in WebM files, which Deadlock's video player plays. They loop while you hover. Only one hero theme pack should be on at a time in Deadlock Mod Manager, since they replace the same files.</p>
@@ -115,20 +136,34 @@ function songHtml(k,s){
 }
 function render(){
  $("grid").innerHTML=H.map(([n,k])=>`<div class="card" id="c_${k}" data-k="${k}">
- <div class="pic"${IMG[k]?` style="--n:url(${IMG[k]});--g:url(${GLOAT[k]||IMG[k]})"`:""}>${IMG[k]?"":`<span class="ini" aria-hidden="true">${esc(n[0].toUpperCase())}</span>`}<h2 class="nm">${esc(n)}</h2><span class="badge" id="b_${k}"></span></div>
+ <div class="pic" data-a="edit"${IMG[k]?` style="--n:url(${IMG[k]});--g:url(${GLOAT[k]||IMG[k]})"`:""}>${IMG[k]?"":`<span class="ini" aria-hidden="true">${esc(n[0].toUpperCase())}</span>`}<h2 class="nm">${esc(n)}</h2><span class="badge" id="b_${k}"></span></div>
  <div class="body"><div class="src" id="s_${k}"></div>
- <ul class="songs" id="l_${k}"></ul>
- <div class="row"><label class="btn" id="a_${k}">Add song<input type="file" multiple accept="audio/*,.mp3,.ogg,.wav,.m4a,.webm,.flac,.opus" data-a="file"></label><button class="rs" data-a="clear" title="Remove all songs for this hero">Reset</button></div></div></div>`).join("");
+ <div class="row"><label class="btn" id="a_${k}">Add song<input type="file" multiple accept="audio/*,.mp3,.ogg,.wav,.m4a,.webm,.flac,.opus" data-a="file"></label><button data-a="edit" id="e_${k}" aria-label="Edit songs for ${esc(n)}">Edit</button></div></div></div>`).join("");
  for(const k in S)upd(k);
 }
+const summary=n=>n===0?"No song yet":n===1?"1 song":`${n} songs, shuffled`;
+function note(k,text){$("s_"+k).textContent=text;if(dk()===k)$("dsrc").textContent=text}
 function upd(k){
- const h=S[k],n=h.songs.length;
+ const h=S[k],n=h.songs.length,full=n>=MAX_SONGS;
  $("c_"+k).classList.toggle("mine",n>0);
- $("s_"+k).textContent=n===0?"No song yet":n===1?"1 song":`${n} songs, random each hover`;$("b_"+k).textContent=n===1?"1 song":n+" songs";
- $("l_"+k).innerHTML=h.songs.map(s=>songHtml(k,s)).join("");
- $("a_"+k).classList.toggle("off",n>=MAX_SONGS);$("a_"+k).querySelector("input").disabled=n>=MAX_SONGS;
+ $("s_"+k).textContent=summary(n);if(n)$("b_"+k).textContent=n===1?"1 song":n+" songs";
+ $("e_"+k).disabled=!n;
+ $("a_"+k).classList.toggle("off",full);$("a_"+k).querySelector("input").disabled=full;
+ if(dk()===k)drawerRender();
  status();
 }
+const dk=()=>$("drawer").classList.contains("open")?$("drawer").dataset.k:null;
+function drawerRender(){
+ const k=$("drawer").dataset.k,h=S[k],n=h.songs.length;
+ $("dth").style.backgroundImage=IMG[k]?`url(${n&&GLOAT[k]?GLOAT[k]:IMG[k]})`:"";
+ $("dname").textContent=h.name;$("dsrc").textContent=summary(n);
+ $("dlist").innerHTML=n?h.songs.map(s=>songHtml(k,s)).join(""):'<li class="empty">Drop audio files here or press Add song.</li>';
+ $("dclear").disabled=!n;$("dadd").classList.toggle("off",n>=MAX_SONGS);$("dadd").querySelector("input").disabled=n>=MAX_SONGS;
+}
+function openDrawer(k){const d=$("drawer");if(d.dataset.k!==k)stop();d.dataset.k=k;d.classList.add("open");drawerRender();document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel"));$("c_"+k).classList.add("sel");d.focus({preventScroll:true})}
+function closeDrawer(){const d=$("drawer");if(!d.classList.contains("open"))return;stop();d.classList.remove("open");$("c_"+d.dataset.k).classList.remove("sel");const e=$("e_"+d.dataset.k);if(e&&!e.disabled)e.focus({preventScroll:true})}
+$("dclose").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 function status(){
  let heroes=0,songs=0;for(const [,k] of H){const n=S[k].songs.length;if(n){heroes++;songs+=n}}
  $("status").textContent=songs?`${songs} song${songs>1?"s":""} on ${heroes} hero${heroes>1?"es":""}, ${H.length-heroes} heroes silent.`:"No songs yet.";
@@ -137,17 +172,17 @@ function status(){
 const find=id=>{for(const k in S){const s=S[k].songs.find(x=>x.id===id);if(s)return [k,s]}return []};
 async function addFiles(k,files){
  for(const f of files){
-  if(S[k].songs.length>=MAX_SONGS){$("s_"+k).textContent=`Up to ${MAX_SONGS} songs per hero.`;return}
-  $("s_"+k).textContent="Reading "+f.name+"...";
+  if(S[k].songs.length>=MAX_SONGS){note(k,`Up to ${MAX_SONGS} songs per hero.`);return}
+  note(k,"Reading "+f.name+"...");
   try{const buf=await actx().decodeAudioData(await f.arrayBuffer());S[k].songs.push({id:++uid,kind:"new",buf,file:f.name,start:0,len:Math.ceil(buf.duration)});upd(k)}
-  catch(e){$("s_"+k).textContent="Couldn't read "+f.name+". Try an MP3 or WAV."}
+  catch(e){note(k,"Couldn't read "+f.name+". Try an MP3 or WAV.")}
  }
 }
 function stop(){if(playing){try{playing.src.stop()}catch(e){}const b=document.querySelector(`button[data-a="play"][data-s="${playing.id}"]`);if(b){b.textContent="▶";b.title="Play"}playing=null}}
 async function play(id){
  const was=playing&&playing.id===id;stop();if(was)return;
  const [k,s]=find(id);if(!s)return;let buf=s.buf,off=s.start,dur=s.len;
- if(s.kind==="pack"){try{buf=await actx().decodeAudioData(s.bytes.slice(0).buffer);off=0;dur=buf.duration}catch(e){$("s_"+k).textContent="Your browser can't preview this file";return}}
+ if(s.kind==="pack"){try{buf=await actx().decodeAudioData(s.bytes.slice(0).buffer);off=0;dur=buf.duration}catch(e){note(k,"Your browser can't preview this file");return}}
  const c=actx();await c.resume();const src=c.createBufferSource();src.buffer=buf;const g=c.createGain();
  const v=s.kind==="new"?gainFor(buf,off,dur):1,t=c.currentTime;
  if(s.kind==="new"){const fo=fadeOut(dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+FADE_IN);g.gain.setValueAtTime(v,t+dur-fo);g.gain.linearRampToValueAtTime(0,t+dur)}
@@ -159,22 +194,24 @@ function gainFor(buf,off,dur){ // match pack loudness
  for(let ch=0;ch<buf.numberOfChannels;ch++){const d=buf.getChannelData(ch);for(let i=a;i<b;i+=4){sum+=d[i]*d[i];n++}}
  const rms=Math.sqrt(sum/Math.max(n,1))||1e-4;return Math.min(4,TARGET_RMS/rms);
 }
-const grid=$("grid");
-grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.closest(".card").dataset.k;
+const keyOf=el=>{const c=el.closest("[data-k]");return c?c.dataset.k:null};
+document.addEventListener("click",e=>{const b=e.target.closest("button,.pic");if(!b||!b.dataset.a)return;const k=keyOf(b);if(!k)return;
+ if(b.dataset.a==="edit"){if(S[k].songs.length||b.classList.contains("pic"))openDrawer(k)}
  if(b.dataset.a==="play")play(+b.dataset.s);
  if(b.dataset.a==="del"){const id=+b.dataset.s;stop();S[k].songs=S[k].songs.filter(s=>s.id!==id);upd(k)}
  if(b.dataset.a==="clear"){stop();S[k].songs=[];upd(k)}});
-grid.addEventListener("change",e=>{const t=e.target,c=t.closest(".card");if(!c)return;
- if(t.dataset.a==="file"&&t.files.length){stop();addFiles(c.dataset.k,[...t.files]);t.value=""}});
-grid.addEventListener("input",e=>{const t=e.target;if(!t.dataset.t)return;const [k,s]=find(+t.dataset.s);if(!s)return;
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.a!=="file"||!t.files.length)return;const k=keyOf(t);if(!k)return;
+ stop();addFiles(k,[...t.files]);t.value=""});
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset.t)return;const [k,s]=find(+t.dataset.s);if(!s)return;
  if(playing&&playing.id===s.id)stop();
  if(t.dataset.t==="start"){s.start=+t.value;s.len=Math.max(1,Math.min(s.len,Math.ceil(s.buf.duration-s.start)));
   const L=t.closest(".trim").querySelector('[data-t="len"]');L.max=Math.max(1,Math.ceil(s.buf.duration-s.start));L.value=s.len;L.nextElementSibling.value=fmt(s.len)}
  else s.len=+t.value;
  t.nextElementSibling.value=fmt(+t.value)});
-grid.addEventListener("dragover",e=>{const c=e.target.closest(".card");if(c){e.preventDefault();c.classList.add("drag")}});
-grid.addEventListener("dragleave",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.classList.remove("drag")});
-grid.addEventListener("drop",e=>{const c=e.target.closest(".card");if(!c)return;e.preventDefault();c.classList.remove("drag");const f=[...e.dataTransfer.files];if(f.length){stop();addFiles(c.dataset.k,f)}});
+const dropBox=e=>e.target.closest&&e.target.closest(".card,.drawer");
+document.addEventListener("dragover",e=>{const c=dropBox(e);if(c){e.preventDefault();c.classList.add("drag")}});
+document.addEventListener("dragleave",e=>{const c=dropBox(e);if(c&&!c.contains(e.relatedTarget))c.classList.remove("drag")});
+document.addEventListener("drop",e=>{const c=dropBox(e);if(!c)return;e.preventDefault();c.classList.remove("drag");const k=c.dataset.k;const f=[...e.dataTransfer.files];if(k&&f.length){stop();addFiles(k,f)}});
 $("q").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();for(const [n,k] of H)$("c_"+k).style.display=n.includes(q)?"":"none"});
 let armed=null;
 $("clearAll").addEventListener("click",e=>{const b=e.currentTarget;
