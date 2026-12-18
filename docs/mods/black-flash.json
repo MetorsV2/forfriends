@@ -3,7 +3,7 @@
   "title": "Black Flash",
   "availability": "available",
   "isNsfw": false,
-  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Kanji and sounds show for anyone nearby. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Hits on troopers, bosses and props never trigger it.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.\n- Thunder built from pieces of a fan-made \"Maximum Black Flash Sound Re-Design\".",
+  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Friends who have the mod see the same Black Flash on the same punch, and when you land the big one they see the lightning pillar strike from up to about 85 m away, with quiet thunder from where it hits. **Friends must pick the same chance version as you** for the rolls to match. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Hits on troopers, bosses and props never trigger it.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.\n- Thunder built from pieces of a fan-made \"Maximum Black Flash Sound Re-Design\".",
   "descriptionFormat": "markdown",
   "author": "MetorS",
   "contentType": "other",
@@ -19,24 +19,24 @@
     "../media/black-flash.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
-  "updatedAt": "2026-12-18T15:10:51Z",
+  "updatedAt": "2026-12-18T15:21:50Z",
   "release": {
-    "id": "black-flash-v28",
-    "contentRevision": "black-flash-v28-r1",
-    "version": "v28",
-    "publishedAt": "2026-12-18T15:10:51Z",
-    "changelog": "v28: the big one (3 in a row) is remade: a 3D lightning strike smites down from the sky, ground cracks, dust and rocks fly, aftershock lightning, spark flashes, thunder, anime impact stars and glass shards, screen cracks now sit behind the kanji. Sound fixes: no more doubled voice or music on the big one.",
+    "id": "black-flash-v29",
+    "contentRevision": "black-flash-v29-r1",
+    "version": "v29",
+    "publishedAt": "2026-12-18T15:21:50Z",
+    "changelog": "v29: friends with the mod now see your Black Flash on the same punch (same roll on every PC), and your big one strikes as a lightning pillar they can see up to about 85 m away, bigger the further they are. Louder thunder. Far-away players only hear quiet 3D thunder, no full-volume sounds.",
     "artifacts": [
       {
         "id": "black-flash-normal",
         "filename": "black_flash_normal.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v28/black_flash_normal.zip"
+          "url": "../files/black-flash/v29/black_flash_normal.zip"
         },
-        "size": 10094973,
+        "size": 10120179,
         "hashes": {
-          "sha256": "e75168d33b0c3f548ecb722f1759c04b10e7f4b93610dba2fa9b78b70702db15"
+          "sha256": "1c926df1b21ad368ecee3af0622dac94dfcfa0cf9599839583700135a788aecf"
         }
       },
       {
@@ -44,11 +44,11 @@
         "filename": "black_flash_high.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v28/black_flash_high.zip"
+          "url": "../files/black-flash/v29/black_flash_high.zip"
         },
-        "size": 10094970,
+        "size": 10120169,
         "hashes": {
-          "sha256": "293382a655563e1146785cf2dc7ab74a2d6f69c551ce975d4fea4970086a5552"
+          "sha256": "4fa112728e325d268063312a4c6896e19e9c65e078265eaced45fb2566d0f4a3"
         }
       },
       {
@@ -56,11 +56,11 @@
         "filename": "black_flash_test.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v28/black_flash_test.zip"
+          "url": "../files/black-flash/v29/black_flash_test.zip"
         },
-        "size": 10094972,
+        "size": 10120170,
         "hashes": {
-          "sha256": "aba24d589552efc127666c5268bf69348d7ee08bfb38ed5ce14f83d7288a656b"
+          "sha256": "566428706f1ae95a9456aa54f8388e930d47a30b7cbdfc42a114b0d597ddbae1"
         }
       }
     ],
