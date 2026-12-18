@@ -1,5 +1,5 @@
 {
-  "snapshotId": "snap-f57d4e2606402c44",
+  "snapshotId": "snap-131b87b624ee8ca4",
   "items": [
     {
       "id": "black-flash",
@@ -33,6 +33,21 @@
         "model change"
       ],
       "detailUrl": "./mods/rin.json"
+    },
+    {
+      "id": "kunigami",
+      "title": "Kunigami",
+      "availability": "available",
+      "isNsfw": false,
+      "author": "MetorS",
+      "contentType": "skins",
+      "tags": [
+        "rensuke kunigami",
+        "blue lock",
+        "abrams",
+        "skin"
+      ],
+      "detailUrl": "./mods/kunigami.json"
     }
   ]
 }

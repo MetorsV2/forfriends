@@ -1,0 +1,46 @@
+{
+  "id": "kunigami",
+  "title": "Kunigami",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "Rensuke Kunigami from Blue Lock for Abrams.\n\nTip: if the ability names don't show, move this mod above \"Unstoppable\" in DMM.",
+  "descriptionFormat": "markdown",
+  "author": "MetorS",
+  "contentType": "skins",
+  "tags": [
+    "rensuke kunigami",
+    "blue lock",
+    "abrams",
+    "skin"
+  ],
+  "images": [
+    "../media/kunigami_tg_poster.jpg"
+  ],
+  "homepageUrl": "https://metorsv2.github.io/forfriends/#kunigami",
+  "updatedAt": "2026-12-18T04:49:41Z",
+  "release": {
+    "id": "kunigami-v30",
+    "contentRevision": "kunigami-v30-r1",
+    "version": "v30",
+    "publishedAt": "2026-12-18T04:49:41Z",
+    "changelog": "v30: Kunigami model, animations, voice, cards and ability names for Abrams.",
+    "artifacts": [
+      {
+        "id": "kunigami-abrams",
+        "filename": "kunigami_abrams.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/kunigami/v30/kunigami_abrams.zip"
+        },
+        "size": 22704708,
+        "hashes": {
+          "sha256": "d496c96f7045202745d0303f19b5f80772ca41e619cabde60030dbb161d3a3a7"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "manual"
+    }
+  },
+  "hero": "abrams"
+}
