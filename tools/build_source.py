@@ -52,9 +52,9 @@ SPECIAL_CSS = """
 .card.special { border: 2px solid #ff7417; box-shadow: 0 0 0 4px #2a0a03, 0 0 28px rgba(255, 116, 23, .35); }
 .card.special .btn.primary { background: #ff7417; border-color: #ffc93a; color: #2a0a03; }
 .card.special-rin { border: 2px solid transparent;
-  background: linear-gradient(#161214, #161214) padding-box, linear-gradient(90deg, #3aa0ff, #1d6bff 46%, #0e2a17 50%, #39ff7a) border-box;
-  box-shadow: -14px 0 30px -10px rgba(58, 160, 255, .5), 14px 0 30px -10px rgba(57, 255, 122, .45); }
-.card.special-rin .btn.primary { background: linear-gradient(90deg, #1d6bff, #0f8a48); border-color: #6fd0ff; color: #fff; }
+  background: linear-gradient(#161214, #161214) padding-box, linear-gradient(90deg, #3aa0ff, #1d6bff 46%, #0e3b47 54%, #4ff5e6) border-box;
+  box-shadow: -14px 0 30px -10px rgba(58, 160, 255, .5), 14px 0 30px -10px rgba(79, 245, 230, .45); }
+.card.special-rin .btn.primary { background: linear-gradient(90deg, #1d6bff, #0e3b47); border-color: #4ff5e6; color: #fff; }
 .card.special-blackflash { border: 2px solid #b3122a; box-shadow: 0 0 0 4px #050505, 0 0 26px rgba(200, 20, 45, .35); }
 .card.special-blackflash .btn.primary { background: #0a0a0a; border-color: #e0303f; color: #fff; box-shadow: 0 0 10px rgba(224, 48, 63, .4); }
 .card h2.st { margin: 10px 0 0; text-align: center; font: 400 clamp(48px, 11vw, 92px)/1.05 "StTitle", Impact, sans-serif; letter-spacing: .06em; }
@@ -65,25 +65,6 @@ SPECIAL_CSS = """
 @keyframes kpulse {
   0%, 100% { text-shadow: 0 0 4px rgba(255, 140, 40, .55), 0 0 14px rgba(255, 110, 20, .30); }
   50% { text-shadow: 0 0 8px rgba(255, 160, 60, .95), 0 0 26px rgba(255, 116, 23, .75), 0 0 52px rgba(255, 90, 10, .45); }
-}
-/* Rin: left half flowing water, right half black + green Destroyer (clean diagonal split) */
-.st-rin .st-word { padding: 0 .1em; }
-.rin-glow, .rin-water { display: block; clip-path: polygon(-40% -50%, 65% -50%, 37% 150%, -40% 150%); }
-.rin-glow { color: #2f8cff; animation: wpulse 3.2s ease-in-out infinite; }
-.rin-water { position: absolute; inset: 0; padding: 0 .1em; color: transparent;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='40'><rect width='160' height='40' fill='%23125fd0'/><path d='M0 8 Q20 2 40 8 T80 8 T120 8 T160 8 V20 H0Z' fill='%232f8cff'/><path d='M0 22 Q20 16 40 22 T80 22 T120 22 T160 22 V30 H0Z' fill='%230b4fb3'/><path d='M0 10 Q20 4 40 10 T80 10 T120 10 T160 10' stroke='%23d4f2ff' stroke-width='2' fill='none' opacity='.8'/><path d='M0 31 Q20 26 40 31 T80 31 T120 31 T160 31' stroke='%238fd3ff' stroke-width='1.5' fill='none' opacity='.6'/></svg>") 0 0 / 0.9em 0.45em repeat, #125fd0; -webkit-background-clip: text; background-clip: text;
-  animation: rinflow 2.4s linear infinite; }
-@keyframes rinflow { from { background-position: 0 0; } to { background-position: 0.9em 0; } }
-@keyframes wpulse {
-  0%, 100% { text-shadow: 0 0 4px rgba(58, 160, 255, .5), 0 0 14px rgba(30, 120, 255, .3); }
-  50% { text-shadow: 0 0 8px rgba(120, 200, 255, .95), 0 0 26px rgba(58, 160, 255, .7), 0 0 36px rgba(20, 90, 220, .4); }
-}
-.rin-destroyer { position: absolute; inset: 0; padding: 0 .1em; color: #040704; -webkit-text-stroke: .018em #39ff7a;
-  clip-path: polygon(65% -50%, 140% -50%, 140% 150%, 37% 150%);
-  animation: dpulse 3.2s ease-in-out infinite; }
-@keyframes dpulse {
-  0%, 100% { text-shadow: 0 0 4px rgba(57, 255, 122, .45), 0 0 14px rgba(20, 200, 80, .25); }
-  50% { text-shadow: 0 0 8px rgba(90, 255, 140, .9), 0 0 26px rgba(57, 255, 122, .65), 0 0 36px rgba(10, 160, 60, .35); }
 }
 /* Black Flash: black name, red rim, black lightning strikes */
 .bf-text { color: #070707; -webkit-text-stroke: .018em #d4102a; animation: bfglow 3.6s infinite; }
@@ -103,11 +84,135 @@ SPECIAL_CSS = """
 .bf-bolts .k.br { stroke-width: 2.2; }
 @keyframes bflash { 0%, 15% { opacity: 0; } 16% { opacity: 1; } 19% { opacity: .25; } 21% { opacity: 1; } 30%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .ember, .rin-glow, .rin-water, .rin-destroyer, .bf-text, .bf-bolts { animation: none; }
+  .ember, .rin-glow, .rin-water, .rin-foam, .rin-dglow, .rin-destroyer, .rin-ws, .bf-text, .bf-bolts { animation: none; }
+  .rin-glow, .rin-water { clip-path: polygon(-40% -50%, 52% -50%, 46% 150%, -40% 150%); }
+  .rin-dglow, .rin-destroyer { clip-path: polygon(52% -50%, 140% -50%, 140% 150%, 46% 150%); }
+  .rin-foam, .rin-spikes { display: none; }
   .bf-bolts.a { opacity: 1; }
 }
 """
 
+
+
+def _rin_front(u, y):
+    """Water/Destroyer boundary x (% of word width) at loop time u (0..1) and height y (%).
+    Water floods in, Destroyer pushes it back in three shoves until little is left, then the water
+    swells back to the start: all terms are periodic in u, so the loop is seamless."""
+    import math
+    if u < 0.8:
+        k = u / 0.8
+        base = 74 - 52 * (k * k * (3 - 2 * k)) + 5 * math.sin(math.pi * 6 * k) * math.sin(math.pi * k)
+    else:
+        k = (u - 0.8) / 0.2
+        base = 22 + 52 * (k * k * (3 - 2 * k))
+    wave = 3.2 * math.sin(2 * math.pi * (y / 70 + 3 * u)) + 1.6 * math.sin(2 * math.pi * (y / 26 - 5 * u))
+    return base + wave
+
+
+def rin_css(steps=60, dur=6.0):
+    ys = [-50, -10] + list(range(0, 101, 8)) + [110, 150]
+    kf = {"rin-w": [], "rin-d": [], "rin-f": []}
+    for i in range(steps + 1):
+        u = (i % steps) / steps
+        pct = f"{100 * i / steps:.3f}%"
+        xs = [_rin_front(u, y) for y in ys]
+        edge = [f"{x:.2f}% {y}%" for x, y in zip(xs, ys)]
+        kf["rin-w"].append(f"{pct} {{ clip-path: polygon(-40% -50%, {', '.join(edge)}, -40% 150%); }}")
+        kf["rin-d"].append(f"{pct} {{ clip-path: polygon(140% -50%, {', '.join(edge)}, 140% 150%); }}")
+        foam = [f"{x - 1.6:.2f}% {y}%" for x, y in zip(xs, ys)] + [f"{x + 0.5:.2f}% {y}%" for x, y in reversed(list(zip(xs, ys)))]
+        kf["rin-f"].append(f"{pct} {{ clip-path: polygon({', '.join(foam)}); }}")
+    out = []
+    for name, frames in kf.items():
+        out.append(f"@keyframes {name} {{\n  " + "\n  ".join(frames) + "\n}")
+    return "\n".join(out).replace("6.0s", f"{dur}s") + "\n"
+
+
+RIN_CSS = """/* Rin: water floods the name, the black + green Destroyer side pushes it back, loop */
+.st-rin .st-word { padding: 0 .1em; }
+.rin-glow, .rin-water, .rin-foam, .rin-dglow, .rin-destroyer { animation-duration: 6s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.rin-glow { display: block; color: #2f8cff; animation-name: rin-w, wpulse; }
+.rin-water { position: absolute; inset: 0; padding: 0 .1em; color: transparent;
+  background:
+    url("WAVE_A") 0 0 / 0.9em 0.42em repeat,
+    url("WAVE_B") 0 0 / 1.7em 0.8em repeat,
+    linear-gradient(180deg, #9fe0ff 0%, #3aa0ff 30%, #1667d8 62%, #08357f 100%);
+  -webkit-background-clip: text; background-clip: text;
+  filter: url(#st-ripple);
+  animation-name: rin-w, rinflow; }
+.rin-foam { position: absolute; inset: 0; padding: 0 .1em; color: #e9f9ff; opacity: .85; animation-name: rin-f; }
+.rin-dglow { position: absolute; inset: 0; padding: 0 .1em; color: #04101d; animation-name: rin-d, dpulse; }
+.rin-destroyer { position: absolute; inset: 0; padding: 0 .1em; color: transparent; -webkit-text-stroke: .018em #4ff5e6;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='49.8' cy='59.3' r='1.8' fill='%2370b5bb' opacity='0.61'/><circle cx='75.5' cy='51.9' r='0.8' fill='%2370b5bb' opacity='0.61'/><circle cx='19.7' cy='43.5' r='1.8' fill='%2370b5bb' opacity='0.75'/><circle cx='32.7' cy='14.6' r='1.3' fill='%2370b5bb' opacity='0.79'/><circle cx='11.1' cy='49.4' r='0.8' fill='%2370b5bb' opacity='0.88'/><circle cx='0.4' cy='61.9' r='0.8' fill='%234ff5e6' opacity='0.51'/><circle cx='76.9' cy='43.1' r='0.8' fill='%2370b5bb' opacity='0.88'/><circle cx='15.8' cy='77.2' r='1.3' fill='%2370b5bb' opacity='0.55'/><circle cx='13.3' cy='11.7' r='0.6' fill='%2370b5bb' opacity='0.80'/><circle cx='46.9' cy='47.7' r='1' fill='%2370b5bb' opacity='0.55'/><circle cx='24.5' cy='55.7' r='0.8' fill='%230e3b47' opacity='0.74'/><circle cx='4.6' cy='78.0' r='0.6' fill='%23a8302a' opacity='0.55'/><circle cx='32.3' cy='43.9' r='1.3' fill='%230e3b47' opacity='0.67'/><circle cx='0.7' cy='3.7' r='0.8' fill='%230e3b47' opacity='0.87'/><circle cx='9.5' cy='19.7' r='1.3' fill='%2370b5bb' opacity='0.55'/><circle cx='42.0' cy='62.0' r='0.6' fill='%230e3b47' opacity='0.78'/><circle cx='29.4' cy='23.7' r='1.3' fill='%23a8302a' opacity='0.40'/><circle cx='27.3' cy='48.9' r='0.8' fill='%2370b5bb' opacity='0.86'/><circle cx='43.6' cy='25.0' r='1' fill='%2370b5bb' opacity='0.79'/><circle cx='50.1' cy='57.7' r='1' fill='%23a8302a' opacity='0.44'/><circle cx='3.9' cy='78.9' r='1.8' fill='%23a8302a' opacity='0.37'/><circle cx='59.2' cy='27.5' r='1' fill='%230e3b47' opacity='0.58'/><circle cx='4.5' cy='73.3' r='0.6' fill='%234ff5e6' opacity='0.53'/><circle cx='16.6' cy='78.5' r='1.8' fill='%23a8302a' opacity='0.70'/><circle cx='63.0' cy='8.5' r='1.3' fill='%230e3b47' opacity='0.38'/><circle cx='33.7' cy='11.3' r='1.8' fill='%234ff5e6' opacity='0.89'/><circle cx='36.3' cy='39.1' r='1' fill='%230e3b47' opacity='0.51'/><circle cx='32.3' cy='11.7' r='1.3' fill='%234ff5e6' opacity='0.64'/><circle cx='14.4' cy='75.0' r='1' fill='%2370b5bb' opacity='0.62'/><circle cx='41.2' cy='43.8' r='1.8' fill='%230e3b47' opacity='0.78'/><circle cx='62.0' cy='55.6' r='0.6' fill='%230e3b47' opacity='0.55'/><circle cx='56.4' cy='22.5' r='1.3' fill='%2370b5bb' opacity='0.89'/><circle cx='57.3' cy='76.6' r='1' fill='%230e3b47' opacity='0.67'/><circle cx='0.9' cy='43.8' r='1' fill='%2370b5bb' opacity='0.50'/><circle cx='23.1' cy='40.0' r='1' fill='%2370b5bb' opacity='0.70'/><circle cx='59.0' cy='66.3' r='1' fill='%23a8302a' opacity='0.44'/><circle cx='69.4' cy='36.0' r='1' fill='%23a8302a' opacity='0.63'/><circle cx='42.3' cy='13.3' r='1' fill='%23a8302a' opacity='0.61'/><circle cx='55.3' cy='57.6' r='1.3' fill='%2370b5bb' opacity='0.78'/><circle cx='46.5' cy='53.2' r='1.3' fill='%2370b5bb' opacity='0.65'/><circle cx='69.4' cy='21.7' r='0.6' fill='%2370b5bb' opacity='0.67'/><circle cx='49.9' cy='14.5' r='0.8' fill='%230e3b47' opacity='0.37'/><circle cx='37.7' cy='18.1' r='0.6' fill='%234ff5e6' opacity='0.41'/><circle cx='77.4' cy='38.6' r='1.8' fill='%2370b5bb' opacity='0.61'/><circle cx='30.4' cy='48.9' r='1.8' fill='%2370b5bb' opacity='0.74'/><circle cx='29.9' cy='28.0' r='1' fill='%234ff5e6' opacity='0.83'/><circle cx='55.1' cy='43.8' r='0.6' fill='%230e3b47' opacity='0.52'/><circle cx='23.6' cy='41.0' r='1.8' fill='%2370b5bb' opacity='0.54'/><circle cx='10.3' cy='32.7' r='1.8' fill='%230e3b47' opacity='0.55'/><circle cx='11.4' cy='47.7' r='1.8' fill='%230e3b47' opacity='0.46'/><circle cx='10.6' cy='7.3' r='0.6' fill='%230e3b47' opacity='0.53'/><circle cx='73.3' cy='43.2' r='1' fill='%230e3b47' opacity='0.84'/><circle cx='30.1' cy='34.5' r='0.8' fill='%230e3b47' opacity='0.61'/><circle cx='56.7' cy='30.7' r='0.8' fill='%230e3b47' opacity='0.49'/><circle cx='78.5' cy='39.7' r='1.3' fill='%2370b5bb' opacity='0.87'/><circle cx='24.6' cy='74.4' r='0.8' fill='%230e3b47' opacity='0.42'/><circle cx='49.7' cy='35.5' r='1' fill='%2370b5bb' opacity='0.43'/><circle cx='31.4' cy='38.4' r='1.8' fill='%2370b5bb' opacity='0.86'/><circle cx='62.6' cy='19.7' r='1' fill='%234ff5e6' opacity='0.75'/><circle cx='22.9' cy='39.4' r='1.3' fill='%230e3b47' opacity='0.82'/><circle cx='70.5' cy='71.6' r='0.6' fill='%230e3b47' opacity='0.52'/><circle cx='42.7' cy='26.9' r='1' fill='%230e3b47' opacity='0.36'/><circle cx='28.0' cy='54.5' r='1.8' fill='%2370b5bb' opacity='0.35'/><circle cx='44.3' cy='54.9' r='0.6' fill='%234ff5e6' opacity='0.65'/><circle cx='1.2' cy='62.3' r='1.3' fill='%230e3b47' opacity='0.73'/><circle cx='76.3' cy='51.9' r='1.3' fill='%230e3b47' opacity='0.73'/><circle cx='57.6' cy='71.9' r='1.3' fill='%234ff5e6' opacity='0.39'/><circle cx='66.9' cy='55.6' r='1.3' fill='%230e3b47' opacity='0.71'/><circle cx='37.8' cy='24.9' r='0.8' fill='%230e3b47' opacity='0.65'/><circle cx='39.8' cy='26.5' r='0.8' fill='%230e3b47' opacity='0.65'/></svg>") 0 0 / 0.7em 0.7em repeat, radial-gradient(ellipse at 60% 40%, #0e3b47 0%, #04101d 55%, #010b1d 100%);
+  -webkit-background-clip: text; background-clip: text; animation-name: rin-d, rinspeck; }
+@keyframes rinspeck { from { background-position: 0 0, 0 0; } to { background-position: 0 -1.4em, 0 0; } }
+.rin-spikes { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(79, 245, 230, .55)); }
+.rin-spikes polygon { fill: #03140f; stroke: #4ff5e6; stroke-width: .5; vector-effect: non-scaling-stroke; stroke-linejoin: miter; }
+.rin-glow { position: relative; }
+/* faint Destroyer whispers around the name */
+.rin-ws { position: absolute; white-space: nowrap; font-size: .16em; letter-spacing: .08em; color: #4ff5e6; opacity: 0;
+  text-shadow: 0 0 6px rgba(79, 245, 230, .6); animation: rinws 6s ease-in-out infinite; pointer-events: none; }
+@keyframes rinws { 0%, 100% { opacity: 0; } 35%, 55% { opacity: .3; } }
+
+@keyframes rinflow { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 1.8em 0, -1.7em 0, 0 0; } }
+@keyframes wpulse {
+  0%, 50%, 100% { text-shadow: 0 0 4px rgba(58, 160, 255, .5), 0 0 14px rgba(30, 120, 255, .3); }
+  25%, 75% { text-shadow: 0 0 8px rgba(120, 200, 255, .95), 0 0 24px rgba(58, 160, 255, .7), 0 0 36px rgba(20, 90, 220, .4); }
+}
+@keyframes dpulse {
+  0%, 50%, 100% { text-shadow: 0 0 4px rgba(79, 245, 230, .45), 0 0 14px rgba(20, 180, 170, .25); }
+  25%, 75% { text-shadow: 0 0 8px rgba(120, 255, 240, .9), 0 0 24px rgba(79, 245, 230, .6), 0 0 36px rgba(14, 90, 110, .5); }
+}
+"""
+
+WAVE_A = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='40'>"
+          "<path d='M0 9 Q20 3 40 9 T80 9 T120 9 T160 9' stroke='%23e4f7ff' stroke-width='2.2' fill='none' opacity='.85'/>"
+          "<path d='M0 27 Q20 22 40 27 T80 27 T120 27 T160 27' stroke='%2399d8ff' stroke-width='1.4' fill='none' opacity='.55'/></svg>")
+WAVE_B = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80'>"
+          "<path d='M0 30 Q40 16 80 30 T160 30 V58 Q120 70 80 58 T0 58Z' fill='%23083a8f' opacity='.45'/>"
+          "<circle cx='30' cy='14' r='3' fill='%23dff6ff' opacity='.6'/><circle cx='118' cy='66' r='2' fill='%23dff6ff' opacity='.5'/></svg>")
+RIN_CSS = RIN_CSS.replace("WAVE_A", WAVE_A).replace("WAVE_B", WAVE_B)
+
+RIPPLE_SVG = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="st-ripple" x="-5%" y="-10%" width="110%" height="120%">'
+              '<feTurbulence type="fractalNoise" baseFrequency="0.02 0.07" numOctaves="2" seed="3">'
+              '<animate attributeName="baseFrequency" dur="6s" values="0.02 0.07;0.024 0.085;0.02 0.07" repeatCount="indefinite"/></feTurbulence>'
+              '<feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>')
+
+
+def _rin_win(u):
+    """How far the Destroyer side is winning (0..1) at loop time u; same curve as the boundary."""
+    import math
+    if u < 0.8:
+        k = u / 0.8
+        base = 74 - 52 * (k * k * (3 - 2 * k)) + 5 * math.sin(math.pi * 6 * k) * math.sin(math.pi * k)
+    else:
+        k = (u - 0.8) / 0.2
+        base = 22 + 52 * (k * k * (3 - 2 * k))
+    return min(1.0, max(0.0, (74 - base) / 52))
+
+
+def rin_spikes_svg(steps=60, dur=6):
+    """Dark shards that burst out of the Destroyer side; longer the more it wins, sinking back on reset."""
+    import math, random
+    rng = random.Random(11)
+    keyt = ";".join(f"{i / steps:.4f}" for i in range(steps + 1))
+    shards = []
+    for i in range(20):
+        ang = rng.choice([rng.uniform(-150, -40), rng.uniform(35, 150), rng.uniform(-35, 35), rng.uniform(150, 215)])
+        ox, oy = rng.uniform(98, 140), rng.uniform(15, 85)
+        lmax = rng.uniform(28, 75) * (0.7 if 150 <= ang <= 215 else 1)
+        th = rng.uniform(0, 0.55)
+        w = rng.uniform(1.8, 3.6)
+        vals = []
+        for j in range(steps + 1):
+            win = _rin_win((j % steps) / steps)
+            g = max(0.0, (win - th) / (1 - th))
+            vals.append(f"{max(0.001, g ** 0.8 * lmax):.2f} 1")
+        pts = f"0,{-w:.2f} 0.45,{-w * 0.35:.2f} 1,0 0.55,{w * 0.45:.2f} 0,{w:.2f}"
+        shards.append(f'<g transform="translate({ox:.1f} {oy:.1f}) rotate({ang:.1f})"><polygon points="{pts}">'
+                      f'<animateTransform attributeName="transform" type="scale" dur="{dur}s" repeatCount="indefinite" '
+                      f'keyTimes="{keyt}" values="{";".join(vals)}"/></polygon></g>')
+    return ('<svg class="rin-spikes" viewBox="0 0 155 100" aria-hidden="true">' + "".join(shards) + '</svg>')
 
 
 def _bolt(rng, x0, y0, x1, y1, rough, depth=6):
@@ -152,8 +257,9 @@ def special_title(t, fallback, version):
     style = t["style"]
     ver = f'<div class="ver st-ver">{e(version)}</div>'
     if style == "rin":
-        inner = (f'<span class="st-word"><span class="rin-glow">{text}</span><span class="rin-water" aria-hidden="true">{text}</span>'
-                 f'<span class="rin-destroyer" aria-hidden="true">{text}</span></span>')
+        inner = (f'<span class="st-word">{rin_spikes_svg()}<span class="rin-glow">{text}</span><span class="rin-water" aria-hidden="true">{text}</span><span class="rin-foam" aria-hidden="true">{text}</span>'
+                 f'<span class="rin-dglow" aria-hidden="true">{text}</span><span class="rin-destroyer" aria-hidden="true">{text}</span>'
+                 f'<span class="rin-ws" aria-hidden="true" style="top:4%;left:108%;transform:rotate(-6deg);animation-delay:-0.0s">KILL...</span><span class="rin-ws" aria-hidden="true" style="top:58%;left:112%;transform:rotate(4deg);animation-delay:-1.5s">DESTROY...</span><span class="rin-ws" aria-hidden="true" style="top:96%;left:78%;transform:rotate(-3deg);animation-delay:-3.0s">ONE MORE...</span><span class="rin-ws" aria-hidden="true" style="top:-14%;left:66%;transform:rotate(5deg);animation-delay:-4.5s">KILL!</span><span class="rin-ws" aria-hidden="true" style="top:40%;right:112%;transform:rotate(-4deg);animation-delay:-2.2s">DESTROY...</span><span class="rin-ws" aria-hidden="true" style="top:92%;right:98%;transform:rotate(3deg);animation-delay:-5.2s">KILL...</span></span>')
     elif style == "blackflash":
         bolts_a = _bolt_set(7, [(2, 12, 98, 27), (30, -4, 56, 44)])
         bolts_b = _bolt_set(19, [(98, 9, 2, 31), (74, -4, 84, 44)])
@@ -353,10 +459,12 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
   </div>
 </section>""" for tl in cfg.get("tools", []))
     special_css = ""
+    special_svg = ""
     if any((x["mod"].get("special") or {}).get("title") for x in page_mods):
         font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", "anton_title.woff2"), "rb").read()).decode()
         special_css = ('@font-face { font-family: "StTitle"; src: url(data:font/woff2;base64,' + font_b64
-                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS)
+                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css())
+        special_svg = RIPPLE_SVG
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -398,6 +506,7 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
 </style>
 </head>
 <body>
+{special_svg}
 <main>
 <header><img src="./media/icon.png" alt=""><div><h1>{e(cfg['name'])}</h1><div class="small">{e(cfg['description'])}</div></div></header>
 <div class="steps">
