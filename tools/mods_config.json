@@ -21,11 +21,11 @@
       "isNsfw": false,
       "descriptionFile": "black-flash.md",
       "release": {
-        "id": "black-flash-v22",
-        "contentRevision": "black-flash-v22-r1",
-        "version": "v22",
-        "changelog": "v22: new lightning art made from scratch, Zone counter fix, smaller download. Three chance versions: Normal, High chance, Test.",
-        "filesDir": "black-flash/v22",
+        "id": "black-flash-v28",
+        "contentRevision": "black-flash-v28-r1",
+        "version": "v28",
+        "changelog": "v28: the big one (3 in a row) is remade: a 3D lightning strike smites down from the sky, ground cracks, dust and rocks fly, aftershock lightning, spark flashes, thunder, anime impact stars and glass shards, screen cracks now sit behind the kanji. Sound fixes: no more doubled voice or music on the big one.",
+        "filesDir": "black-flash/v28",
         "choiceLabel": "Black Flash chance",
         "variants": [
           {

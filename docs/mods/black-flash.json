@@ -3,7 +3,7 @@
   "title": "Black Flash",
   "availability": "available",
   "isNsfw": false,
-  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice, music, screen cracks, a bigger inverted ripple, rumble and a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Kanji and sounds show for anyone nearby. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Hits on troopers, bosses and props never trigger it.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.",
+  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Kanji and sounds show for anyone nearby. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Hits on troopers, bosses and props never trigger it.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.\n- Thunder built from pieces of a fan-made \"Maximum Black Flash Sound Re-Design\".",
   "descriptionFormat": "markdown",
   "author": "MetorS",
   "contentType": "other",
@@ -19,24 +19,24 @@
     "../media/black-flash.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
-  "updatedAt": "2026-12-18T02:54:48Z",
+  "updatedAt": "2026-12-18T15:10:51Z",
   "release": {
-    "id": "black-flash-v22",
-    "contentRevision": "black-flash-v22-r1",
-    "version": "v22",
-    "publishedAt": "2026-12-18T02:54:48Z",
-    "changelog": "v22: new lightning art made from scratch, Zone counter fix, smaller download. Three chance versions: Normal, High chance, Test.",
+    "id": "black-flash-v28",
+    "contentRevision": "black-flash-v28-r1",
+    "version": "v28",
+    "publishedAt": "2026-12-18T15:10:51Z",
+    "changelog": "v28: the big one (3 in a row) is remade: a 3D lightning strike smites down from the sky, ground cracks, dust and rocks fly, aftershock lightning, spark flashes, thunder, anime impact stars and glass shards, screen cracks now sit behind the kanji. Sound fixes: no more doubled voice or music on the big one.",
     "artifacts": [
       {
         "id": "black-flash-normal",
         "filename": "black_flash_normal.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v22/black_flash_normal.zip"
+          "url": "../files/black-flash/v28/black_flash_normal.zip"
         },
-        "size": 6880866,
+        "size": 10094973,
         "hashes": {
-          "sha256": "d93f5c37df50a610d686755b8b52d3ab9277acab8859fed57d56cd1044caba20"
+          "sha256": "e75168d33b0c3f548ecb722f1759c04b10e7f4b93610dba2fa9b78b70702db15"
         }
       },
       {
@@ -44,11 +44,11 @@
         "filename": "black_flash_high.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v22/black_flash_high.zip"
+          "url": "../files/black-flash/v28/black_flash_high.zip"
         },
-        "size": 6880863,
+        "size": 10094970,
         "hashes": {
-          "sha256": "c52bd1afac50810fe848058f0d5b5cb916df07294c4df05c8c24f800d55a1ee3"
+          "sha256": "293382a655563e1146785cf2dc7ab74a2d6f69c551ce975d4fea4970086a5552"
         }
       },
       {
@@ -56,11 +56,11 @@
         "filename": "black_flash_test.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v22/black_flash_test.zip"
+          "url": "../files/black-flash/v28/black_flash_test.zip"
         },
-        "size": 6880857,
+        "size": 10094972,
         "hashes": {
-          "sha256": "0561e603ff9b832bef37adeb1a4fcdba03749ad7dffa0700dfd1674e5ecf8d20"
+          "sha256": "aba24d589552efc127666c5268bf69348d7ee08bfb38ed5ce14f83d7288a656b"
         }
       }
     ],
