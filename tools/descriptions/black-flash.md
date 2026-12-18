@@ -4,7 +4,7 @@ Land a heavy melee on an enemy hero and it can become a **Black Flash**: black a
 
 **The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.
 
-The impact frame, counter and big-one screen effects only show for the player who lands the hit. Kanji and sounds show for anyone nearby. No flashing or strobe effects.
+The impact frame, counter and big-one screen effects only show for the player who lands the hit. Friends who have the mod see the same Black Flash on the same punch, and when you land the big one they see the lightning pillar strike from up to about 85 m away, with quiet thunder from where it hits. **Friends must pick the same chance version as you** for the rolls to match. No flashing or strobe effects.
 
 **Pick one chance version when you install:**
 

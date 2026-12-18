@@ -18,12 +18,12 @@
     "../media/rin.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#rin",
-  "updatedAt": "2026-12-18T15:10:51Z",
+  "updatedAt": "2026-12-18T15:21:50Z",
   "release": {
     "id": "rin-v28",
     "contentRevision": "rin-v28-r1",
     "version": "v28",
-    "publishedAt": "2026-12-18T15:10:51Z",
+    "publishedAt": "2026-12-18T15:21:50Z",
     "changelog": "v28: model change for Drifter. Rin voice, full-screen ult, reload vein glow with back spikes.",
     "artifacts": [
       {
