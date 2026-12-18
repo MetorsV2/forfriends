@@ -11,6 +11,9 @@ Friends: open https://metorsv2.github.io/forfriends/ and follow the steps there.
   `dmm-source.json` (DMM source descriptor), `catalog.json`, `mods/*.json`,
   `files/<mod>/<version>/*.zip`, `media/`, and `index.html` (friend page with
   the add-source and install buttons).
+- `docs/hero-themes/` is the hero theme song maker (one self-contained page that builds a
+  hero select music VPK in the browser). The generator never rewrites it; the main page links
+  to it through `"tools"` in `tools/mods_config.json`.
 - `tools/` holds the generator. Never edit `docs/` by hand; rebuild it:
 
 ```sh

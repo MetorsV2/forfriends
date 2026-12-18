@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock hero theme songs</title>
+<meta name="claude:search" content="A tool for building a Deadlock mod that plays a song when you hover each hero in hero select. Drop one or more audio files on any hero, preview and trim them, then download one finished VPK for Deadlock Mod Manager. Dark poster-style page with a grid of 44 hero cards, like a jukebox or soundboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9dd,#14120f);--panel:light-dark(#fffaf0,#1f1c17);--sub:light-dark(#f5eee0,#191712);--ink:light-dark(#1d1a15,#efe7d6);--mute:light-dark(#6c6457,#a59c8b);--line:light-dark(#d9cfbd,#363027);--acc:#d9a441;--acc2:#3fa38a;--bad:#c4543c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hn{font-family:Oswald,Impact,sans-serif;letter-spacing:.01em}
+header{background:#14120f;color:#efe7d6;padding:40px 16px 32px;border-bottom:4px solid var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;color:#f3d48c}
+header p{margin:0;color:#cfc6b3;max-width:60ch}
+header a{color:#7fd1bb}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:#cfc6b3;font-size:15px}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#14120f;display:grid;place-items:center;font:700 15px Oswald,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px solid var(--acc2);outline-offset:2px}
+button.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+button:disabled,label.btn.off{opacity:.45;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+#status{color:var(--mute);font-size:14px;flex:1 1 220px}
+input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:200px}
+main{padding:24px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;position:relative}
+.card.drag{outline:3px dashed var(--acc2)}
+.card.mine{border-color:var(--acc)}
+.top{display:flex;align-items:center;gap:12px}
+.ini{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font:700 20px Oswald,sans-serif;color:#14120f}
+.hn{font-size:22px;line-height:1.1;text-transform:capitalize;margin:0}
+.src{font-size:13px;color:var(--mute)}
+.card.mine .src{color:var(--acc)}
+.songs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.song{background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:6px}
+.sh{display:flex;align-items:center;gap:8px}
+.fn{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh button{min-height:36px;padding:0 10px;font-size:13px;flex:none}
+.trim{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13px;color:var(--mute)}
+.trim input[type=range]{width:100%;accent-color:var(--acc)}
+.trim output{font-variant-numeric:tabular-nums;color:var(--ink);min-width:3.2em;text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn,.row button{flex:1 1 auto;min-height:40px;padding:0 10px;font-size:14px}
+.drop{font-size:12px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--acc2)}
+.warn{background:var(--bad);color:#fff;padding:10px 16px;display:none}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="warn" id="warn">This browser can't encode audio. Use Chrome, Edge or Firefox (version 130 or newer) on a computer.</div>
+<header><div class="wrap">
+ <div>
+  <h1>Hero theme songs for Deadlock</h1>
+  <p>Give every hero their own song, or a few that take turns. It plays when you hover the hero in hero select. Add songs, trim them, then download one VPK and add it in <a href="https://deadlockmods.app/">Deadlock Mod Manager</a>.</p>
+ </div>
+ <ol class="steps">
+  <li><b>1</b><span>Optional: load a pack to start from. That can be the original music pack (zip or VPK from the mod page) or a VPK you made here before, to change it.</span></li>
+  <li><b>2</b><span>Drop MP3s on a hero card, or press Add song. Add more than one and a random one plays on each hover. Set the start and length.</span></li>
+  <li><b>3</b><span>Press Download VPK. Volume is evened out and each song fades in and out. Then drag the VPK into Deadlock Mod Manager.</span></li>
+ </ol>
+</div></header>
+<div class="bar"><div class="wrap">
+ <label class="btn" id="origLbl">Load a pack<input type="file" id="orig" accept=".zip,.vpk"></label>
+ <input type="search" id="q" placeholder="Find a hero" aria-label="Find a hero">
+ <span id="status" role="status">No songs yet.</span>
+ <button id="clearAll" disabled>Clear all</button>
+ <button class="main" id="build" disabled>Download VPK</button>
+</div></div>
+<main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+<footer><div class="wrap">
+ <p>The hover script is from <a href="https://gamebanana.com/sounds/92990">Hero Specific Theme Songs</a> by its GameBanana author, used with their reupload-with-credit permission. This page only adds a song list to it. No songs are included in this page. Everything runs in your browser and nothing is uploaded.</p>
+ <p>Songs are saved as Opus audio in WebM files, which Deadlock's video player plays. They loop while you hover. Only one hero theme pack should be on at a time in Deadlock Mod Manager, since they replace the same files.</p>
+ <p><a href="../">More mods for friends</a></p>
+</div></footer>
+<script>
+{
+const P_JS="Ox8AAAwABAAIAAAAAgAAAFJFRDIcAAAA2QIAAERBVEHwAgAAKxwAAAAAAAAAAAAABDNWS3wWEnTpBphGr/LmPrWQN+cBAAAAAAAAQAMAAAA7AAAAAAAAAL0CAAAHAAcAsQMAAJECAAAAAAAAAAAAAAAAAAAAAAAAogIBAgAgAAAACgABAPANBgAAAAEAAAACAAAAAwAAAAQAAAAFAAAAMWO+XxwAVwcAAAAIKAAbCSgACCQABFQAEwsgAPMKDAAAAA0AAAAOAAAADwAAABAAAAARAAAAEiAA0xMAAAAUAAAAFQAAABYgAAAYABcXIAAbGCAAABwAExloABMaCAATGwgAExykAPBMHQAAAB4AAAAfAAAAbV9JbnB1dERlcGVuZGVuY2llcwBtX1JlbGF0aXZlRmlsZW5hbWUAcGFub3JhbWEvc2NyaXB0cy9oZXJvX2dyaWRfaG92ZXJfcHJvYmUuaj0A8BNTZWFyY2hQYXRoAGNpdGFkZWxfYWRkb25zL3Rlc3QAbV9uVwDwAENSQwBtX2JPcHRpb25hbAwAABcAYEV4aXN0cw4AUUlzR2FtggAPfgAVEXZ/AEJBZGRpVAAP2gABfEFyZ3VtZW4XAKBQYXJhbWV0ZXJO7gCyX19fT3ZlcnJpZGVEAGhhdGFfX18oAPIDVHlwZQBCaW5hcnlCbG9iQXJn2QCbbmdlcnByaW50DwBwRGVmYXVsdB8Ba3BlY2lhbIEAwVN0cmluZwBKYXZhU+UA9AUgQ29tcGlsZXIgVmVyc2lvbgBtXxMAs0lkZW50aWZpZXIAEwAGOAAAeABAVXNlcrQAIwBQOQHQIFByZXByb2Nlc3Nvcg0AZnNlbmNlL1oABjUBAfsBIGVkeAEQc3MA4WhpbGRSZXNvdXJjZUxpwAG1V2Vha1JlZmVyZW4UAAL1AUVhYmxlfQApSXM9AAAlAHV1YmFzc2V0PQAWcxUAACIBIWluhQDwA3MACRgJBgYMDg0OBgYPDQ4OCA8AIQ8PFQAQDwoAsAgICAkPAQEA3e7/AAAAAAAAAC8vIFBlci1oZXJvIGhvdmVyIG11c2ljLCBob29rZWQgZnJvbSB0aGUgcm9zdGVyIHBvcHVwLgovLwovLyBBIGhlcm8ncyAidmlkZW8iIGNhbiBiZSBlaXRoZXIgYSBzaW5nbGUgcGF0aCBvciBhIGxpc3Qgb2YgcGF0aHMuIFdpdGggYQovLyBsaXN0LCBvbmUgaXMgcGlja2VkIGF0IHJhbmRvbSBlYWNoIGhvdmVyLCBhdm9pZGluZyBhbiBpbW1lZGlhdGUgcmVwZWF0Ci8vIG9mIHdoYXRldmVyIHBsYXllZCBsYXN0IGZvciB0aGF0IGhlcm8uCi8vCi8vIE5PVEU6IE1vdmllUGFuZWwgaGFzIG5vIHBpdGNoLCBzcGVlZCBvciB2b2x1bWUgY29udHJvbC4gU2V0IHZvbHVtZSBhbmQKLy8gYW55IHBpdGNoIGNvcnJlY3Rpb24gYXQgZW5jb2RlIHRpbWUgd2l0aCBmZm1wZWcuCgp2YXIgVXNlTW92aWVQYW5lbCA9IHRydWU7Cgp2YXIgSGVyb0hvdmVyTXVzaWMgPSB7CiAgICAiYWJyYW1zIjogewoJCS8vZXZlbnQ6ICJNeU1vZC5IZXJvQ2FyZC5BYnJhbXMuSG92ZXIiLAogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9hYnJhbXNfaG92ZXIud2VibSIsCiAgICB9LAogICAgImFwb2xsbyI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvYXBvbGxvX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJiZWJvcCI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvYmVib3BfaG92ZXIud2VibSIsCiAgICB9LAogICAgImJpbGx5IjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9iaWxseV9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAiY2FsaWNvIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9jYWxpY29faG92ZXIud2VibSIsCiAgICB9LAogICAgImNlbGVzdGUiOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL2NlbGVzdGVfaG92ZXIud2VibSIsCiAgICB9LAogICAgInRoZSBkb29ybWFuIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy90aGVfZG9vcm1hbl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAiZHJpZnRlciI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvZHJpZnRlcl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAiZHluYW1vIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9keW5hbW9faG92ZXIud2VibSIsCiAgICB9LAogICAgImdyYXZlcyI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvZ3JhdmVzX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJncmV5IHRhbG9uIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9ncmV5X3RhbG9uX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJoYXplIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9oYXplX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJob2xsaWRheSI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvaG9sbGlkYXlfaG92ZXIud2VibSIsCiAgICB9LAogICAgImluZmVybnVzIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9pbmZlcm51c19ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAiaXZ5IjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9pdnlfaG92ZXIud2VibSIsCiAgICB9LAogICAgImtlbHZpbiI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3Mva2VsdmluX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJsYWR5IGdlaXN0IjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9sYWR5X2dlaXN0X2hvdmVyLndlYm0iLAogICAgfSwKICAgICJsYXNoIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9sYXNoX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJtY2dpbm5pcyI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvbWNnaW5uaXNfaG92ZXIud2VibSIsCiAgICB9LAogICAgIm1pbmEiOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL21pbmFfaG92ZXIud2VibSIsCiAgICB9LAogICAgIm1pcmFnZSI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvbWlyYWdlX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJtbyAmIGtyaWxsIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9tb19rcmlsbF9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAicGFpZ2UiOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL3BhaWdlX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJwYXJhZG94IjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9wYXJhZG94X2hvdmVyLndlYm0iLAogICAgfSwKICAgICJwb2NrZXQiOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL3BvY2tldF9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAicmVtIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9yZW1faG92ZXIud2VibSIsCiAgICB9LAogICAgInNldmVuIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9zZXZlbl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAic2hpdiI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3Mvc2hpdl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAic2lsdmVyIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9zaWx2ZXJfaG92ZXIud2VibSIsCiAgICB9LAogICAgInNpbmNsYWlyIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9zaW5jbGFpcl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAidmVuYXRvciI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvdmVuYXRvcl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAidmljdG9yIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy92aWN0b3JfaG92ZXIud2VibSIsCiAgICB9LAogICAgInZpbmRpY3RhIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy92aW5kaWN0YV9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAidmlzY291cyI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvdmlzY291c19ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAidnlwZXIiOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL3Z5cGVyX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJ3YXJkZW4iOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL3dhcmRlbl9ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAid3JhaXRoIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy93cmFpdGhfaG92ZXIud2VibSIsCiAgICB9LAogICAgInlhbWF0byI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MveWFtYXRvX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJkZWFkbWFuIGRhbm55IjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9kZWFkcGFja19ob3Zlci53ZWJtIiwKICAgIH0sCiAgICAicmF0IGtpbmciOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL3JhdGtpbmdfaG92ZXIud2VibSIsCiAgICB9LAogICAgInZpb2xldCI6IHsKICAgICAgICB2aWRlbzogImZpbGU6Ly97cmVzb3VyY2VzfS92aWRlb3MvdmlvbGV0X2hvdmVyLndlYm0iLAogICAgfSwKICAgICJiYWJhIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9iYWJhX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJzb2xvbW9uIjogewogICAgICAgIHZpZGVvOiAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9zb2xvbW9uX2hvdmVyLndlYm0iLAogICAgfSwKICAgICJudXJzZSBoYXJyb3ciOiB7CiAgICAgICAgdmlkZW86ICJmaWxlOi8ve3Jlc291cmNlc30vdmlkZW9zL251cnNlX2hvdmVyLndlYm0iLAogICAgfSwKLy8gICAgImthbGlfcGxhY2Vob2xkZXIiOiB7IHZpZGVvOiBbCi8vICAgICAgICAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9hYnJhbXNfaG92ZXIud2VibSIsCi8vICAgICAgICAiZmlsZTovL3tyZXNvdXJjZXN9L3ZpZGVvcy9hcG9sbG9faG92ZXIyLndlYm0iCi8vICAgIF0gfSwKfTsKCnZhciBBY3RpdmVNb3ZpZSA9IG51bGw7CnZhciBMYXN0UGlja2VkID0ge307CnZhciBIb29rZWQgPSBmYWxzZTsKdmFyIFNjYW5Db3VudCA9IDA7CgokLk1zZygiW0hlcm9Ib3Zlcl0gc2NyaXB0IGxvYWRlZCIpOwoKZnVuY3Rpb24gUGlja1RyYWNrKGVudHJ5LCBoZXJvTmFtZSkKewogICAgdmFyIHYgPSBlbnRyeS52aWRlbzsKCiAgICBpZiAodHlwZW9mIHYgPT09ICJzdHJpbmciKQogICAgICAgIHJldHVybiB2OwoKICAgIGlmICghdiB8fCB2Lmxlbmd0aCA9PT0gMCkKICAgICAgICByZXR1cm4gbnVsbDsKCiAgICBpZiAodi5sZW5ndGggPT09IDEpCiAgICAgICAgcmV0dXJuIHZbMF07CgogICAgLy8gUGljayBhdCByYW5kb20sIGJ1dCBub3QgdGhlIHNhbWUgb25lIHR3aWNlIGluIGEgcm93IGZvciB0aGlzIGhlcm8uCiAgICB2YXIgY2hvaWNlOwogICAgdmFyIGd1YXJkID0gMDsKCiAgICBkbwogICAgewogICAgICAgIGNob2ljZSA9IHZbTWF0aC5mbG9vcihNYXRoLnJhbmRvbSgpICogdi5sZW5ndGgpXTsKICAgICAgICBndWFyZCsrOwogICAgfQogICAgd2hpbGUgKGNob2ljZSA9PT0gTGFzdFBpY2tlZFtoZXJvTmFtZV0gJiYgZ3VhcmQgPCAxMCk7CgogICAgTGFzdFBpY2tlZFtoZXJvTmFtZV0gPSBjaG9pY2U7CiAgICByZXR1cm4gY2hvaWNlOwp9CgpmdW5jdGlvbiBTdG9wTXVzaWMoKQp7CiAgICBpZiAoIUFjdGl2ZU1vdmllKQogICAgICAgIHJldHVybjsKCiAgICB0cnkKICAgIHsKICAgICAgICBBY3RpdmVNb3ZpZS5EZWxldGVBc3luYygwLjApOwogICAgfQogICAgY2F0Y2ggKGUpCiAgICB7CiAgICAgICAgJC5Nc2coIltIZXJvSG92ZXJdIGRlbGV0ZSBmYWlsZWQ6ICIgKyBlKTsKICAgIH0KCiAgICBBY3RpdmVNb3ZpZSA9IG51bGw7Cn0KCmZ1bmN0aW9uIFN0YXJ0TW92aWUodHJhY2ssIGhlcm9OYW1lKQp7CiAgICBTdG9wTXVzaWMoKTsKCiAgICB0cnkKICAgIHsKICAgICAgICBBY3RpdmVNb3ZpZSA9ICQuQ3JlYXRlUGFuZWwoIk1vdmllUGFuZWwiLCAkLkdldENvbnRleHRQYW5lbCgpLCAiSGVyb0hvdmVyTXVzaWNQbGF5ZXIiLCB7CiAgICAgICAgICAgIHNyYzogdHJhY2ssCiAgICAgICAgICAgIGF1dG9wbGF5OiAib25sb2FkIiwKICAgICAgICAgICAgcmVwZWF0OiAidHJ1ZSIsCiAgICAgICAgICAgIHN0eWxlOiAid2lkdGg6IDJweDsgaGVpZ2h0OiAycHg7IG9wYWNpdHk6IDAuMDE7IgogICAgICAgIH0pOwoKICAgICAgICAkLk1zZygiW0hlcm9Ib3Zlcl0gIiArIGhlcm9OYW1lICsgIiAtPiAiICsgdHJhY2spOwogICAgfQogICAgY2F0Y2ggKGUpCiAgICB7CiAgICAgICAgJC5Nc2coIltIZXJvSG92ZXJdIENyZWF0ZVBhbmVsIGZhaWxlZDogIiArIGUpOwogICAgICAgIEFjdGl2ZU1vdmllID0gbnVsbDsKICAgIH0KfQoKZnVuY3Rpb24gT25DYXJkSG92ZXIoaGVyb05hbWUpCnsKICAgIHZhciBlbnRyeSA9IEhlcm9Ib3Zlck11c2ljW2hlcm9OYW1lLnRvTG93ZXJDYXNlKCldOwoKICAgIGlmICghZW50cnkpCiAgICAgICAgcmV0dXJuOwoKICAgIHZhciB0cmFjayA9IFBpY2tUcmFjayhlbnRyeSwgaGVyb05hbWUpOwoKICAgIGlmICghdHJhY2spCiAgICAgICAgcmV0dXJuOwoKICAgIFN0YXJ0TW92aWUodHJhY2ssIGhlcm9OYW1lKTsKfQoKZnVuY3Rpb24gT25DYXJkT3V0KGhlcm9OYW1lKQp7CiAgICBTdG9wTXVzaWMoKTsKfQoKZnVuY3Rpb24gSG9va09uZUNhcmQod3JhcHBlcikKewogICAgdmFyIG5hbWVMYWJlbCA9IHdyYXBwZXIuRmluZENoaWxkVHJhdmVyc2UoIkhlcm9OYW1lIik7CiAgICB2YXIgaGVyb05hbWUgPSBuYW1lTGFiZWwgPyAobmFtZUxhYmVsLnRleHQgfHwgIiIpIDogIiI7CgogICAgaWYgKCFoZXJvTmFtZSkKICAgICAgICByZXR1cm4gZmFsc2U7CgogICAgdHJ5CiAgICB7CiAgICAgICAgd3JhcHBlci5TZXRQYW5lbEV2ZW50KCJvbm1vdXNlb3ZlciIsIGZ1bmN0aW9uKCkgeyBPbkNhcmRIb3ZlcihoZXJvTmFtZSk7IH0pOwogICAgICAgIHdyYXBwZXIuU2V0UGFuZWxFdmVudCgib25tb3VzZW91dCIsIGZ1bmN0aW9uKCkgeyBPbkNhcmRPdXQoaGVyb05hbWUpOyB9KTsKICAgICAgICByZXR1cm4gdHJ1ZTsKICAgIH0KICAgIGNhdGNoIChlKQogICAgewogICAgICAgICQuTXNnKCJbSGVyb0hvdmVyXSBTZXRQYW5lbEV2ZW50IGZhaWxlZCBvbiAiICsgaGVyb05hbWUgKyAiOiAiICsgZSk7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQp9CgpmdW5jdGlvbiBIb29rQ2FyZHMoKQp7CiAgICBTY2FuQ291bnQrKzsKCiAgICBpZiAoSG9va2VkKQogICAgICAgIHJldHVybjsKCiAgICB2YXIgY29udGFpbmVyID0gJC5HZXRDb250ZXh0UGFuZWwoKS5GaW5kQ2hpbGRUcmF2ZXJzZSgiUm9zdGVySGVyb2VzIik7CgogICAgaWYgKCFjb250YWluZXIgfHwgY29udGFpbmVyLkdldENoaWxkQ291bnQoKSA9PT0gMCkKICAgIHsKICAgICAgICBpZiAoU2NhbkNvdW50IDwgMjApCiAgICAgICAgICAgICQuU2NoZWR1bGUoMS4wLCBIb29rQ2FyZHMpOwoKICAgICAgICByZXR1cm47CiAgICB9CgogICAgdmFyIGNvdW50ID0gY29udGFpbmVyLkdldENoaWxkQ291bnQoKTsKICAgIHZhciBvayA9IDA7CgogICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjb3VudDsgaSsrKQogICAgewogICAgICAgIGlmIChIb29rT25lQ2FyZChjb250YWluZXIuR2V0Q2hpbGQoaSkpKQogICAgICAgICAgICBvaysrOwogICAgfQoKICAgIEhvb2tlZCA9IHRydWU7CiAgICAkLk1zZygiW0hlcm9Ib3Zlcl0gaG9va2VkICIgKyBvayArICIgb2YgIiArIGNvdW50ICsgIiBjYXJkcyIpOwp9CgokLlNjaGVkdWxlKDEuMCwgSG9va0NhcmRzKTsK",P_XML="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";
+const H=[["abrams","abrams_hover"],["apollo","apollo_hover"],["baba","baba_hover"],["bebop","bebop_hover"],["billy","billy_hover"],["calico","calico_hover"],["celeste","celeste_hover"],["deadman danny","deadpack_hover"],["drifter","drifter_hover"],["dynamo","dynamo_hover"],["graves","graves_hover"],["grey talon","grey_talon_hover"],["haze","haze_hover"],["holliday","holliday_hover"],["infernus","infernus_hover"],["ivy","ivy_hover"],["kelvin","kelvin_hover"],["lady geist","lady_geist_hover"],["lash","lash_hover"],["mcginnis","mcginnis_hover"],["mina","mina_hover"],["mirage","mirage_hover"],["mo & krill","mo_krill_hover"],["nurse harrow","nurse_hover"],["paige","paige_hover"],["paradox","paradox_hover"],["pocket","pocket_hover"],["rat king","ratking_hover"],["rem","rem_hover"],["seven","seven_hover"],["shiv","shiv_hover"],["silver","silver_hover"],["sinclair","sinclair_hover"],["solomon","solomon_hover"],["the doorman","the_doorman_hover"],["venator","venator_hover"],["victor","victor_hover"],["vindicta","vindicta_hover"],["violet","violet_hover"],["viscous","viscous_hover"],["vyper","vyper_hover"],["warden","warden_hover"],["wraith","wraith_hover"],["yamato","yamato_hover"]];
+const COLS=["#d9a441","#3fa38a","#c4543c","#7a8fd6","#b07ad6","#d67a9b","#8fbf5a","#5ab3bf"];
+const MAX_SONGS=6,FADE_IN=0.2,TARGET_RMS=0.0891; // about -21 dB, like the original pack
+const fadeOut=len=>Math.min(1.5,len*0.15);
+const S={};for(const [n,k] of H)S[k]={name:n,key:k,songs:[]};
+let uid=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const canEncode="AudioEncoder" in window&&"AudioData" in window;
+let ac=null,playing=null;
+const actx=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
+if(!canEncode)$("warn").style.display="block";
+
+function songHtml(k,s){
+ const head=`<div class="sh"><span class="fn" title="${esc(s.from?s.file+" from "+s.from:s.file)}">${esc(s.file)}</span><button data-a="play" data-s="${s.id}">Play</button><button data-a="del" data-s="${s.id}" aria-label="Remove ${esc(s.file)}" title="Remove">✕</button></div>`;
+ if(s.kind!=="new")return `<li class="song">${head}</li>`;
+ const d=s.buf.duration;
+ return `<li class="song">${head}<div class="trim"><span>Start</span><input type="range" data-t="start" data-s="${s.id}" min="0" max="${Math.max(0,Math.floor(d-1))}" step="0.5" value="${s.start}" aria-label="Start of ${esc(s.file)}"><output>${fmt(s.start)}</output>
+ <span>Length</span><input type="range" data-t="len" data-s="${s.id}" min="${Math.min(5,Math.ceil(d))}" max="${Math.max(1,Math.ceil(d-s.start))}" step="1" value="${s.len}" aria-label="Length of ${esc(s.file)}"><output>${fmt(s.len)}</output></div></li>`;
+}
+function render(){
+ $("grid").innerHTML=H.map(([n,k],i)=>`<div class="card" id="c_${k}" data-k="${k}">
+ <div class="top"><div class="ini" style="background:${COLS[i%COLS.length]}" aria-hidden="true">${esc(n[0].toUpperCase())}</div><div><h2 class="hn">${esc(n)}</h2><div class="src" id="s_${k}"></div></div></div>
+ <ul class="songs" id="l_${k}"></ul>
+ <div class="row"><label class="btn" id="a_${k}">Add song<input type="file" multiple accept="audio/*,.mp3,.ogg,.wav,.m4a,.webm,.flac,.opus" data-a="file"></label><button data-a="clear">Reset</button></div>
+ <div class="drop">or drop audio files here</div></div>`).join("");
+ for(const k in S)upd(k);
+}
+function upd(k){
+ const h=S[k],n=h.songs.length;
+ $("c_"+k).classList.toggle("mine",n>0);
+ $("s_"+k).textContent=n===0?"No song":n===1?"1 song":`${n} songs, a random one each hover`;
+ $("l_"+k).innerHTML=h.songs.map(s=>songHtml(k,s)).join("");
+ $("a_"+k).classList.toggle("off",n>=MAX_SONGS);$("a_"+k).querySelector("input").disabled=n>=MAX_SONGS;
+ status();
+}
+function status(){
+ let heroes=0,songs=0;for(const [,k] of H){const n=S[k].songs.length;if(n){heroes++;songs+=n}}
+ $("status").textContent=songs?`${songs} song${songs>1?"s":""} on ${heroes} hero${heroes>1?"es":""}, ${H.length-heroes} heroes silent.`:"No songs yet.";
+ $("build").disabled=!songs||!canEncode;$("clearAll").disabled=!songs;
+}
+const find=id=>{for(const k in S){const s=S[k].songs.find(x=>x.id===id);if(s)return [k,s]}return []};
+async function addFiles(k,files){
+ for(const f of files){
+  if(S[k].songs.length>=MAX_SONGS){$("s_"+k).textContent=`Up to ${MAX_SONGS} songs per hero.`;return}
+  $("s_"+k).textContent="Reading "+f.name+"...";
+  try{const buf=await actx().decodeAudioData(await f.arrayBuffer());S[k].songs.push({id:++uid,kind:"new",buf,file:f.name,start:0,len:Math.ceil(buf.duration)});upd(k)}
+  catch(e){$("s_"+k).textContent="Couldn't read "+f.name+". Try an MP3 or WAV."}
+ }
+}
+function stop(){if(playing){try{playing.src.stop()}catch(e){}const b=document.querySelector(`button[data-a="play"][data-s="${playing.id}"]`);if(b)b.textContent="Play";playing=null}}
+async function play(id){
+ const was=playing&&playing.id===id;stop();if(was)return;
+ const [k,s]=find(id);if(!s)return;let buf=s.buf,off=s.start,dur=s.len;
+ if(s.kind==="pack"){try{buf=await actx().decodeAudioData(s.bytes.slice(0).buffer);off=0;dur=buf.duration}catch(e){$("s_"+k).textContent="Your browser can't preview this file";return}}
+ const c=actx();await c.resume();const src=c.createBufferSource();src.buffer=buf;const g=c.createGain();
+ const v=s.kind==="new"?gainFor(buf,off,dur):1,t=c.currentTime;
+ if(s.kind==="new"){const fo=fadeOut(dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+FADE_IN);g.gain.setValueAtTime(v,t+dur-fo);g.gain.linearRampToValueAtTime(0,t+dur)}
+ src.connect(g).connect(c.destination);src.start(0,off,dur);src.onended=()=>{if(playing&&playing.src===src)stop()};playing={id,src};
+ const b=document.querySelector(`button[data-a="play"][data-s="${id}"]`);if(b)b.textContent="Stop";
+}
+function gainFor(buf,off,dur){ // match pack loudness
+ const sr=buf.sampleRate,a=Math.floor(off*sr),b=Math.min(buf.length,Math.floor((off+dur)*sr));let sum=0,n=0;
+ for(let ch=0;ch<buf.numberOfChannels;ch++){const d=buf.getChannelData(ch);for(let i=a;i<b;i+=4){sum+=d[i]*d[i];n++}}
+ const rms=Math.sqrt(sum/Math.max(n,1))||1e-4;return Math.min(4,TARGET_RMS/rms);
+}
+const grid=$("grid");
+grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.closest(".card").dataset.k;
+ if(b.dataset.a==="play")play(+b.dataset.s);
+ if(b.dataset.a==="del"){const id=+b.dataset.s;stop();S[k].songs=S[k].songs.filter(s=>s.id!==id);upd(k)}
+ if(b.dataset.a==="clear"){stop();S[k].songs=[];upd(k)}});
+grid.addEventListener("change",e=>{const t=e.target,c=t.closest(".card");if(!c)return;
+ if(t.dataset.a==="file"&&t.files.length){stop();addFiles(c.dataset.k,[...t.files]);t.value=""}});
+grid.addEventListener("input",e=>{const t=e.target;if(!t.dataset.t)return;const [k,s]=find(+t.dataset.s);if(!s)return;
+ if(playing&&playing.id===s.id)stop();
+ if(t.dataset.t==="start"){s.start=+t.value;s.len=Math.max(1,Math.min(s.len,Math.ceil(s.buf.duration-s.start)));
+  const L=t.closest(".trim").querySelector('[data-t="len"]');L.max=Math.max(1,Math.ceil(s.buf.duration-s.start));L.value=s.len;L.nextElementSibling.value=fmt(s.len)}
+ else s.len=+t.value;
+ t.nextElementSibling.value=fmt(+t.value)});
+grid.addEventListener("dragover",e=>{const c=e.target.closest(".card");if(c){e.preventDefault();c.classList.add("drag")}});
+grid.addEventListener("dragleave",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.classList.remove("drag")});
+grid.addEventListener("drop",e=>{const c=e.target.closest(".card");if(!c)return;e.preventDefault();c.classList.remove("drag");const f=[...e.dataTransfer.files];if(f.length){stop();addFiles(c.dataset.k,f)}});
+$("q").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();for(const [n,k] of H)$("c_"+k).style.display=n.includes(q)?"":"none"});
+$("clearAll").addEventListener("click",()=>{if(!confirm("Remove every song from every hero?"))return;stop();for(const k in S){S[k].songs=[];upd(k)}});
+
+// ---------- binary helpers ----------
+const te=new TextEncoder();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function md5(bytes){ // RFC 1321
+ const K=new Uint32Array(64),R=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*2**32)>>>0;
+ const n=bytes.length,tot=((n+8>>>6)+1)*64,m=new Uint8Array(tot);m.set(bytes);m[n]=0x80;const dv=new DataView(m.buffer);dv.setUint32(tot-8,(n*8)>>>0,true);dv.setUint32(tot-4,Math.floor(n/0x20000000),true);
+ let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;const M=new Uint32Array(16);
+ for(let o=0;o<tot;o+=64){for(let i=0;i<16;i++)M[i]=dv.getUint32(o+i*4,true);let A=a0,B=b0,C=c0,D=d0;
+  for(let i=0;i<64;i++){let F,g;const r=i>>4;if(r===0){F=(B&C)|(~B&D);g=i}else if(r===1){F=(D&B)|(~D&C);g=(5*i+1)&15}else if(r===2){F=B^C^D;g=(3*i+5)&15}else{F=C^(B|~D);g=(7*i)&15}
+   F=(F+A+K[i]+M[g])>>>0;A=D;D=C;C=B;const s=R[r*4+(i&3)];B=(B+((F<<s)|(F>>>(32-s))))>>>0}
+  a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0}
+ const out=new Uint8Array(16),ov=new DataView(out.buffer);[a0,b0,c0,d0].forEach((v,i)=>ov.setUint32(i*4,v,true));return out;
+}
+function concat(parts){let n=0;for(const p of parts)n+=p.length;const o=new Uint8Array(n);let i=0;for(const p of parts){o.set(p,i);i+=p.length}return o}
+
+// ---------- VPK read (v1/v2, data in dir file) ----------
+function readVpk(u){
+ const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);if(dv.getUint32(0,true)!==0x55aa1234)throw new Error("not a VPK");
+ const ver=dv.getUint32(4,true),ts=dv.getUint32(8,true),hs=ver===2?28:12;let i=hs;const end=hs+ts,out={};
+ const cs=()=>{let j=i;while(u[j])j++;const s=new TextDecoder().decode(u.subarray(i,j));i=j+1;return s};
+ while(i<end){const ext=cs();if(!ext)break;while(true){const p=cs();if(!p)break;while(true){const n=cs();if(!n)break;
+  const pre=dv.getUint16(i+4,true),ai=dv.getUint16(i+6,true),off=dv.getUint32(i+8,true),len=dv.getUint32(i+12,true);i+=18;const preb=u.subarray(i,i+pre);i+=pre;
+  const path=(p===" "?"":p+"/")+n+"."+ext;if(ai===0x7fff)out[path]=concat([preb,u.subarray(end+off,end+off+len)]);}}}
+ return out;
+}
+// ---------- ZIP read (stored/deflate) ----------
+async function readZip(u){
+ const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("bad zip");
+ let p=dv.getUint32(e+16,true);const cnt=dv.getUint16(e+10,true),files=[];
+ for(let k=0;k<cnt;k++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(ds,ds+cs);
+  if(!/\.vpk$/i.test(name))continue;
+  let data=raw;if(m===8)data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  files.push(data)}
+ return files;
+}
+$("orig").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;stop();$("status").textContent="Reading "+f.name+"...";
+ try{const u=new Uint8Array(await f.arrayBuffer());const vpks=/\.zip$/i.test(f.name)?await readZip(u):[u];const found={};
+  for(const v of vpks){const fl=readVpk(v);for(const path in fl){const m=path.toLowerCase().match(/^panorama\/videos\/([a-z_]+?)(?:_(\d+))?\.webm$/);
+   if(m&&S[m[1]])(found[m[1]]??=[]).push([+(m[2]||1),fl[path]])}}
+  const keys=Object.keys(found);if(!keys.length){$("status").textContent="No hero songs found in that file. Use the music pack or a VPK made here.";return}
+  for(const k of keys){const packed=found[k].sort((a,b)=>a[0]-b[0]).slice(0,MAX_SONGS).map(([n,bytes])=>({id:++uid,kind:"pack",bytes,file:n>1?`Pack song ${n}`:"Pack song",from:f.name}));
+   S[k].songs=packed.concat(S[k].songs.filter(s=>s.kind==="new")).slice(0,MAX_SONGS);upd(k)}}
+ catch(err){$("status").textContent="Couldn't read that file: "+err.message}
+ e.target.value=""});
+
+// ---------- Opus encode + WebM mux ----------
+function vint(n){ // EBML size, 8 bytes for simplicity when large
+ if(n<0x7f)return Uint8Array.of(0x80|n);if(n<0x3fff)return Uint8Array.of(0x40|n>>8,n&255);if(n<0x1fffff)return Uint8Array.of(0x20|n>>16,n>>8&255,n&255);if(n<0x0fffffff)return Uint8Array.of(0x10|n>>>24,n>>16&255,n>>8&255,n&255);
+ const o=new Uint8Array(8);o[0]=1;let v=n;for(let i=7;i>0;i--){o[i]=v%256;v=Math.floor(v/256)}return o}
+function idb(id){const a=[];while(id>0){a.unshift(id&255);id=Math.floor(id/256)}return Uint8Array.from(a)}
+const el=(id,...kids)=>{const body=concat(kids);return concat([idb(id),vint(body.length),body])};
+const uint=(id,v)=>{const a=[];do{a.unshift(v%256);v=Math.floor(v/256)}while(v>0);return el(id,Uint8Array.from(a))};
+const flt=(id,v)=>{const b=new Uint8Array(8);new DataView(b.buffer).setFloat64(0,v);return el(id,b)};
+const str=(id,s)=>el(id,te.encode(s));
+function opusHead(ch,pre){const b=new Uint8Array(19),d=new DataView(b.buffer);b.set(te.encode("OpusHead"));b[8]=1;b[9]=ch;d.setUint16(10,pre,true);d.setUint32(12,48000,true);return b}
+async function encode(s){
+ const sr=48000,len=Math.max(1,Math.round(s.len*sr)),oc=new OfflineAudioContext(2,len,sr),src=oc.createBufferSource(),g=oc.createGain();
+ src.buffer=s.buf;g.gain.value=gainFor(s.buf,s.start,s.len);src.connect(g).connect(oc.destination);src.start(0,s.start,s.len);
+ const pcm=await oc.startRendering();const L=pcm.getChannelData(0),R=pcm.getChannelData(1);
+ const fi=Math.round(FADE_IN*sr),fo=Math.round(fadeOut(s.len)*sr);
+ for(let i=0;i<len;i++){const f=Math.min(1,i<fi?i/fi:1,len-1-i<fo?(len-1-i)/fo:1);L[i]=Math.max(-.97,Math.min(.97,L[i]*f));R[i]=Math.max(-.97,Math.min(.97,R[i]*f))}
+ const chunks=[];let desc=null,err=null;
+ const enc=new AudioEncoder({output:(c,meta)=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);chunks.push({t:c.timestamp,d});if(meta&&meta.decoderConfig&&meta.decoderConfig.description)desc=new Uint8Array(meta.decoderConfig.description)},error:e=>err=e});
+ enc.configure({codec:"opus",sampleRate:sr,numberOfChannels:2,bitrate:128000});
+ const F=960*10;for(let o=0;o<len;o+=F){const n=Math.min(F,len-o),pl=new Float32Array(n*2);pl.set(L.subarray(o,o+n),0);pl.set(R.subarray(o,o+n),n);
+  enc.encode(new AudioData({format:"f32-planar",sampleRate:sr,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(o/sr*1e6),data:pl}))}
+ await enc.flush();enc.close();if(err)throw err;
+ const head=desc&&desc.length>=19&&new TextDecoder().decode(desc.subarray(0,8))==="OpusHead"?desc:opusHead(2,312);
+ const pre=new DataView(head.buffer,head.byteOffset).getUint16(10,true);
+ const clusters=[];let i=0;while(i<chunks.length){const ct=Math.floor(chunks[i].t/1000);const blocks=[];
+  while(i<chunks.length&&Math.floor(chunks[i].t/1000)-ct<30000){const rel=Math.floor(chunks[i].t/1000)-ct;blocks.push(el(0xA3,Uint8Array.of(0x81,rel>>8&255,rel&255,0x80),chunks[i].d));i++}
+  clusters.push(el(0x1F43B675,uint(0xE7,ct),...blocks))}
+ const ebml=el(0x1A45DFA3,uint(0x4286,1),uint(0x42F7,1),uint(0x42F2,4),uint(0x42F3,8),str(0x4282,"webm"),uint(0x4287,4),uint(0x4285,2));
+ const info=el(0x1549A966,uint(0x2AD7B1,1000000),str(0x4D80,"hero-themes"),str(0x5741,"hero-themes"),flt(0x4489,s.len*1000));
+ const track=el(0x1654AE6B,el(0xAE,uint(0xD7,1),uint(0x73C5,1),uint(0x83,2),str(0x86,"A_OPUS"),el(0x63A2,head),uint(0x56AA,Math.round(pre/48000*1e9)),uint(0x56BB,80000000),el(0xE1,flt(0xB5,48000),uint(0x9F,2))));
+ return concat([ebml,el(0x18538067,info,track,...clusters)]);
+}
+// ---------- VPK write (v2, like the original pack) ----------
+function writeVpk(files){ // files: {path: Uint8Array}
+ const tree={};for(const p of Object.keys(files).sort()){const ext=p.slice(p.lastIndexOf(".")+1),rest=p.slice(0,p.lastIndexOf(".")),dir=rest.includes("/")?rest.slice(0,rest.lastIndexOf("/")):" ",name=rest.slice(rest.lastIndexOf("/")+1);((tree[ext]??={})[dir]??=[]).push([name,files[p]])}
+ const tp=[],data=[];let off=0;const z=Uint8Array.of(0);
+ for(const ext in tree){tp.push(te.encode(ext),z);for(const dir in tree[ext]){tp.push(te.encode(dir),z);for(const [name,d] of tree[ext][dir]){tp.push(te.encode(name),z);const e=new Uint8Array(18),v=new DataView(e.buffer);v.setUint32(0,crc32(d),true);v.setUint16(4,0,true);v.setUint16(6,0x7fff,true);v.setUint32(8,off,true);v.setUint32(12,d.length,true);v.setUint16(16,0xffff,true);tp.push(e);data.push(d);off+=d.length}tp.push(z)}tp.push(z)}tp.push(z);
+ const treeB=concat(tp),dataB=concat(data),h=new Uint8Array(28),hv=new DataView(h.buffer);
+ [0x55aa1234,2,treeB.length,dataB.length,0,48,0].forEach((x,i)=>hv.setUint32(i*4,x,true));
+ const body=concat([h,treeB,dataB,md5(treeB),md5(new Uint8Array(0))]);return concat([body,md5(body)]);
+}
+// ---------- hover script with this pack's song list ----------
+function makeScript(){
+ const t=b64(P_JS),dv=new DataView(t.buffer),bo=8+dv.getUint32(8,true),cnt=dv.getUint32(12,true);let data=null,red=null;
+ for(let i=0;i<cnt;i++){const p=bo+i*12,ty=String.fromCharCode(...t.subarray(p,p+4)),off=p+4+dv.getUint32(p+4,true),sz=dv.getUint32(p+8,true);
+  if(ty==="DATA")data={p,off,sz};if(ty==="RED2")red={off,sz}}
+ if(!data||!red||data.off+data.sz!==t.length)throw new Error("hover script template is damaged");
+ const old=t.subarray(data.off),src=new TextDecoder().decode(old);
+ const lines=[];for(const [n,k] of H){const v=S[k].songs.map((s,i)=>`file://{resources}/videos/${k}${i?"_"+(i+1):""}.webm`);if(!v.length)continue;
+  lines.push(`    ${JSON.stringify(n)}: {`,v.length===1?`        video: ${JSON.stringify(v[0])},`:`        video: [\n${v.map(x=>"            "+JSON.stringify(x)+",").join("\n")}\n        ],`,"    },")}
+ const re=/var HeroHoverMusic = \{[\s\S]*?\n\};/;if(!re.test(src))throw new Error("hover script template is damaged");
+ const body=te.encode(src.replace(re,()=>"var HeroHoverMusic = {\n"+lines.join("\n")+"\n};"));
+ // the compiler stores the source CRC in RED2; keep it matching the new source
+ const oc=crc32(old),ob=Uint8Array.of(oc&255,oc>>8&255,oc>>16&255,oc>>>24);const head=t.slice(0,data.off);let at=-1,hits=0;
+ for(let i=red.off;i<=red.off+red.sz-4;i++)if(head[i]===ob[0]&&head[i+1]===ob[1]&&head[i+2]===ob[2]&&head[i+3]===ob[3]){at=i;hits++}
+ if(hits!==1)throw new Error("hover script template is damaged");
+ const hv=new DataView(head.buffer);hv.setUint32(at,crc32(body),true);hv.setUint32(data.p+8,body.length,true);hv.setUint32(0,head.length+body.length,true);
+ return concat([head,body]);
+}
+async function build(){
+ stop();const b=$("build");b.disabled=true;
+ try{const files={"panorama/scripts/hero_grid_hover_probe.vjs_c":makeScript(),"panorama/layout/popups/citadel_popup_roster_select.vxml_c":b64(P_XML)};
+  const total=H.reduce((a,[,k])=>a+S[k].songs.filter(s=>s.kind==="new").length,0);let n=0;
+  for(const [name,k] of H)for(const [i,s] of S[k].songs.entries()){const path=`panorama/videos/${k}${i?"_"+(i+1):""}.webm`;
+   if(s.kind==="new"){$("status").textContent=`Encoding ${name} (${++n} of ${total})...`;files[path]=await encode(s)}else files[path]=s.bytes}
+  $("status").textContent="Packing VPK...";const vpk=writeVpk(files);window.__lastVpk=vpk;
+  await save(vpk);}
+ catch(e){$("status").textContent="Build failed: "+(e&&e.message||e)}
+ b.disabled=false;
+}
+async function save(vpk){
+ const fn="hero_theme_songs_dir.vpk";let dl=null;
+ if(window.claude&&window.claude.use){try{dl=await Promise.race([window.claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),4000))])}catch(e){}}
+ if(dl){try{await dl.save({filename:fn,data:new Blob([vpk],{type:"application/octet-stream"})});$("status").textContent="Saved "+fn+" ("+(vpk.length/1e6).toFixed(1)+" MB).";return}catch(e){}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([vpk],{type:"application/octet-stream"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();
+ $("status").textContent="Downloaded "+fn+" ("+(vpk.length/1e6).toFixed(1)+" MB). Drag it into Deadlock Mod Manager.";
+}
+$("build").addEventListener("click",build);
+render();
+}
+</script>
+</body>
+</html>
