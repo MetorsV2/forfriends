@@ -2,7 +2,7 @@ Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.
 
 Land a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.
 
-**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice, music, screen cracks, a bigger inverted ripple, rumble and a hard shake on SEN. A normal heavy melee on a hero ends the streak.
+**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.
 
 The impact frame, counter and big-one screen effects only show for the player who lands the hit. Kanji and sounds show for anyone nearby. No flashing or strobe effects.
 
@@ -23,3 +23,4 @@ Only enable one version at a time.
 **Credits**
 - Made by MetorS.
 - Kokusen voice from Jujutsu Kaisen Cursed Clash.
+- Thunder built from pieces of a fan-made "Maximum Black Flash Sound Re-Design".
