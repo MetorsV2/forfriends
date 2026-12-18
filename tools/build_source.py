@@ -553,6 +553,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{e(cfg['name'])}</title>
 <link rel="icon" href="./media/icon.png">
 <style>
