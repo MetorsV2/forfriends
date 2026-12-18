@@ -49,6 +49,19 @@
         "vpkSize": 35041647,
         "vpkSha256": "a71a3a28167b6181bc1d0704f4bb3a51da0978db8824c57219281ff4af7df8a5"
       }
+    ],
+    "kunigami": [
+      {
+        "label": "Kunigami",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=kunigami&artifact=kunigami-abrams",
+        "default": true,
+        "zip": "./files/kunigami/v27/kunigami_abrams.zip",
+        "size": 23410160,
+        "sha256": "b8d009263e644462987353f48bb6d11d78eb780edac854d73bf5dd47aeb18ff7",
+        "vpk": "./files/kunigami/v27/kunigami_abrams_dir.vpk",
+        "vpkSize": 90776287,
+        "vpkSha256": "03eff9e0e3839d1aebf99f8ca95d18f99ef1558e6e4f0693215ab6f931cd3d67"
+      }
     ]
   }
 }

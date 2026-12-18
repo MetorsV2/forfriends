@@ -93,13 +93,7 @@
         ]
       },
       "imageFocus": "center 24%",
-      "cleared": true,
-      "special": {
-        "title": {
-          "style": "rin",
-          "text": "RIN"
-        }
-      }
+      "cleared": true
     },
     {
       "id": "kunigami",
@@ -125,11 +119,11 @@
         }
       },
       "release": {
-        "id": "kunigami-v26",
-        "contentRevision": "kunigami-v26-r1",
-        "version": "v26",
-        "changelog": "v26.",
-        "filesDir": "kunigami/v26",
+        "id": "kunigami-v27",
+        "contentRevision": "kunigami-v27-r1",
+        "version": "v27",
+        "changelog": "v27: Kunigami model, animations, voice, cards and ability names for Abrams.",
+        "filesDir": "kunigami/v27",
         "variants": [
           {
             "id": "kunigami",
@@ -140,7 +134,8 @@
             "default": true
           }
         ]
-      }
+      },
+      "cleared": true
     }
   ],
   "tools": [
