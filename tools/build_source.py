@@ -139,6 +139,9 @@ def main():
             }
         img_rel = f"media/{mod['image']}"
         shutil.copy(os.path.join(HERE, "media", mod["image"]), os.path.join(a.out, img_rel))
+        for key in ("headerVideo", "headerPoster"):
+            if (mod.get("special") or {}).get(key):
+                shutil.copy(os.path.join(HERE, "media", mod["special"][key]), os.path.join(a.out, "media", mod["special"][key]))
         description = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read().strip()
         for v, l in zip(rel["variants"], links):
             # Plain VPK for drag-and-drop onto stable DMM.
@@ -197,11 +200,24 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
             for l in m["links"])
         desc = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read()
         intro = "</p><p>".join(e(x) for x in desc.strip().split("\n\n")[:2]).replace("**", "")
+        sp = mod.get("special") or {}
+        if sp.get("headerVideo"):
+            header = (f'<div class="hero-media"><video src="./media/{e(sp["headerVideo"])}" poster="./media/{e(sp.get("headerPoster", mod["image"]))}" '
+                      f'autoplay loop muted playsinline></video>'
+                      + (f'<span class="credit">{e(sp["credit"])}</span>' if sp.get("credit") else "") + '</div>')
+        else:
+            header = f'<img src="./{e(m["img"])}" alt="{e(mod["title"])}" style="object-position: {e(mod.get("imageFocus", "center"))}">'
+        if sp.get("titleSvg"):
+            title_html = (f'<h2 class="fire-h2"><span class="sr">{e(mod["title"])}</span>'
+                          + open(os.path.join(HERE, "media", sp["titleSvg"]), encoding="utf-8").read()
+                          + f'</h2><div class="ver fire-ver">{e(m["version"])}</div>')
+        else:
+            title_html = f'<h2>{e(mod["title"])} <span class="ver">{e(m["version"])}</span></h2>'
         cards.append(f"""
-<section class="card" id="{e(mod['id'])}">
-  <img src="./{e(m['img'])}" alt="{e(mod['title'])}" style="object-position: {e(mod.get('imageFocus', 'center'))}">
+<section class="card{' special' if sp else ''}" id="{e(mod['id'])}">
+  {header}
   <div class="body">
-    <h2>{e(mod['title'])} <span class="ver">{e(m['version'])}</span></h2>
+    {title_html}
     <p>{intro}</p>
     {'<p class="hint">Pick one version. Only enable one at a time.</p>' if len(m["links"]) > 1 else ''}
     <h3>Install (normal DMM)</h3>
@@ -249,6 +265,15 @@ h1 {{ margin: 0; font-size: 28px; }}
 .ver {{ font-size: 14px; color: #c99; font-weight: 500; }}
 .hint {{ color: #ccc; margin: 8px 0 4px; }}
 h3 {{ font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }}
+.card.special {{ border: 2px solid #ff7417; box-shadow: 0 0 0 4px #2a0a03, 0 0 28px rgba(255, 116, 23, .35); }}
+.hero-media {{ position: relative; }}
+.hero-media video {{ display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }}
+.hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,.6); padding: 2px 8px; border-radius: 6px; }}
+.card .fire-h2 {{ margin: -120px 0 0; position: relative; }}
+.fire-h2 svg {{ display: block; width: 100%; height: auto; }}
+.fire-ver {{ margin: -6px 0 6px; text-align: center; }}
+.card.special .btn.primary {{ background: #ff7417; border-color: #ffc93a; color: #2a0a03; }}
+.sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
 .small {{ font-size: 13px; color: #aaa; }}
 .small a, .steps a:not(.btn) {{ color: #ff8a95; }}
 code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: break-all; }}

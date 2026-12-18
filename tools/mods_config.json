@@ -88,6 +88,44 @@
       },
       "imageFocus": "center 24%",
       "cleared": true
+    },
+    {
+      "id": "kunigami",
+      "title": "Kunigami",
+      "hero": "abrams",
+      "contentType": "skins",
+      "tags": [
+        "rensuke kunigami",
+        "blue lock",
+        "abrams",
+        "skin"
+      ],
+      "image": "kunigami_tg_poster.jpg",
+      "isNsfw": false,
+      "descriptionFile": "kunigami.md",
+      "special": {
+        "headerVideo": "kunigami_tg.mp4",
+        "headerPoster": "kunigami_tg_poster.jpg",
+        "titleSvg": "kunigami_title.svg",
+        "credit": "Animation by TG Anims"
+      },
+      "release": {
+        "id": "kunigami-v26",
+        "contentRevision": "kunigami-v26-r1",
+        "version": "v26",
+        "changelog": "v26.",
+        "filesDir": "kunigami/v26",
+        "variants": [
+          {
+            "id": "kunigami",
+            "label": "Kunigami",
+            "artifactId": "kunigami-abrams",
+            "filename": "kunigami_abrams.zip",
+            "vpkPath": "kunigami_abrams_dir.vpk",
+            "default": true
+          }
+        ]
+      }
     }
   ],
   "tools": [
