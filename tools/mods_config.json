@@ -21,11 +21,11 @@
       "isNsfw": false,
       "descriptionFile": "black-flash.md",
       "release": {
-        "id": "black-flash-v20",
-        "contentRevision": "black-flash-v20-r1",
-        "version": "v20",
-        "changelog": "v20: three chance variants (Normal, High chance, Test). Zone streak counter, big third Black Flash with screen cracks, impact frames for the hitter only.",
-        "filesDir": "black-flash/v20",
+        "id": "black-flash-v22",
+        "contentRevision": "black-flash-v22-r1",
+        "version": "v22",
+        "changelog": "v22: new lightning art made from scratch, Zone counter fix, smaller download. Three chance versions: Normal, High chance, Test.",
+        "filesDir": "black-flash/v22",
         "choiceLabel": "Black Flash chance",
         "variants": [
           {
