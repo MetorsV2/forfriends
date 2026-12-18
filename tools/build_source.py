@@ -117,22 +117,25 @@ def main():
                        + "&artifact=" + enc(v["artifactId"]))
             links.append({"label": v["label"], "install": install, "default": v.get("default", False),
                           "zip": f"./{files_rel}/{v['filename']}", "size": size, "sha256": digest})
-        defaults = [v["id"] for v in rel["variants"] if v.get("default")]
-        installation = {
-            "mode": "components",
-            "components": components,
-            "requiredComponents": [],
-            "choiceGroups": [{
-                "id": "variant", "label": rel["choiceLabel"], "minSelections": 1, "maxSelections": 1,
-                "componentIds": [v["id"] for v in rel["variants"]], "defaultComponentIds": defaults,
-            }],
-        }
+        if len(rel["variants"]) == 1:
+            installation = {"mode": "manual"}
+        else:
+            defaults = [v["id"] for v in rel["variants"] if v.get("default")]
+            installation = {
+                "mode": "components",
+                "components": components,
+                "requiredComponents": [],
+                "choiceGroups": [{
+                    "id": "variant", "label": rel["choiceLabel"], "minSelections": 1, "maxSelections": 1,
+                    "componentIds": [v["id"] for v in rel["variants"]], "defaultComponentIds": defaults,
+                }],
+            }
         img_rel = f"media/{mod['image']}"
         shutil.copy(os.path.join(HERE, "media", mod["image"]), os.path.join(a.out, img_rel))
         description = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read().strip()
         detail = {
             "id": mod["id"], "title": mod["title"], "availability": "available", "isNsfw": mod["isNsfw"],
-            "description": description, "descriptionFormat": "markdown", "author": cfg["author"],
+            "description": description, "descriptionFormat": "markdown", "author": mod.get("author", cfg["author"]),
             "contentType": mod["contentType"], "tags": mod["tags"], "images": [f"../{img_rel}"],
             "homepageUrl": f"{site}/#{mod['id']}", "updatedAt": a.updated_at,
             "release": {
@@ -145,7 +148,7 @@ def main():
             detail["hero"] = mod["hero"]
         write_json(os.path.join(a.out, "mods", f"{mod['id']}.json"), detail)
         items.append({"id": mod["id"], "title": mod["title"], "availability": "available",
-                      "isNsfw": mod["isNsfw"], "author": cfg["author"], "contentType": mod["contentType"],
+                      "isNsfw": mod["isNsfw"], "author": mod.get("author", cfg["author"]), "contentType": mod["contentType"],
                       "tags": mod["tags"], "detailUrl": f"./mods/{mod['id']}.json"})
         page_mods.append({"mod": mod, "img": img_rel, "links": links, "version": rel["version"]})
 
@@ -170,7 +173,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     for m in page_mods:
         mod = m["mod"]
         btns = "\n".join(
-            f'<a class="btn{" primary" if l["default"] else ""}" href="{e(l["install"])}">Install {e(l["label"])}</a>'
+            f'<a class="btn{" primary" if l["default"] or len(m["links"]) == 1 else ""}" href="{e(l["install"])}">Install {e(l["label"])}</a>'
             for l in m["links"])
         zips = " · ".join(
             f'<a href="{e(l["zip"])}">{e(l["label"].split(":")[0])} ({l["size"] / 1e6:.1f} MB)</a>'
@@ -179,11 +182,11 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
         intro = "</p><p>".join(e(x) for x in desc.strip().split("\n\n")[:2]).replace("**", "")
         cards.append(f"""
 <section class="card" id="{e(mod['id'])}">
-  <img src="./{e(m['img'])}" alt="{e(mod['title'])}">
+  <img src="./{e(m['img'])}" alt="{e(mod['title'])}" style="object-position: {e(mod.get('imageFocus', 'center'))}">
   <div class="body">
     <h2>{e(mod['title'])} <span class="ver">{e(m['version'])}</span></h2>
     <p>{intro}</p>
-    <p class="hint">Pick one version. Only enable one at a time.</p>
+    {'<p class="hint">Pick one version. Only enable one at a time.</p>' if len(m["links"]) > 1 else ''}
     <div class="btns">{btns}</div>
     <p class="small">No DMM? Manual download: {zips}</p>
   </div>

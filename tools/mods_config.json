@@ -52,6 +52,40 @@
           }
         ]
       }
+    },
+    {
+      "id": "rin",
+      "title": "Rin",
+      "author": "Tim Sweeny",
+      "hero": "drifter",
+      "contentType": "skins",
+      "tags": [
+        "rin itoshi",
+        "blue lock",
+        "drifter",
+        "skin"
+      ],
+      "image": "rin.jpg",
+      "isNsfw": false,
+      "descriptionFile": "rin.md",
+      "release": {
+        "id": "rin-v23",
+        "contentRevision": "rin-v23-r1",
+        "version": "v23",
+        "changelog": "v23: voice lines, ult look, stock dash, moving fingers.",
+        "filesDir": "rin/v23",
+        "variants": [
+          {
+            "id": "rin",
+            "label": "Rin",
+            "artifactId": "rin-drifter",
+            "filename": "rin_drifter.zip",
+            "vpkPath": "rin_drifter_dir.vpk",
+            "default": true
+          }
+        ]
+      },
+      "imageFocus": "center 24%"
     }
   ]
 }
