@@ -152,7 +152,7 @@ RIN_CSS = """/* Rin: water floods the name, the black + green Destroyer side pus
 /* faint Destroyer whispers around the name */
 .rin-ws { position: absolute; white-space: nowrap; font-size: .16em; letter-spacing: .08em; color: #4ff5e6; opacity: 0;
   text-shadow: 0 0 6px rgba(79, 245, 230, .6); animation: rinws 6s ease-in-out infinite; pointer-events: none; }
-@keyframes rinws { 0%, 100% { opacity: 0; } 35%, 55% { opacity: .3; } }
+@keyframes rinws { 0%, 100% { opacity: 0; } 35%, 55% { opacity: .22; } }
 
 @keyframes rinflow { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 1.8em 0, -1.7em 0, 0 0; } }
 @keyframes wpulse {
@@ -197,12 +197,12 @@ def rin_spikes_svg(steps=60, dur=6):
     rng = random.Random(11)
     keyt = ";".join(f"{i / steps:.4f}" for i in range(steps + 1))
     shards = []
-    for i in range(20):
+    for i in range(26):
         ang = rng.choice([rng.uniform(-150, -40), rng.uniform(35, 150), rng.uniform(-35, 35), rng.uniform(150, 215)])
-        ox, oy = rng.uniform(98, 140), rng.uniform(15, 85)
-        lmax = rng.uniform(28, 75) * (0.7 if 150 <= ang <= 215 else 1)
+        ox, oy = rng.uniform(100, 140), rng.uniform(20, 80)
+        lmax = rng.uniform(45, 115) * (0.6 if 150 <= ang <= 215 else 1)
         th = rng.uniform(0, 0.55)
-        w = rng.uniform(1.8, 3.6)
+        w = rng.uniform(3.5, 7.5)
         vals = []
         for j in range(steps + 1):
             win = _rin_win((j % steps) / steps)
