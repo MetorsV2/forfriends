@@ -19,12 +19,12 @@
     "../media/black-flash.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
-  "updatedAt": "2026-12-18T02:36:00Z",
+  "updatedAt": "2026-12-18T02:37:10Z",
   "release": {
     "id": "black-flash-v22",
     "contentRevision": "black-flash-v22-r1",
     "version": "v22",
-    "publishedAt": "2026-12-18T02:36:00Z",
+    "publishedAt": "2026-12-18T02:37:10Z",
     "changelog": "v22: new lightning art made from scratch, Zone counter fix, smaller download. Three chance versions: Normal, High chance, Test.",
     "artifacts": [
       {

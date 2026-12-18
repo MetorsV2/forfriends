@@ -15,7 +15,6 @@ import html
 import json
 import os
 import shutil
-import uuid
 import sys
 import zipfile
 from datetime import datetime, timezone
@@ -46,42 +45,6 @@ def write_json(path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-CATEGORY = {"skins": "Skins", "gameplay": "Gameplay Modifications", "hud": "HUD", "models": "Model Replacement",
-            "music": "Music", "maps": "Maps", "ability-sounds": "Abilities", "weapon-sounds": "Weapons",
-            "voice-lines": "VOs", "kill-sounds": "Killsounds", "killstreak-music": "Killstreak Music",
-            "other": "Other/Misc"}
-FIXED_TIME = (2026, 1, 1, 0, 0, 0)
-
-
-def make_bundle(dst, src_zip, vpk_path, mod, variant, author, description, image_url, page_url, multi):
-    """DMM 'Open export file' bundle (deadlock-mod-interchange v1), works on stable DMM 2.3."""
-    short = variant["label"].split(":")[0]
-    name = f"{mod['title']} ({short})" if multi else mod["title"]
-    local_id = "local-" + str(uuid.uuid5(uuid.NAMESPACE_URL, f"metors-mods/{mod['id']}/{variant['id']}"))
-    folder = "".join(ch for ch in name if ch not in '<>:"/\\|?*').strip() + " - DMM bundle"
-    with zipfile.ZipFile(src_zip) as z:
-        vpk = z.read(vpk_path)
-    file_rel = f"files/0001-{mod['id']}/{vpk_path}"
-    manifest = {
-        "format": "deadlock-mod-interchange", "version": 1, "createdAt": "2026-01-01T00:00:00Z",
-        "source": {"manager": author}, "contents": ["mods"],
-        "mods": [{
-            "key": f"local:{mod['id']}-{variant['id']}", "name": name, "enabled": True, "order": 0,
-            "origin": {"provider": "local", "localId": local_id},
-            "author": author, "description": description,
-            "category": CATEGORY.get(mod["contentType"], "Other/Misc"),
-            "hero": mod["hero"].replace("-", " ").title() if mod.get("hero") else None,
-            "thumbnailUrl": image_url, "link": page_url, "nsfw": mod["isNsfw"],
-            "files": [{"name": vpk_path.rsplit("/", 1)[-1], "path": file_rel,
-                       "sha256": hashlib.sha256(vpk).hexdigest(), "size": len(vpk), "selected": True}],
-        }],
-        "profiles": [], "crosshairs": [], "warnings": [],
-    }
-    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        z.writestr(zipfile.ZipInfo(f"{folder}/mod-interchange.json", FIXED_TIME),
-                   json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", zipfile.ZIP_DEFLATED)
-        z.writestr(zipfile.ZipInfo(f"{folder}/{file_rel}", FIXED_TIME), vpk, zipfile.ZIP_DEFLATED)
-    return folder
 
 
 def main():
@@ -177,15 +140,16 @@ def main():
         img_rel = f"media/{mod['image']}"
         shutil.copy(os.path.join(HERE, "media", mod["image"]), os.path.join(a.out, img_rel))
         description = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read().strip()
-        author = mod.get("author", cfg["author"])
         for v, l in zip(rel["variants"], links):
-            bname = v["filename"][:-4] + "_dmm_bundle.zip"
-            bdst = os.path.join(a.out, files_rel, bname)
-            l["bundleFolder"] = make_bundle(bdst, os.path.join(src_dir, v["filename"]), v["vpkPath"], mod, v, author,
-                                            description, f"{site}/{img_rel}", f"{site}/#{mod['id']}",
-                                            len(rel["variants"]) > 1)
-            l["bundle"] = f"./{files_rel}/{bname}"
-            l["bundleSize"] = os.path.getsize(bdst)
+            # Plain VPK for drag-and-drop onto stable DMM.
+            vname = v["vpkPath"].rsplit("/", 1)[-1]
+            with zipfile.ZipFile(os.path.join(src_dir, v["filename"])) as z:
+                data = z.read(v["vpkPath"])
+            with open(os.path.join(a.out, files_rel, vname), "wb") as f:
+                f.write(data)
+            l["vpk"] = f"./{files_rel}/{vname}"
+            l["vpkSize"] = len(data)
+            l["vpkSha256"] = hashlib.sha256(data).hexdigest()
         detail = {
             "id": mod["id"], "title": mod["title"], "availability": "available", "isNsfw": mod["isNsfw"],
             "description": description, "descriptionFormat": "markdown", "author": mod.get("author", cfg["author"]),
@@ -229,7 +193,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
             f'<a class="btn" href="{e(l["install"])}">Install {e(l["label"])}</a>'
             for l in m["links"])
         zips = "\n".join(
-            f'<a class="btn{" primary" if l["default"] or len(m["links"]) == 1 else ""}" href="{e(l["bundle"])}">Download {e(l["label"].split(":")[0])} ({l["bundleSize"] / 1e6:.1f} MB)</a>'
+            f'<a class="btn{" primary" if l["default"] or len(m["links"]) == 1 else ""}" href="{e(l["vpk"])}" download>Download {e(l["label"].split(":")[0])} .vpk ({l["vpkSize"] / 1e6:.1f} MB)</a>'
             for l in m["links"])
         desc = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read()
         intro = "</p><p>".join(e(x) for x in desc.strip().split("\n\n")[:2]).replace("**", "")
@@ -242,8 +206,8 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     {'<p class="hint">Pick one version. Only enable one at a time.</p>' if len(m["links"]) > 1 else ''}
     <h3>Install (normal DMM)</h3>
     <div class="btns">{zips}</div>
-    <p class="small">Unzip the download. In DMM go to <b>My Mods</b>, open the <b>Add mods</b> menu, choose <b>Open export file…</b> and pick <code>mod-interchange.json</code> inside the unzipped folder, then press Import.</p>
-    <h3>One click (DMM 2.4 and newer, not out yet)</h3>
+    <p class="small">Drag the .vpk onto the DMM window, type a name and press <b>Add</b>.</p>
+    <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns">{btns}</div>
   </div>
 </section>""")
@@ -297,10 +261,10 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
   <strong>How to install</strong>
   <ol>
     <li>Get <a href="https://deadlockmods.app/">Deadlock Mod Manager</a> (DMM).</li>
-    <li>Under the mod you want, press <b>Download</b>, unzip it, then in DMM: <b>My Mods &gt; Add mods &gt; Open export file…</b> and pick <code>mod-interchange.json</code> in the unzipped folder.</li>
+    <li>Under the mod you want, press <b>Download</b> and drag the .vpk onto the DMM window. Type a name and press <b>Add</b>.</li>
     <li>Only enable one version of a mod at a time.</li>
   </ol>
-  <p class="small">When DMM 2.4 is out (stable), you can instead <a href="{e(add_link)}">add For friends as a mod source</a> once and use the one-click buttons, and updates arrive automatically. If DMM asks, press <b>Add</b>. Manual: <b>Settings &gt; Mods &gt; Mod sources &gt; Add source</b>, paste <code>{e(descriptor_url)}</code>.</p>
+  <p class="small">On DMM Nightly (or 2.4 and newer once it is out) you can instead <a href="{e(add_link)}">add For friends as a mod source</a> once and use the one-click buttons, and updates arrive automatically. If DMM asks, press <b>Add</b>. Manual: <b>Settings &gt; Mods &gt; Mod sources &gt; Add source</b>, paste <code>{e(descriptor_url)}</code>.</p>
 </div>
 {''.join(cards) if cards else '<section class="card"><div class="body"><h2>Mods coming soon</h2><p>Nothing here yet. Check back later.</p></div></section>'}
 {tools_html}

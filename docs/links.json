@@ -10,9 +10,9 @@
         "zip": "./files/black-flash/v22/black_flash_normal.zip",
         "size": 6880866,
         "sha256": "d93f5c37df50a610d686755b8b52d3ab9277acab8859fed57d56cd1044caba20",
-        "bundleFolder": "Black Flash (Normal) - DMM bundle",
-        "bundle": "./files/black-flash/v22/black_flash_normal_dmm_bundle.zip",
-        "bundleSize": 6889476
+        "vpk": "./files/black-flash/v22/black_flash_normal_dir.vpk",
+        "vpkSize": 8673743,
+        "vpkSha256": "2bf5d5d743bed37de51367e87c3effc6124cb45902e057802af55b265e15eea1"
       },
       {
         "label": "High chance: 40%, 65% in the zone",
@@ -21,9 +21,9 @@
         "zip": "./files/black-flash/v22/black_flash_high.zip",
         "size": 6880863,
         "sha256": "c52bd1afac50810fe848058f0d5b5cb916df07294c4df05c8c24f800d55a1ee3",
-        "bundleFolder": "Black Flash (High chance) - DMM bundle",
-        "bundle": "./files/black-flash/v22/black_flash_high_dmm_bundle.zip",
-        "bundleSize": 6889492
+        "vpk": "./files/black-flash/v22/black_flash_high_dir.vpk",
+        "vpkSize": 8673743,
+        "vpkSha256": "040dc769ace3b72ad65a62056a50e29265fec1fde4097f7ef4ffd5ac7da640fb"
       },
       {
         "label": "Test: 50%, 75% in the zone",
@@ -32,9 +32,9 @@
         "zip": "./files/black-flash/v22/black_flash_test.zip",
         "size": 6880857,
         "sha256": "0561e603ff9b832bef37adeb1a4fcdba03749ad7dffa0700dfd1674e5ecf8d20",
-        "bundleFolder": "Black Flash (Test) - DMM bundle",
-        "bundle": "./files/black-flash/v22/black_flash_test_dmm_bundle.zip",
-        "bundleSize": 6889458
+        "vpk": "./files/black-flash/v22/black_flash_test_dir.vpk",
+        "vpkSize": 8673742,
+        "vpkSha256": "8cd110904ce57d98d3673fd344df8ef8dd677bad465617bb4469951c2fb96f20"
       }
     ],
     "rin": [
@@ -45,9 +45,9 @@
         "zip": "./files/rin/v23/rin_drifter.zip",
         "size": 13608468,
         "sha256": "55fc1a1a2c49174f95b7d6205dafcbecb1cbcf602a11ef97d8b62c0c27faa657",
-        "bundleFolder": "Rin - DMM bundle",
-        "bundle": "./files/rin/v23/rin_drifter_dmm_bundle.zip",
-        "bundleSize": 13603314
+        "vpk": "./files/rin/v23/rin_drifter_dir.vpk",
+        "vpkSize": 35041647,
+        "vpkSha256": "a71a3a28167b6181bc1d0704f4bb3a51da0978db8824c57219281ff4af7df8a5"
       }
     ]
   }
