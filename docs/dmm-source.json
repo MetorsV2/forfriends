@@ -2,11 +2,11 @@
   "format": "dmm-source",
   "protocolVersion": "1.0",
   "sourceId": "metors-mods",
-  "name": "MetorS Mods",
+  "name": "For friends",
   "gameId": "deadlock",
-  "description": "MetorS's own Deadlock mods, shared with friends. Install and update them straight from Deadlock Mod Manager.",
+  "description": "Mods for friends",
   "iconUrl": "./media/icon.png",
-  "homepageUrl": "https://metorsv2.github.io/metors-mods/",
+  "homepageUrl": "https://metorsv2.github.io/For-friends/",
   "catalog": {
     "kind": "static",
     "indexUrl": "./catalog.json"

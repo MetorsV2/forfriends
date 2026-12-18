@@ -1,9 +1,9 @@
-# MetorS Mods
+# For friends
 
 MetorS's own Deadlock mods, installable and updatable straight from
 [Deadlock Mod Manager](https://deadlockmods.app/) (DMM).
 
-Friends: open https://metorsv2.github.io/metors-mods/ and follow the steps there.
+Friends: open https://metorsv2.github.io/For-friends/ and follow the steps there.
 
 ## Layout
 
@@ -14,7 +14,7 @@ Friends: open https://metorsv2.github.io/metors-mods/ and follow the steps there
 - `tools/` holds the generator. Never edit `docs/` by hand; rebuild it:
 
 ```sh
-python3 tools/build_source.py --site-url https://metorsv2.github.io/metors-mods \
+python3 tools/build_source.py --site-url https://metorsv2.github.io/For-friends \
   --release-root black-flash=/path/to/zips --out docs
 ```
 

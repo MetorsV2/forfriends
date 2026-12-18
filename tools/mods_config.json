@@ -1,7 +1,7 @@
 {
   "sourceId": "metors-mods",
-  "name": "MetorS Mods",
-  "description": "MetorS's own Deadlock mods, shared with friends. Install and update them straight from Deadlock Mod Manager.",
+  "name": "For friends",
+  "description": "Mods for friends",
   "author": "MetorS",
   "mods": [
     {
@@ -9,7 +9,14 @@
       "title": "Black Flash",
       "hero": null,
       "contentType": "other",
-      "tags": ["black flash", "jujutsu kaisen", "jjk", "heavy melee", "kokusen", "effects"],
+      "tags": [
+        "black flash",
+        "jujutsu kaisen",
+        "jjk",
+        "heavy melee",
+        "kokusen",
+        "effects"
+      ],
       "image": "black-flash.jpg",
       "isNsfw": false,
       "descriptionFile": "black-flash.md",
