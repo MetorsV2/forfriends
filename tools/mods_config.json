@@ -21,11 +21,11 @@
       "isNsfw": false,
       "descriptionFile": "black-flash.md",
       "release": {
-        "id": "black-flash-v29",
-        "contentRevision": "black-flash-v29-r1",
-        "version": "v29",
-        "changelog": "v29: friends with the mod now see your Black Flash on the same punch (same roll on every PC), and your big one strikes as a lightning pillar they can see up to about 85 m away, bigger the further they are. Louder thunder. Far-away players only hear quiet 3D thunder, no full-volume sounds.",
-        "filesDir": "black-flash/v29",
+        "id": "black-flash-v30",
+        "contentRevision": "black-flash-v30-r1",
+        "version": "v30",
+        "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing.",
+        "filesDir": "black-flash/v30",
         "choiceLabel": "Black Flash chance",
         "variants": [
           {
