@@ -7,34 +7,34 @@
         "label": "Normal: 5% chance, 33% in the zone",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-normal",
         "default": true,
-        "zip": "./files/black-flash/v29/black_flash_normal.zip",
-        "size": 10120179,
-        "sha256": "1c926df1b21ad368ecee3af0622dac94dfcfa0cf9599839583700135a788aecf",
-        "vpk": "./files/black-flash/v29/black_flash_normal_dir.vpk",
-        "vpkSize": 32448524,
-        "vpkSha256": "36276e0bbc5f8d6359986ac7103cea385e7959803e77c946935224990cc13838"
+        "zip": "./files/black-flash/v30/black_flash_normal.zip",
+        "size": 10985783,
+        "sha256": "409cb5b513b0b7dc730e27696af4a25a78854f1e714caa9bda2bd14f7b2ce79c",
+        "vpk": "./files/black-flash/v30/black_flash_normal_dir.vpk",
+        "vpkSize": 35645533,
+        "vpkSha256": "92b14cbd9b50cdbe1aa6308ad1a34c860bdd6621a422437081d33aa9a555eddc"
       },
       {
         "label": "High chance: 40%, 65% in the zone",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-high",
         "default": false,
-        "zip": "./files/black-flash/v29/black_flash_high.zip",
-        "size": 10120169,
-        "sha256": "4fa112728e325d268063312a4c6896e19e9c65e078265eaced45fb2566d0f4a3",
-        "vpk": "./files/black-flash/v29/black_flash_high_dir.vpk",
-        "vpkSize": 32448524,
-        "vpkSha256": "06b8e8950ed26a4a4bb96be4db16ac09a359397d516f1f6e4b74a600a22d147e"
+        "zip": "./files/black-flash/v30/black_flash_high.zip",
+        "size": 10985783,
+        "sha256": "c39ffd69a5f71451052d3501ef9440e6a5ac5daecd1eb40985de4f24b37e3659",
+        "vpk": "./files/black-flash/v30/black_flash_high_dir.vpk",
+        "vpkSize": 35645533,
+        "vpkSha256": "9dfcbe0150f1c1919d124d366b58e87e67376889a15b26beca2ab770da8c3afe"
       },
       {
         "label": "Test: 50%, 75% in the zone",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-test",
         "default": false,
-        "zip": "./files/black-flash/v29/black_flash_test.zip",
-        "size": 10120170,
-        "sha256": "566428706f1ae95a9456aa54f8388e930d47a30b7cbdfc42a114b0d597ddbae1",
-        "vpk": "./files/black-flash/v29/black_flash_test_dir.vpk",
-        "vpkSize": 32448523,
-        "vpkSha256": "af62e32e58faa1d0baa8e5dcc1d05f862da2b973debe477c5ff60c915ad97ce2"
+        "zip": "./files/black-flash/v30/black_flash_test.zip",
+        "size": 10985922,
+        "sha256": "67bce5e78609472299d188caffbc78274bb59cbfc9bfaa920710cfffe282fe84",
+        "vpk": "./files/black-flash/v30/black_flash_test_dir.vpk",
+        "vpkSize": 35645704,
+        "vpkSha256": "9c090c1259d570d499b940cdc0d836e83a257f544ce9efc1e0ff47f962aa1496"
       }
     ],
     "rin": [

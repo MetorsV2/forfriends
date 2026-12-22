@@ -3,7 +3,7 @@
   "title": "Black Flash",
   "availability": "available",
   "isNsfw": false,
-  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: black and red lightning bursts from your fist, the 黒閃 kanji hit the screen, a black-and-white impact frame, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Friends who have the mod see the same Black Flash on the same punch, and when you land the big one they see the lightning pillar strike from up to about 85 m away, with quiet thunder from where it hits. **Friends must pick the same chance version as you** for the rolls to match. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Hits on troopers, bosses and props never trigger it.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.\n- Thunder built from pieces of a fan-made \"Maximum Black Flash Sound Re-Design\".",
+  "description": "Black Flash (黒閃) from Jujutsu Kaisen on every hero's heavy melee.\n\nLand a heavy melee on an enemy hero and it can become a **Black Flash**: a black ink lance with a red rim shoots out of your fist and through the target, with ink rings, crawling black lightning and flying droplets. The 黒閃 kanji hit the screen over a black-and-white impact frame with ink streaks rushing in, a space-warp ripple, the Kokusen voice line and heavier hit sounds.\n\n**The Zone.** After a Black Flash your chance goes up. The vertical 連黒閃 counter on the left of the screen fills one kanji per Black Flash in a row. Land 3 in a row for the big one: KOKU... SEN voice and music, then a 3D lightning bolt smites down from the sky onto the target with thunder, cracks the ground, throws dust and rocks, and keeps shocking them with aftershock strikes. Anime impact stars, glass shards and screen cracks land behind the kanji, with a hard shake on SEN. A normal heavy melee on a hero ends the streak.\n\nThe impact frame, counter and big-one screen effects only show for the player who lands the hit. Friends who have the mod see the same Black Flash on the same punch: the lance, rings and lightning in the world, with a sound from where it hits. When you land the big one they also see the lightning pillar strike from up to about 85 m away, with quiet thunder. **Friends must pick the same chance version as you** for the rolls to match. No flashing or strobe effects.\n\n**Pick one chance version when you install:**\n\n| Version | First Black Flash | In the zone |\n| --- | --- | --- |\n| Normal (recommended) | 5% | 33% |\n| High chance | 40% | 65% |\n| Test | 50% | 75% |\n\nOnly enable one version at a time.\n\n**Notes**\n- Works on heavy melee for every hero. Only a real heavy melee on an enemy hero can trigger it. Abilities (like Drifter's Rend or Shiv's dash), troopers, bosses and props never do.\n- Does not replace `abilities.vdata` or `player.vsndevts`, so it plays nice with most other mods.\n\n**Credits**\n- Made by MetorS.\n- Kokusen voice from Jujutsu Kaisen Cursed Clash.\n- Thunder built from pieces of a fan-made \"Maximum Black Flash Sound Re-Design\".",
   "descriptionFormat": "markdown",
   "author": "MetorS",
   "contentType": "other",
@@ -19,24 +19,24 @@
     "../media/black-flash.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
-  "updatedAt": "2026-12-18T15:21:50Z",
+  "updatedAt": "2026-12-22T23:51:00Z",
   "release": {
-    "id": "black-flash-v29",
-    "contentRevision": "black-flash-v29-r1",
-    "version": "v29",
-    "publishedAt": "2026-12-18T15:21:50Z",
-    "changelog": "v29: friends with the mod now see your Black Flash on the same punch (same roll on every PC), and your big one strikes as a lightning pillar they can see up to about 85 m away, bigger the further they are. Louder thunder. Far-away players only hear quiet 3D thunder, no full-volume sounds.",
+    "id": "black-flash-v30",
+    "contentRevision": "black-flash-v30-r1",
+    "version": "v30",
+    "publishedAt": "2026-12-22T23:51:00Z",
+    "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing.",
     "artifacts": [
       {
         "id": "black-flash-normal",
         "filename": "black_flash_normal.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v29/black_flash_normal.zip"
+          "url": "../files/black-flash/v30/black_flash_normal.zip"
         },
-        "size": 10120179,
+        "size": 10985783,
         "hashes": {
-          "sha256": "1c926df1b21ad368ecee3af0622dac94dfcfa0cf9599839583700135a788aecf"
+          "sha256": "409cb5b513b0b7dc730e27696af4a25a78854f1e714caa9bda2bd14f7b2ce79c"
         }
       },
       {
@@ -44,11 +44,11 @@
         "filename": "black_flash_high.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v29/black_flash_high.zip"
+          "url": "../files/black-flash/v30/black_flash_high.zip"
         },
-        "size": 10120169,
+        "size": 10985783,
         "hashes": {
-          "sha256": "4fa112728e325d268063312a4c6896e19e9c65e078265eaced45fb2566d0f4a3"
+          "sha256": "c39ffd69a5f71451052d3501ef9440e6a5ac5daecd1eb40985de4f24b37e3659"
         }
       },
       {
@@ -56,11 +56,11 @@
         "filename": "black_flash_test.zip",
         "format": "zip",
         "download": {
-          "url": "../files/black-flash/v29/black_flash_test.zip"
+          "url": "../files/black-flash/v30/black_flash_test.zip"
         },
-        "size": 10120170,
+        "size": 10985922,
         "hashes": {
-          "sha256": "566428706f1ae95a9456aa54f8388e930d47a30b7cbdfc42a114b0d597ddbae1"
+          "sha256": "67bce5e78609472299d188caffbc78274bb59cbfc9bfaa920710cfffe282fe84"
         }
       }
     ],
