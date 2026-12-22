@@ -77,11 +77,11 @@
       "isNsfw": false,
       "descriptionFile": "rin.md",
       "release": {
-        "id": "rin-v28",
-        "contentRevision": "rin-v28-r1",
-        "version": "v28",
-        "changelog": "v28: model change for Drifter. Rin voice, full-screen ult, reload vein glow with back spikes.",
-        "filesDir": "rin/v28",
+        "id": "rin-v29",
+        "contentRevision": "rin-v29-r1",
+        "version": "v29",
+        "changelog": "v29: model fits Drifter's hitbox better (shorter torso and neck, smaller head).",
+        "filesDir": "rin/v29",
         "variants": [
           {
             "id": "rin",

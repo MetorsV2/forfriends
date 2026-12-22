@@ -18,24 +18,24 @@
     "../media/rin.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#rin",
-  "updatedAt": "2026-12-18T15:21:50Z",
+  "updatedAt": "2026-12-22T23:32:15Z",
   "release": {
-    "id": "rin-v28",
-    "contentRevision": "rin-v28-r1",
-    "version": "v28",
-    "publishedAt": "2026-12-18T15:21:50Z",
-    "changelog": "v28: model change for Drifter. Rin voice, full-screen ult, reload vein glow with back spikes.",
+    "id": "rin-v29",
+    "contentRevision": "rin-v29-r1",
+    "version": "v29",
+    "publishedAt": "2026-12-22T23:32:15Z",
+    "changelog": "v29: model fits Drifter's hitbox better (shorter torso and neck, smaller head).",
     "artifacts": [
       {
         "id": "rin-drifter",
         "filename": "rin_drifter.zip",
         "format": "zip",
         "download": {
-          "url": "../files/rin/v28/rin_drifter.zip"
+          "url": "../files/rin/v29/rin_drifter.zip"
         },
-        "size": 20584676,
+        "size": 20585231,
         "hashes": {
-          "sha256": "62b6abffce2f73887cfa7236b74bec18513aed4a5c58dbba24bde5e7e51a7800"
+          "sha256": "fa38bb232c9f967a4023a86eeb17f84898cda1cfaaa4e187205554089efe4694"
         }
       }
     ],

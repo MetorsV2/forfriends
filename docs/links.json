@@ -42,12 +42,12 @@
         "label": "Rin",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=rin&artifact=rin-drifter",
         "default": true,
-        "zip": "./files/rin/v28/rin_drifter.zip",
-        "size": 20584676,
-        "sha256": "62b6abffce2f73887cfa7236b74bec18513aed4a5c58dbba24bde5e7e51a7800",
-        "vpk": "./files/rin/v28/rin_drifter_dir.vpk",
-        "vpkSize": 52734281,
-        "vpkSha256": "dccf70edc791088544486fc0707dd895dfa32193a984254b48f6068a2bc30a47"
+        "zip": "./files/rin/v29/rin_drifter.zip",
+        "size": 20585231,
+        "sha256": "fa38bb232c9f967a4023a86eeb17f84898cda1cfaaa4e187205554089efe4694",
+        "vpk": "./files/rin/v29/rin_drifter_dir.vpk",
+        "vpkSize": 52734860,
+        "vpkSha256": "b82adeadccfa731ad9ff3ae4b49d1d3e6438dea1d1110ba4700021131aaf7584"
       }
     ],
     "kunigami": [
