@@ -19,12 +19,12 @@
     "../media/black-flash.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
-  "updatedAt": "2026-12-22T23:51:00Z",
+  "updatedAt": "2026-12-23T23:53:12Z",
   "release": {
     "id": "black-flash-v30",
     "contentRevision": "black-flash-v30-r1",
     "version": "v30",
-    "publishedAt": "2026-12-22T23:51:00Z",
+    "publishedAt": "2026-12-23T23:53:12Z",
     "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing.",
     "artifacts": [
       {

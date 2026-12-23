@@ -1,0 +1,48 @@
+{
+  "id": "flowery",
+  "title": "Flowery",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "Flowery for Lash, by Corrupted. New model, his own animations and jacket, and Omega Flowery for 10 seconds after the ult lands. It works by itself: turn off any other Flowery or Lash model mod.\n\nCredits: Flowery model by Dani17Dev. Sounds, icons and effect base from \"Flowery | Lash\" on GameBanana.",
+  "descriptionFormat": "markdown",
+  "author": "Corrupted",
+  "contentType": "skins",
+  "tags": [
+    "flowery",
+    "omega flowery",
+    "deltarune",
+    "lash",
+    "skin",
+    "model change"
+  ],
+  "images": [
+    "../media/flowery.jpg"
+  ],
+  "homepageUrl": "https://metorsv2.github.io/forfriends/#flowery",
+  "updatedAt": "2026-12-23T23:53:12Z",
+  "release": {
+    "id": "flowery-v7.1",
+    "contentRevision": "flowery-v7.1-r1",
+    "version": "v7.1",
+    "publishedAt": "2026-12-23T23:53:12Z",
+    "changelog": "v7.1: first version here. Omega lasts 10 seconds after the ult lands, and the afterimages are more see-through.",
+    "artifacts": [
+      {
+        "id": "flowery-lash",
+        "filename": "flowery_lash.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/flowery/v7.1/flowery_lash.zip"
+        },
+        "size": 39631584,
+        "hashes": {
+          "sha256": "c2870afe1b2358c00bfe5947621d9fa611eb0bcb93af1749902f4715e6ad08fd"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "manual"
+    }
+  },
+  "hero": "lash"
+}

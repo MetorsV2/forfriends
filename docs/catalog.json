@@ -1,5 +1,5 @@
 {
-  "snapshotId": "snap-8de99f81ed74ce89",
+  "snapshotId": "snap-3536ab48b21f389f",
   "items": [
     {
       "id": "black-flash",
@@ -48,6 +48,23 @@
         "skin"
       ],
       "detailUrl": "./mods/kunigami.json"
+    },
+    {
+      "id": "flowery",
+      "title": "Flowery",
+      "availability": "available",
+      "isNsfw": false,
+      "author": "Corrupted",
+      "contentType": "skins",
+      "tags": [
+        "flowery",
+        "omega flowery",
+        "deltarune",
+        "lash",
+        "skin",
+        "model change"
+      ],
+      "detailUrl": "./mods/flowery.json"
     }
   ]
 }

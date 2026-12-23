@@ -148,6 +148,43 @@
       "cleared": true
     },
     {
+      "id": "flowery",
+      "title": "Flowery",
+      "author": "Corrupted",
+      "hero": "lash",
+      "contentType": "skins",
+      "tags": [
+        "flowery",
+        "omega flowery",
+        "deltarune",
+        "lash",
+        "skin",
+        "model change"
+      ],
+      "image": "flowery.jpg",
+      "isNsfw": false,
+      "descriptionFile": "flowery.md",
+      "release": {
+        "id": "flowery-v7.1",
+        "contentRevision": "flowery-v7.1-r1",
+        "version": "v7.1",
+        "changelog": "v7.1: first version here. Omega lasts 10 seconds after the ult lands, and the afterimages are more see-through.",
+        "filesDir": "flowery/v7.1",
+        "variants": [
+          {
+            "id": "flowery",
+            "label": "Flowery",
+            "artifactId": "flowery-lash",
+            "filename": "flowery_lash.zip",
+            "vpkPath": "flowery_lash_dir.vpk",
+            "default": true
+          }
+        ]
+      },
+      "imageFocus": "center 8%",
+      "cleared": true
+    },
+    {
       "id": "joker",
       "title": "Joker",
       "hero": "paradox",

@@ -410,6 +410,51 @@ h3 { font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }
   100.000% { opacity: 0.000; }
 }
 
+/* Joker (Persona 5 Royal): red / black / white, cut-out letters, jagged shapes, halftone, snappy stepped motion */
+.card.special-joker { background: #0b0b0b; border: 3px solid #fff; border-radius: 4px; box-shadow: 9px 9px 0 #e60012; }
+.card.special-joker .hero-media::before, .card.special-joker .hero-media::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none;
+  clip-path: polygon(0 100%, 0 62%, 5% 18%, 10% 70%, 18% 8%, 26% 66%, 33% 28%, 41% 82%, 50% 12%, 58% 60%, 66% 22%, 73% 76%, 81% 4%, 88% 56%, 94% 18%, 100% 70%, 100% 100%); }
+.card.special-joker .hero-media::before { bottom: 5px; height: 34px; background: #e60012; transform: translateX(-9px) scaleX(1.03); }
+.card.special-joker .hero-media::after { bottom: -1px; height: 30px; background: #0b0b0b; }
+.card.special-joker .body { position: relative; isolation: isolate; }
+.card.special-joker .body::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -50px; width: 420px; height: 420px; pointer-events: none;
+  background: radial-gradient(#e60012 32%, transparent 34%) 0 0 / 11px 11px; opacity: .5;
+  -webkit-mask-image: radial-gradient(circle at 68% 32%, #000 0, transparent 68%); mask-image: radial-gradient(circle at 68% 32%, #000 0, transparent 68%);
+  animation: jkdots 2.4s steps(6) infinite; }
+.card.special-joker .body::after { content: ""; position: absolute; z-index: -1; left: -80px; bottom: -90px; width: 360px; height: 360px; pointer-events: none;
+  background: radial-gradient(#fff 26%, transparent 28%) 0 0 / 13px 13px; opacity: .12;
+  -webkit-mask-image: radial-gradient(circle at 35% 65%, #000 0, transparent 66%); mask-image: radial-gradient(circle at 35% 65%, #000 0, transparent 66%); }
+@keyframes jkdots { to { background-position: 22px 11px; } }
+.card.special-joker h3 { display: inline-block; background: #fff; color: #0b0b0b; padding: 2px 12px; margin: 18px 0 6px; transform: skewX(-9deg) rotate(-1deg); }
+.card.special-joker .btns { display: block; }
+.card.special-joker .btn { background: #0b0b0b; border: 2px solid #fff; border-radius: 0; transform: skewX(-9deg); margin-right: 12px; }
+.card.special-joker .btn:hover { background: #e60012; }
+.card.special-joker .btn.primary { background: #e60012; border-color: #fff; color: #fff; box-shadow: 5px 5px 0 #fff; }
+.card.special-joker .btn.primary:hover { background: #fff; color: #e60012; box-shadow: 5px 5px 0 #e60012; }
+.card.special-joker .st-ver { display: table; margin: 6px auto 8px; background: #fff; color: #0b0b0b; padding: 0 10px; transform: skewX(-9deg) rotate(2deg); font-weight: 700; }
+.st-joker { margin: 30px 0 14px !important; letter-spacing: 0 !important; }
+.st-joker .st-word { isolation: isolate; padding: .1em .3em; }
+.jk-burst { position: absolute; z-index: -1; left: 50%; top: 50%; width: 4.3em; height: 2.2em; margin: -1.1em 0 0 -2.15em; background: #e60012;
+  clip-path: polygon(99.6% 50.0%, 87.6% 59.3%, 93.8% 73.0%, 75.1% 72.2%, 77.2% 89.5%, 62.6% 83.2%, 55.7% 97.3%, 45.9% 83.5%, 33.7% 93.0%, 29.7% 79.4%, 15.5% 80.6%, 18.4% 66.6%, 6.2% 60.8%, 16.5% 50.0%, 2.9% 38.4%, 18.5% 33.5%, 14.4% 18.5%, 28.8% 19.2%, 33.4% 6.2%, 46.0% 16.9%, 55.9% 1.4%, 63.0% 15.8%, 77.4% 10.3%, 77.5% 25.6%, 94.1% 26.8%, 84.2% 41.6%); animation: jkburst .9s steps(1) infinite; }
+.jk-burst.w { z-index: -2; background: #fff; animation-name: jkburstw; }
+@keyframes jkburst { 0%, 100% { transform: rotate(-2deg) scale(1); } 33% { transform: rotate(1.5deg) scale(1.04); } 66% { transform: rotate(-.5deg) scale(.97); } }
+@keyframes jkburstw { 0%, 100% { transform: rotate(2deg) scale(1.08); } 33% { transform: rotate(-1deg) scale(1.11); } 66% { transform: rotate(3deg) scale(1.06); } }
+.jk-l { display: inline-block; line-height: 1; padding: .03em .11em .05em; margin: 0 .02em; box-shadow: .05em .05em 0 #000; animation: jkjit .6s steps(1) infinite; }
+.jk-l.a { background: #fff; color: #0b0b0b; --r: -7deg; }
+.jk-l.b { background: #0b0b0b; color: #fff; --r: 5deg; font-family: Georgia, "Times New Roman", serif; font-weight: 900; font-style: italic; outline: .035em solid #fff; }
+.jk-l.c { background: #0b0b0b; color: #e60012; --r: -3deg; font-size: 1.2em; outline: .035em solid #fff; }
+.jk-l.d { background: #fff; color: #e60012; --r: 6deg; font-family: "Arial Black", Impact, sans-serif; font-weight: 900; font-size: .86em; }
+.jk-l.e { background: #0b0b0b; color: #fff; --r: -5deg; font-size: 1.08em; outline: .035em solid #fff; }
+@keyframes jkjit { 0%, 100% { transform: rotate(var(--r)); } 50% { transform: rotate(calc(var(--r) + 2.5deg)) translateY(-.025em); } }
+.jk-star { position: absolute; z-index: -1; width: .34em; height: .34em; background: #fff;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: jkspin 1.6s steps(8) infinite; }
+.jk-star.k { background: #0b0b0b; }
+@keyframes jkspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .card.special-joker .body::before, .jk-burst, .jk-l, .jk-star { animation: none; }
+  .jk-l { transform: rotate(var(--r)); }
+}
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .small { font-size: 13px; color: #aaa; }
 .small a, .steps a:not(.btn) { color: #ff8a95; }
@@ -471,6 +516,19 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <p class="small">Drag the .vpk onto the DMM window, type a name and press <b>Add</b>.</p>
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=kunigami&amp;artifact=kunigami-abrams">Install Kunigami</a></div>
+  </div>
+</section>
+<section class="card" id="flowery">
+  <img src="./media/flowery.jpg" alt="Flowery" style="object-position: center 8%">
+  <div class="body">
+    <h2>Flowery <span class="ver">v7.1</span></h2>
+    <p>Flowery for Lash, by Corrupted. New model, his own animations and jacket, and Omega Flowery for 10 seconds after the ult lands. It works by itself: turn off any other Flowery or Lash model mod.</p><p>Credits: Flowery model by Dani17Dev. Sounds, icons and effect base from &quot;Flowery | Lash&quot; on GameBanana.</p>
+    
+    <h3>Install (normal DMM)</h3>
+    <div class="btns"><a class="btn primary" href="./files/flowery/v7.1/flowery_lash_dir.vpk" download>Download Flowery .vpk (46.2 MB)</a></div>
+    <p class="small">Drag the .vpk onto the DMM window, type a name and press <b>Add</b>.</p>
+    <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
+    <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=flowery&amp;artifact=flowery-lash">Install Flowery</a></div>
   </div>
 </section>
 
