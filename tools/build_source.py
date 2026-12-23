@@ -285,6 +285,54 @@ def _ace_svg(suit):
             f'<g>{idx}</g><g transform="rotate(180 25 36)">{idx}</g>' + pip(25, 36, 20) + '</svg>')
 
 
+JOKER_CSS = """
+/* Joker (Persona 5 Royal): red / black / white, cut-out letters, jagged shapes, halftone, snappy stepped motion */
+.card.special-joker { background: #0b0b0b; border: 3px solid #fff; border-radius: 4px; box-shadow: 9px 9px 0 #e60012; }
+.card.special-joker .hero-media::before, .card.special-joker .hero-media::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none;
+  clip-path: polygon(0 100%, 0 62%, 5% 18%, 10% 70%, 18% 8%, 26% 66%, 33% 28%, 41% 82%, 50% 12%, 58% 60%, 66% 22%, 73% 76%, 81% 4%, 88% 56%, 94% 18%, 100% 70%, 100% 100%); }
+.card.special-joker .hero-media::before { bottom: 5px; height: 34px; background: #e60012; transform: translateX(-9px) scaleX(1.03); }
+.card.special-joker .hero-media::after { bottom: -1px; height: 30px; background: #0b0b0b; }
+.card.special-joker .body { position: relative; isolation: isolate; }
+.card.special-joker .body::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -50px; width: 420px; height: 420px; pointer-events: none;
+  background: radial-gradient(#e60012 32%, transparent 34%) 0 0 / 11px 11px; opacity: .5;
+  -webkit-mask-image: radial-gradient(circle at 68% 32%, #000 0, transparent 68%); mask-image: radial-gradient(circle at 68% 32%, #000 0, transparent 68%);
+  animation: jkdots 2.4s steps(6) infinite; }
+.card.special-joker .body::after { content: ""; position: absolute; z-index: -1; left: -80px; bottom: -90px; width: 360px; height: 360px; pointer-events: none;
+  background: radial-gradient(#fff 26%, transparent 28%) 0 0 / 13px 13px; opacity: .12;
+  -webkit-mask-image: radial-gradient(circle at 35% 65%, #000 0, transparent 66%); mask-image: radial-gradient(circle at 35% 65%, #000 0, transparent 66%); }
+@keyframes jkdots { to { background-position: 22px 11px; } }
+.card.special-joker h3 { display: inline-block; background: #fff; color: #0b0b0b; padding: 2px 12px; margin: 18px 0 6px; transform: skewX(-9deg) rotate(-1deg); }
+.card.special-joker .btns { display: block; }
+.card.special-joker .btn { background: #0b0b0b; border: 2px solid #fff; border-radius: 0; transform: skewX(-9deg); margin-right: 12px; }
+.card.special-joker .btn:hover { background: #e60012; }
+.card.special-joker .btn.primary { background: #e60012; border-color: #fff; color: #fff; box-shadow: 5px 5px 0 #fff; }
+.card.special-joker .btn.primary:hover { background: #fff; color: #e60012; box-shadow: 5px 5px 0 #e60012; }
+.card.special-joker .st-ver { display: table; margin: 6px auto 8px; background: #fff; color: #0b0b0b; padding: 0 10px; transform: skewX(-9deg) rotate(2deg); font-weight: 700; }
+.st-joker { margin: 30px 0 14px !important; letter-spacing: 0 !important; }
+.st-joker .st-word { isolation: isolate; padding: .1em .3em; }
+.jk-burst { position: absolute; z-index: -1; left: 50%; top: 50%; width: 4.3em; height: 2.2em; margin: -1.1em 0 0 -2.15em; background: #e60012;
+  clip-path: polygon(99.6% 50.0%, 87.6% 59.3%, 93.8% 73.0%, 75.1% 72.2%, 77.2% 89.5%, 62.6% 83.2%, 55.7% 97.3%, 45.9% 83.5%, 33.7% 93.0%, 29.7% 79.4%, 15.5% 80.6%, 18.4% 66.6%, 6.2% 60.8%, 16.5% 50.0%, 2.9% 38.4%, 18.5% 33.5%, 14.4% 18.5%, 28.8% 19.2%, 33.4% 6.2%, 46.0% 16.9%, 55.9% 1.4%, 63.0% 15.8%, 77.4% 10.3%, 77.5% 25.6%, 94.1% 26.8%, 84.2% 41.6%); animation: jkburst .9s steps(1) infinite; }
+.jk-burst.w { z-index: -2; background: #fff; animation-name: jkburstw; }
+@keyframes jkburst { 0%, 100% { transform: rotate(-2deg) scale(1); } 33% { transform: rotate(1.5deg) scale(1.04); } 66% { transform: rotate(-.5deg) scale(.97); } }
+@keyframes jkburstw { 0%, 100% { transform: rotate(2deg) scale(1.08); } 33% { transform: rotate(-1deg) scale(1.11); } 66% { transform: rotate(3deg) scale(1.06); } }
+.jk-l { display: inline-block; line-height: 1; padding: .03em .11em .05em; margin: 0 .02em; box-shadow: .05em .05em 0 #000; animation: jkjit .6s steps(1) infinite; }
+.jk-l.a { background: #fff; color: #0b0b0b; --r: -7deg; }
+.jk-l.b { background: #0b0b0b; color: #fff; --r: 5deg; font-family: Georgia, "Times New Roman", serif; font-weight: 900; font-style: italic; outline: .035em solid #fff; }
+.jk-l.c { background: #0b0b0b; color: #e60012; --r: -3deg; font-size: 1.2em; outline: .035em solid #fff; }
+.jk-l.d { background: #fff; color: #e60012; --r: 6deg; font-family: "Arial Black", Impact, sans-serif; font-weight: 900; font-size: .86em; }
+.jk-l.e { background: #0b0b0b; color: #fff; --r: -5deg; font-size: 1.08em; outline: .035em solid #fff; }
+@keyframes jkjit { 0%, 100% { transform: rotate(var(--r)); } 50% { transform: rotate(calc(var(--r) + 2.5deg)) translateY(-.025em); } }
+.jk-star { position: absolute; z-index: -1; width: .34em; height: .34em; background: #fff;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: jkspin 1.6s steps(8) infinite; }
+.jk-star.k { background: #0b0b0b; }
+@keyframes jkspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .card.special-joker .body::before, .jk-burst, .jk-l, .jk-star { animation: none; }
+  .jk-l { transform: rotate(var(--r)); }
+}
+"""
+
+
 def _bolt(rng, x0, y0, x1, y1, rough, depth=6):
     """Jagged lightning path from (x0,y0) to (x1,y1) by midpoint displacement."""
     pts = [(x0, y0), (x1, y1)]
@@ -326,6 +374,15 @@ def special_title(t, fallback, version):
     text = e(t.get("text", fallback).upper())
     style = t["style"]
     ver = f'<div class="ver st-ver">{e(version)}</div>'
+    if style == "joker":
+        cls = "abcde"
+        letters = "".join(f'<span class="jk-l {cls[i % 5]}" style="animation-delay:-{0.13 * i:.2f}s">{e(ch)}</span>' for i, ch in enumerate(t.get("text", fallback).upper()))
+        stars = "".join(f'<span class="jk-star {c}" aria-hidden="true" style="{st}"></span>' for c, st in [
+            ("", "left:-8%;top:-22%"), ("k", "left:16%;top:86%;width:.26em;height:.26em;animation-delay:-.5s"),
+            ("", "left:101%;top:62%;width:.44em;height:.44em;animation-delay:-.9s"), ("k", "left:84%;top:-14%;animation-delay:-.3s")])
+        inner = (f'<span class="st-word"><span class="jk-burst w" aria-hidden="true"></span><span class="jk-burst" aria-hidden="true"></span>'
+                 f'{stars}{letters}</span>')
+        return f'<h2 class="st st-{style}" aria-label="{text}">{inner}</h2>{ver}'
     if style == "kunigami":
         ws = [("WILD CARD", "cold", "top:10%;left:103%"), ("WILD CARD", "cold", "top:78%;right:102%"),
               ("HERO", "hot", "top:-6%;right:104%"), ("HERO", "hot", "top:84%;left:100%")]
@@ -546,7 +603,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     if any((x["mod"].get("special") or {}).get("title") for x in page_mods):
         font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", "anton_title.woff2"), "rb").read()).decode()
         special_css = ('@font-face { font-family: "StTitle"; src: url(data:font/woff2;base64,' + font_b64
-                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css())
+                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS)
         special_svg = RIPPLE_SVG
     page = f"""<!DOCTYPE html>
 <html lang="en">

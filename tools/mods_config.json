@@ -146,6 +146,49 @@
         ]
       },
       "cleared": true
+    },
+    {
+      "id": "joker",
+      "title": "Joker",
+      "hero": "paradox",
+      "contentType": "skins",
+      "tags": [
+        "joker",
+        "persona 5",
+        "persona 5 royal",
+        "paradox",
+        "skin",
+        "model change"
+      ],
+      "image": "joker_eye_poster.jpg",
+      "isNsfw": false,
+      "descriptionFile": "joker.md",
+      "special": {
+        "headerVideo": "joker_eye.mp4",
+        "headerPoster": "joker_eye_poster.jpg",
+        "title": {
+          "style": "joker",
+          "text": "JOKER"
+        }
+      },
+      "release": {
+        "id": "joker-v1",
+        "contentRevision": "joker-v1-r1",
+        "version": "v1",
+        "changelog": "v1: Joker from Persona 5 Royal for Paradox.",
+        "filesDir": "joker/v1",
+        "variants": [
+          {
+            "id": "joker",
+            "label": "Joker",
+            "artifactId": "joker-paradox",
+            "filename": "joker_paradox.zip",
+            "vpkPath": "joker_paradox_dir.vpk",
+            "default": true
+          }
+        ]
+      },
+      "cleared": false
     }
   ],
   "tools": [
