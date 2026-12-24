@@ -86,6 +86,19 @@
         "vpkSize": 44526600,
         "vpkSha256": "ca935ad99f4ef302b695aa155fc25b27f66cea84d0f22917da65c675fea3b6b0"
       }
+    ],
+    "joker": [
+      {
+        "label": "Joker",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=joker&artifact=joker-paradox",
+        "default": true,
+        "zip": "./files/joker/v16/joker_paradox.zip",
+        "size": 27449507,
+        "sha256": "386e89ca06b4e5fcae5c1d87fa33b957383e0f8a1fd59c896a68a076bbadc98b",
+        "vpk": "./files/joker/v16/joker_paradox_dir.vpk",
+        "vpkSize": 35216453,
+        "vpkSha256": "79fb71a2b50e1d784ab059f27625dae69a3c5a70e5c9c070822ae406b6401862"
+      }
     ]
   }
 }

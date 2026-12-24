@@ -223,11 +223,11 @@
         }
       },
       "release": {
-        "id": "joker-v15",
-        "contentRevision": "joker-v15-r1",
-        "version": "v15",
-        "changelog": "v15: first version here. Joker's model with moving coat, his own animations and dagger, English voice, hero select scene, dash splash, level up screen with sound, and hero portraits.",
-        "filesDir": "joker/v15",
+        "id": "joker-v16",
+        "contentRevision": "joker-v16-r1",
+        "version": "v16",
+        "changelog": "v16: Joker's face, dagger and gun now show in online matches and lobbies too, and the big name in hero select says JOKER. Known limit: online he does not grin, and the gun and dagger stay in his hands during the glove pull. Includes his model with moving coat, his own animations, English voice, hero select scene, dash splash, level up screen with sound, and hero portraits.",
+        "filesDir": "joker/v16",
         "variants": [
           {
             "id": "joker",
@@ -239,7 +239,7 @@
           }
         ]
       },
-      "cleared": false
+      "cleared": true
     }
   ],
   "tools": [

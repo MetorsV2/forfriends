@@ -1,0 +1,48 @@
+{
+  "id": "joker",
+  "title": "Joker",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "Joker from Persona 5 Royal. Model change for Paradox.",
+  "descriptionFormat": "markdown",
+  "author": "MetorS",
+  "contentType": "skins",
+  "tags": [
+    "joker",
+    "persona 5",
+    "persona 5 royal",
+    "paradox",
+    "skin",
+    "model change"
+  ],
+  "images": [
+    "../media/joker_eye_poster.jpg"
+  ],
+  "homepageUrl": "https://metorsv2.github.io/forfriends/#joker",
+  "updatedAt": "2026-12-24T01:51:59Z",
+  "release": {
+    "id": "joker-v16",
+    "contentRevision": "joker-v16-r1",
+    "version": "v16",
+    "publishedAt": "2026-12-24T01:51:59Z",
+    "changelog": "v16: Joker's face, dagger and gun now show in online matches and lobbies too, and the big name in hero select says JOKER. Known limit: online he does not grin, and the gun and dagger stay in his hands during the glove pull. Includes his model with moving coat, his own animations, English voice, hero select scene, dash splash, level up screen with sound, and hero portraits.",
+    "artifacts": [
+      {
+        "id": "joker-paradox",
+        "filename": "joker_paradox.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/joker/v16/joker_paradox.zip"
+        },
+        "size": 27449507,
+        "hashes": {
+          "sha256": "386e89ca06b4e5fcae5c1d87fa33b957383e0f8a1fd59c896a68a076bbadc98b"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "manual"
+    }
+  },
+  "hero": "paradox"
+}
