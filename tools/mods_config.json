@@ -223,11 +223,11 @@
         }
       },
       "release": {
-        "id": "joker-v1",
-        "contentRevision": "joker-v1-r1",
-        "version": "v1",
-        "changelog": "v1: Joker from Persona 5 Royal for Paradox.",
-        "filesDir": "joker/v1",
+        "id": "joker-v15",
+        "contentRevision": "joker-v15-r1",
+        "version": "v15",
+        "changelog": "v15: first version here. Joker's model with moving coat, his own animations and dagger, English voice, hero select scene, dash splash, level up screen with sound, and hero portraits.",
+        "filesDir": "joker/v15",
         "variants": [
           {
             "id": "joker",
@@ -239,7 +239,7 @@
           }
         ]
       },
-      "cleared": false
+      "cleared": true
     }
   ],
   "tools": [
