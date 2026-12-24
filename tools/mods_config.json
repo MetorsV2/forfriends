@@ -161,7 +161,7 @@
         "skin",
         "model change"
       ],
-      "image": "flowery.jpg",
+      "image": "flowery_omega_poster.jpg",
       "isNsfw": false,
       "descriptionFile": "flowery.md",
       "release": {
@@ -181,8 +181,15 @@
           }
         ]
       },
-      "imageFocus": "center 8%",
-      "cleared": true
+      "cleared": true,
+      "special": {
+        "headerVideo": "flowery_omega.mp4",
+        "headerPoster": "flowery_omega_poster.jpg",
+        "title": {
+          "style": "flowery",
+          "text": "FLOWERY"
+        }
+      }
     },
     {
       "id": "joker",

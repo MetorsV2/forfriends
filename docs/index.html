@@ -455,6 +455,45 @@ h3 { font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }
   .jk-l { transform: rotate(var(--r)); }
 }
 
+/* Flowery: gold name with drifting petals -> Omega (white, rainbow, afterimages, menacing letters), 8 s loop like the video */
+.card.special-flowery { border: 2px solid transparent;
+  background: linear-gradient(#161214, #161214) padding-box,
+    conic-gradient(from var(--ka), #ff3b5c, #ffb020, #f4ff3a, #35e06a, #28c8ff, #7a5cff, #ff4fd8, #ff3b5c) border-box;
+  box-shadow: 0 0 0 4px #0b0610; animation: kuborder 6s linear infinite; }
+.card.special-flowery::before { content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: 20px; pointer-events: none;
+  background: conic-gradient(from var(--ka), #ff3b5c, #ffb020, #f4ff3a, #35e06a, #28c8ff, #7a5cff, #ff4fd8, #ff3b5c);
+  filter: blur(22px); opacity: .55; animation: kuborder 6s linear infinite; }
+.card.special-flowery { position: relative; overflow: visible; }
+.card.special-flowery .hero-media { overflow: hidden; border-radius: 12px 12px 0 0; }
+.card.special-flowery .body { overflow: hidden; }
+.card.special-flowery .btn.primary { background: linear-gradient(90deg, #ffd42a, #ff8a3c); border-color: #fff1a8; color: #2a1500; }
+.card.special-flowery .btn.primary:hover { background: linear-gradient(90deg, #ffe26a, #ffa262); }
+.st-flowery { margin-top: 26px !important; }
+.st-flowery .st-word { padding: 0 .12em; isolation: isolate; }
+.fw-gold { display: block; color: #ffd42a; -webkit-text-stroke: .014em #7a4a00; animation: fwgold 8s linear infinite; }
+@keyframes fwgold { 0%, 30% { opacity: 1; text-shadow: 0 0 8px rgba(255, 212, 42, .55), 0 0 26px rgba(255, 170, 30, .35); }
+  33%, 98% { opacity: 0; } 100% { opacity: 1; text-shadow: 0 0 8px rgba(255, 212, 42, .55), 0 0 26px rgba(255, 170, 30, .35); } }
+.fw-omega, .fw-g { position: absolute; inset: 0; padding: 0 .12em; }
+.fw-omega { color: #fff; -webkit-text-stroke: .022em #ff2f55; text-shadow: 0 0 8px #ff4d6d, 0 0 26px #ff2f55, 0 0 60px #ff2f55; animation: fwomega 8s linear infinite, fwhue 2.6s linear infinite; }
+@keyframes fwomega { 0%, 32% { opacity: 0; transform: none; } 33.5% { opacity: 1; transform: scale(1.12); } 36%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes fwhue { to { filter: hue-rotate(360deg); } }
+.fw-g { z-index: -1; opacity: 0; color: transparent; -webkit-text-stroke: .022em var(--c); animation: fwtrail 8s linear infinite; }
+.fw-g.g1 { --x: -.13em; --o: .95; --c: #ff4fd8; } .fw-g.g2 { --x: -.26em; --o: .75; --c: #7a5cff; }
+.fw-g.g3 { --x: -.39em; --o: .55; --c: #28c8ff; } .fw-g.g4 { --x: -.52em; --o: .35; --c: #35e06a; }
+@keyframes fwtrail { 0%, 33% { opacity: 0; transform: none; } 40%, 56% { opacity: var(--o); transform: translateX(var(--x)); }
+  60%, 78% { opacity: var(--o); transform: translateX(calc(var(--x) * -1)); } 84%, 95% { opacity: var(--o); transform: translateX(var(--x)); } 100% { opacity: 0; transform: none; } }
+.fw-go { position: absolute; width: .6em; height: .6em; opacity: 0; animation: fwgo 8s linear infinite, fwshake .22s steps(2) infinite, fwhue 2.6s linear infinite; }
+.fw-go svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes fwgo { 0%, 58% { opacity: 0; scale: 1.7; } 62%, 95% { opacity: 1; scale: 1; } 99%, 100% { opacity: 0; scale: 1; } }
+@keyframes fwshake { 0% { translate: .012em -.01em; } 50% { translate: -.012em .014em; } }
+.fw-p { position: absolute; width: .15em; height: .08em; border-radius: 100% 0; background: #ffd42a; opacity: 0; pointer-events: none; animation: fwpetal 4s linear infinite; }
+@keyframes fwpetal { 0% { opacity: 0; transform: translate(.9em, -.35em) rotate(0); } 12%, 80% { opacity: .95; } 100% { opacity: 0; transform: translate(-1.5em, .75em) rotate(560deg); } }
+@media (max-width: 560px) { .st-flowery .fw-go.far { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.special-flowery, .card.special-flowery::before, .fw-gold, .fw-omega, .fw-g, .fw-go, .fw-p { animation: none; }
+  .fw-gold { opacity: 0; } .fw-g { opacity: var(--o); transform: translateX(var(--x)); } .fw-go { opacity: 1; }
+}
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .small { font-size: 13px; color: #aaa; }
 .small a, .steps a:not(.btn) { color: #ff8a95; }
@@ -518,10 +557,10 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=kunigami&amp;artifact=kunigami-abrams">Install Kunigami</a></div>
   </div>
 </section>
-<section class="card" id="flowery">
-  <img src="./media/flowery.jpg" alt="Flowery" style="object-position: center 8%">
+<section class="card special special-flowery" id="flowery">
+  <div class="hero-media"><video src="./media/flowery_omega.mp4" poster="./media/flowery_omega_poster.jpg" autoplay loop muted playsinline></video></div>
   <div class="body">
-    <h2>Flowery <span class="ver">v7.1</span></h2>
+    <h2 class="st st-flowery"><span class="st-word"><span class="fw-g g1" aria-hidden="true">FLOWERY</span><span class="fw-g g2" aria-hidden="true">FLOWERY</span><span class="fw-g g3" aria-hidden="true">FLOWERY</span><span class="fw-g g4" aria-hidden="true">FLOWERY</span><span class="fw-gold">FLOWERY</span><span class="fw-omega" aria-hidden="true">FLOWERY</span><span class="fw-go" aria-hidden="true" style="right:108%;top:38%;rotate:-10deg"><svg viewBox="-62 -86 156 146"><path d="M-46 -40L34 -46L42 -36L30 44L14 42L20 -28L-42 -22ZM-52 30L30 24L32 42L-46 50ZM44 -66L56 -70L64 -50L54 -46ZM64 -74L76 -78L84 -58L74 -54Z" fill="#ffd0f4" stroke="#4a0a3c" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg></span><span class="fw-go" aria-hidden="true" style="left:110%;top:-14%;rotate:9deg"><svg viewBox="-62 -86 156 146"><path d="M-46 -40L34 -46L42 -36L30 44L14 42L20 -28L-42 -22ZM-52 30L30 24L32 42L-46 50ZM44 -66L56 -70L64 -50L54 -46ZM64 -74L76 -78L84 -58L74 -54Z" fill="#ffd0f4" stroke="#4a0a3c" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg></span><span class="fw-go far" aria-hidden="true" style="right:130%;top:-10%;rotate:7deg;width:.44em;height:.44em"><svg viewBox="-62 -86 156 146"><path d="M-46 -40L34 -46L42 -36L30 44L14 42L20 -28L-42 -22ZM-52 30L30 24L32 42L-46 50ZM44 -66L56 -70L64 -50L54 -46ZM64 -74L76 -78L84 -58L74 -54Z" fill="#ffd0f4" stroke="#4a0a3c" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg></span><span class="fw-go far" aria-hidden="true" style="left:131%;top:46%;rotate:-7deg;width:.46em;height:.46em"><svg viewBox="-62 -86 156 146"><path d="M-46 -40L34 -46L42 -36L30 44L14 42L20 -28L-42 -22ZM-52 30L30 24L32 42L-46 50ZM44 -66L56 -70L64 -50L54 -46ZM64 -74L76 -78L84 -58L74 -54Z" fill="#ffd0f4" stroke="#4a0a3c" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg></span><span class="fw-p" aria-hidden="true" style="left:18%;top:5%;animation-delay:-0.4s;animation-duration:4.2s"></span><span class="fw-p" aria-hidden="true" style="left:42%;top:50%;animation-delay:-1.9s;animation-duration:3.6s"></span><span class="fw-p" aria-hidden="true" style="left:66%;top:-8%;animation-delay:-3.1s;animation-duration:4.8s"></span><span class="fw-p" aria-hidden="true" style="left:88%;top:30%;animation-delay:-0.9s;animation-duration:3.9s"></span><span class="fw-p" aria-hidden="true" style="left:104%;top:8%;animation-delay:-2.6s;animation-duration:4.4s"></span><span class="fw-p" aria-hidden="true" style="left:55%;top:82%;animation-delay:-1.2s;animation-duration:5.1s"></span></span></h2><div class="ver st-ver">v7.1</div>
     <p>Flowery for Lash, by Corrupted. New model, his own animations and jacket, and Omega Flowery for 10 seconds after the ult lands. It works by itself: turn off any other Flowery or Lash model mod.</p><p>Credits: Flowery model by Dani17Dev. Sounds, icons and effect base from &quot;Flowery | Lash&quot; on GameBanana.</p>
     
     <h3>Install (normal DMM)</h3>

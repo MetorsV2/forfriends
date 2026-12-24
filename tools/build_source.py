@@ -333,6 +333,56 @@ JOKER_CSS = """
 """
 
 
+FLOWERY_CSS = """
+/* Flowery: gold name with drifting petals -> Omega (white, rainbow, afterimages, menacing letters), 8 s loop like the video */
+.card.special-flowery { border: 2px solid transparent;
+  background: linear-gradient(#161214, #161214) padding-box,
+    conic-gradient(from var(--ka), #ff3b5c, #ffb020, #f4ff3a, #35e06a, #28c8ff, #7a5cff, #ff4fd8, #ff3b5c) border-box;
+  box-shadow: 0 0 0 4px #0b0610; animation: kuborder 6s linear infinite; }
+.card.special-flowery::before { content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: 20px; pointer-events: none;
+  background: conic-gradient(from var(--ka), #ff3b5c, #ffb020, #f4ff3a, #35e06a, #28c8ff, #7a5cff, #ff4fd8, #ff3b5c);
+  filter: blur(22px); opacity: .55; animation: kuborder 6s linear infinite; }
+.card.special-flowery { position: relative; overflow: visible; }
+.card.special-flowery .hero-media { overflow: hidden; border-radius: 12px 12px 0 0; }
+.card.special-flowery .body { overflow: hidden; }
+.card.special-flowery .btn.primary { background: linear-gradient(90deg, #ffd42a, #ff8a3c); border-color: #fff1a8; color: #2a1500; }
+.card.special-flowery .btn.primary:hover { background: linear-gradient(90deg, #ffe26a, #ffa262); }
+.st-flowery { margin-top: 26px !important; }
+.st-flowery .st-word { padding: 0 .12em; isolation: isolate; }
+.fw-gold { display: block; color: #ffd42a; -webkit-text-stroke: .014em #7a4a00; animation: fwgold 8s linear infinite; }
+@keyframes fwgold { 0%, 30% { opacity: 1; text-shadow: 0 0 8px rgba(255, 212, 42, .55), 0 0 26px rgba(255, 170, 30, .35); }
+  33%, 98% { opacity: 0; } 100% { opacity: 1; text-shadow: 0 0 8px rgba(255, 212, 42, .55), 0 0 26px rgba(255, 170, 30, .35); } }
+.fw-omega, .fw-g { position: absolute; inset: 0; padding: 0 .12em; }
+.fw-omega { color: #fff; -webkit-text-stroke: .022em #ff2f55; text-shadow: 0 0 8px #ff4d6d, 0 0 26px #ff2f55, 0 0 60px #ff2f55; animation: fwomega 8s linear infinite, fwhue 2.6s linear infinite; }
+@keyframes fwomega { 0%, 32% { opacity: 0; transform: none; } 33.5% { opacity: 1; transform: scale(1.12); } 36%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes fwhue { to { filter: hue-rotate(360deg); } }
+.fw-g { z-index: -1; opacity: 0; color: transparent; -webkit-text-stroke: .022em var(--c); animation: fwtrail 8s linear infinite; }
+.fw-g.g1 { --x: -.13em; --o: .95; --c: #ff4fd8; } .fw-g.g2 { --x: -.26em; --o: .75; --c: #7a5cff; }
+.fw-g.g3 { --x: -.39em; --o: .55; --c: #28c8ff; } .fw-g.g4 { --x: -.52em; --o: .35; --c: #35e06a; }
+@keyframes fwtrail { 0%, 33% { opacity: 0; transform: none; } 40%, 56% { opacity: var(--o); transform: translateX(var(--x)); }
+  60%, 78% { opacity: var(--o); transform: translateX(calc(var(--x) * -1)); } 84%, 95% { opacity: var(--o); transform: translateX(var(--x)); } 100% { opacity: 0; transform: none; } }
+.fw-go { position: absolute; width: .6em; height: .6em; opacity: 0; animation: fwgo 8s linear infinite, fwshake .22s steps(2) infinite, fwhue 2.6s linear infinite; }
+.fw-go svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes fwgo { 0%, 58% { opacity: 0; scale: 1.7; } 62%, 95% { opacity: 1; scale: 1; } 99%, 100% { opacity: 0; scale: 1; } }
+@keyframes fwshake { 0% { translate: .012em -.01em; } 50% { translate: -.012em .014em; } }
+.fw-p { position: absolute; width: .15em; height: .08em; border-radius: 100% 0; background: #ffd42a; opacity: 0; pointer-events: none; animation: fwpetal 4s linear infinite; }
+@keyframes fwpetal { 0% { opacity: 0; transform: translate(.9em, -.35em) rotate(0); } 12%, 80% { opacity: .95; } 100% { opacity: 0; transform: translate(-1.5em, .75em) rotate(560deg); } }
+@media (max-width: 560px) { .st-flowery .fw-go.far { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.special-flowery, .card.special-flowery::before, .fw-gold, .fw-omega, .fw-g, .fw-go, .fw-p { animation: none; }
+  .fw-gold { opacity: 0; } .fw-g { opacity: var(--o); transform: translateX(var(--x)); } .fw-go { opacity: 1; }
+}
+"""
+
+
+def _go_svg():
+    """Brush-style katakana GO, the "menacing" letter."""
+    shapes = ["M-46 -40L34 -46L42 -36L30 44L14 42L20 -28L-42 -22Z", "M-52 30L30 24L32 42L-46 50Z",
+              "M44 -66L56 -70L64 -50L54 -46Z", "M64 -74L76 -78L84 -58L74 -54Z"]
+    return ('<svg viewBox="-62 -86 156 146"><path d="' + "".join(shapes)
+            + '" fill="#ffd0f4" stroke="#4a0a3c" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg>')
+
+
 def _bolt(rng, x0, y0, x1, y1, rough, depth=6):
     """Jagged lightning path from (x0,y0) to (x1,y1) by midpoint displacement."""
     pts = [(x0, y0), (x1, y1)]
@@ -369,7 +419,7 @@ def _bolt_set(seed, spans):
 
 
 def special_title(t, fallback, version):
-    """Big animated name for a special card. Styles: ember (Kunigami), rin, blackflash."""
+    """Big animated name for a special card. Styles: ember, kunigami, rin, blackflash, joker, flowery."""
     e = html.escape
     text = e(t.get("text", fallback).upper())
     style = t["style"]
@@ -383,6 +433,16 @@ def special_title(t, fallback, version):
         inner = (f'<span class="st-word"><span class="jk-burst w" aria-hidden="true"></span><span class="jk-burst" aria-hidden="true"></span>'
                  f'{stars}{letters}</span>')
         return f'<h2 class="st st-{style}" aria-label="{text}">{inner}</h2>{ver}'
+    if style == "flowery":
+        ghosts = "".join(f'<span class="fw-g g{i}" aria-hidden="true">{text}</span>' for i in range(1, 5))
+        gos = "".join(f'<span class="fw-go{c}" aria-hidden="true" style="{st}">{_go_svg()}</span>' for c, st in [
+            ("", "right:108%;top:38%;rotate:-10deg"), ("", "left:110%;top:-14%;rotate:9deg"),
+            (" far", "right:130%;top:-10%;rotate:7deg;width:.44em;height:.44em"), (" far", "left:131%;top:46%;rotate:-7deg;width:.46em;height:.46em")])
+        petals = "".join(f'<span class="fw-p" aria-hidden="true" style="left:{x}%;top:{y}%;animation-delay:-{d}s;animation-duration:{t}s"></span>'
+                         for x, y, d, t in [(18, 5, 0.4, 4.2), (42, 50, 1.9, 3.6), (66, -8, 3.1, 4.8), (88, 30, 0.9, 3.9), (104, 8, 2.6, 4.4), (55, 82, 1.2, 5.1)])
+        inner = (f'<span class="st-word">{ghosts}<span class="fw-gold">{text}</span>'
+                 f'<span class="fw-omega" aria-hidden="true">{text}</span>{gos}{petals}</span>')
+        return f'<h2 class="st st-{style}">{inner}</h2>{ver}'
     if style == "kunigami":
         ws = [("WILD CARD", "cold", "top:10%;left:103%"), ("WILD CARD", "cold", "top:78%;right:102%"),
               ("HERO", "hot", "top:-6%;right:104%"), ("HERO", "hot", "top:84%;left:100%")]
@@ -603,7 +663,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
     if any((x["mod"].get("special") or {}).get("title") for x in page_mods):
         font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", "anton_title.woff2"), "rb").read()).decode()
         special_css = ('@font-face { font-family: "StTitle"; src: url(data:font/woff2;base64,' + font_b64
-                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS)
+                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS + FLOWERY_CSS)
         special_svg = RIPPLE_SVG
     page = f"""<!DOCTYPE html>
 <html lang="en">
