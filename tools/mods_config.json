@@ -65,7 +65,8 @@
           "style": "blackflash",
           "text": "BLACK FLASH"
         }
-      }
+      },
+      "embedColor": "#c8102e"
     },
     {
       "id": "rin",
@@ -110,7 +111,8 @@
         "headerAlt": "rin_destroyer.jpg",
         "headerAltAnim": "rin-alt",
         "headerAltFocus": "center 30%"
-      }
+      },
+      "embedColor": "#2f8bff"
     },
     {
       "id": "kunigami",
@@ -152,7 +154,8 @@
           }
         ]
       },
-      "cleared": true
+      "cleared": true,
+      "embedColor": "#ff8a2a"
     },
     {
       "id": "flowery",
@@ -196,7 +199,8 @@
           "style": "flowery",
           "text": "FLOWERY"
         }
-      }
+      },
+      "embedColor": "#ffd21f"
     },
     {
       "id": "joker",
@@ -239,7 +243,8 @@
           }
         ]
       },
-      "cleared": true
+      "cleared": true,
+      "embedColor": "#e60012"
     }
   ],
   "tools": [

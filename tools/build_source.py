@@ -494,6 +494,8 @@ def main():
             shutil.rmtree(target)
         elif os.path.exists(target):
             os.remove(target)
+    for mod in cfg["mods"]:  # share pages (docs/<mod id>/), also of mods that were taken down
+        shutil.rmtree(os.path.join(a.out, mod["id"]), ignore_errors=True)
 
     descriptor_url = f"{site}/dmm-source.json"
     source_id = cfg["sourceId"]
@@ -598,7 +600,8 @@ def main():
     open(os.path.join(a.out, ".nojekyll"), "w").close()
 
     add_link = "deadlock-mod-manager://sources/add?url=" + enc(descriptor_url)
-    write_page(os.path.join(a.out, "index.html"), cfg, descriptor_url, add_link, page_mods)
+    site_head = write_share_pages(a.out, site, cfg, page_mods)
+    write_page(os.path.join(a.out, "index.html"), cfg, descriptor_url, add_link, page_mods, site_head)
     write_json(os.path.join(a.out, "links.json"), {
         "descriptor": descriptor_url, "addSource": add_link,
         "mods": {m["mod"]["id"]: m["links"] for m in page_mods},
@@ -607,7 +610,92 @@ def main():
                       "mods": [m["mod"]["id"] for m in page_mods]}, indent=2))
 
 
-def write_page(path, cfg, descriptor_url, add_link, page_mods):
+def embed_head(site_name, title, text, url, image, size, color, blocks):
+    """Head tags for link previews: Open Graph for every chat app, plus Discord's component embed
+    (docs.discord.com/developers/link-previews/component-embeds), which can hold buttons."""
+    e = html.escape
+    payload = json.dumps({"component": {"type": 17, "accent_color": int(color[1:], 16), "components": blocks}},
+                         ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    if len(payload.encode()) > 3000:
+        sys.exit(f"Discord embed for {url} is over 3000 bytes")
+    dims = (f'<meta property="og:image:width" content="{size[0]}">\n'
+            f'<meta property="og:image:height" content="{size[1]}">\n') if size else ""
+    return f"""<meta property="og:site_name" content="{e(site_name)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(text)}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(image)}">
+{dims}<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{e(color)}">
+<script id="discord:component-embed" type="application/json">{payload}</script>"""
+
+
+def jpeg_size(path):
+    data, i = open(path, "rb").read(), 2
+    while data[:2] == b"\xff\xd8" and i < len(data) - 9:
+        marker, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + length
+    return None
+
+
+def write_share_pages(out, site, cfg, page_mods):
+    """docs/<mod id>/index.html: a link that previews as that mod, then opens its card.
+    (Everything after # never reaches the server, so /#joker can only show the site's own preview.)
+    Returns the head tags for the main page."""
+    e = html.escape
+    gallery, buttons = [], []
+    for m in page_mods:
+        mod, mid = m["mod"], m["mod"]["id"]
+        picture = os.path.join(HERE, "media", "embed", f"{mid}.jpg")  # tools/make_embeds.js
+        if not os.path.exists(picture):
+            picture = os.path.join(HERE, "media", mod["image"])
+        name = f"embed_{mid}{os.path.splitext(picture)[1]}"
+        shutil.copy(picture, os.path.join(out, "media", name))
+        # ?v= changes with the picture, so chat apps don't keep showing an old one.
+        image = f"{site}/media/{name}?v={sha256_size(picture)[0][:8]}"
+        url, card = f"{site}/{mid}/", f"{site}/#{mid}"
+        text = open(os.path.join(HERE, "descriptions", mod["descriptionFile"]), encoding="utf-8").read().strip()
+        text = text.split("\n\n")[0].replace("**", "")
+        title = mod["title"]
+        rows = [{"type": 2, "style": 5, "label": "Download" if len(m["links"]) == 1 else l["label"].split(":")[0],
+                 "url": f"{site}/{l['vpk'][2:]}"} for l in m["links"]]
+        rows.append({"type": 2, "style": 5, "label": "Open mod page", "url": card})
+        blocks = [
+            {"type": 12, "items": [{"media": {"url": image}, "description": title}]},
+            {"type": 10, "content": f"## [{title}]({card})\n{text}\n-# {m['version']} · {cfg['name']} · Deadlock mod"},
+        ] + [{"type": 1, "components": rows[i:i + 5]} for i in range(0, len(rows), 5)]
+        head = embed_head(cfg["name"], title, text, url, image, jpeg_size(picture), mod.get("embedColor", "#e8543a"), blocks)
+        os.makedirs(os.path.join(out, mid))
+        with open(os.path.join(out, mid, "index.html"), "w", encoding="utf-8") as f:
+            f.write(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{e(title)} - {e(cfg['name'])}</title>
+{head}
+<style>body {{ background: #0f0d0e; color: #eee; font: 16px system-ui, sans-serif; padding: 24px; }} a {{ color: inherit; }}</style>
+<script>location.replace("../#{mid}");</script>
+</head>
+<body><a href="../#{e(mid)}">Open {e(title)}</a></body>
+</html>
+""")
+        gallery.append({"media": {"url": image}, "description": title})
+        buttons.append({"type": 2, "style": 5, "label": title, "url": card})
+    if not page_mods:
+        return ""
+    names = ", ".join(m["mod"]["title"] for m in page_mods)
+    text = f"Deadlock mods for friends: {names}."
+    blocks = ([{"type": 10, "content": f"## [{cfg['name']}]({site}/)\n{text}"},
+               {"type": 12, "items": gallery[:10]}]
+              + [{"type": 1, "components": buttons[i:i + 5]} for i in range(0, len(buttons), 5)])
+    return embed_head("Deadlock mods", cfg["name"], text, f"{site}/", gallery[-1]["media"]["url"], None, "#e8543a", blocks)
+
+
+def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
     e = html.escape
     cards = []
     for m in page_mods:
@@ -672,6 +760,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{e(cfg['name'])}</title>
+{site_head}
 <link rel="icon" href="./media/icon.png">
 <style>
 :root {{ color-scheme: dark; }}
