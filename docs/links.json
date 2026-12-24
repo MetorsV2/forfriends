@@ -35,6 +35,17 @@
         "vpk": "./files/black-flash/v30/black_flash_test_dir.vpk",
         "vpkSize": 35645704,
         "vpkSha256": "9c090c1259d570d499b940cdc0d836e83a257f544ce9efc1e0ff47f962aa1496"
+      },
+      {
+        "label": "Rare ?% / Team-Wipe",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-rare-teamwipe",
+        "default": false,
+        "zip": "./files/black-flash/v30/black_flash_rare_teamwipe.zip",
+        "size": 12621627,
+        "sha256": "46911c069b5e4d92dde75ffc0174525fc827e297a59c86ebf678e207492591dd",
+        "vpk": "./files/black-flash/v30/black_flash_rare_teamwipe_dir.vpk",
+        "vpkSize": 19365328,
+        "vpkSha256": "1df79a9eb1f47db3e4dccf8ed5b6dff3e8e6a98622b9406158f2c668cfa4c843"
       }
     ],
     "rin": [

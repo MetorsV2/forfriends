@@ -19,13 +19,13 @@
     "../media/black-flash.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#black-flash",
-  "updatedAt": "2026-12-24T00:01:19Z",
+  "updatedAt": "2026-12-24T00:07:48Z",
   "release": {
     "id": "black-flash-v30",
-    "contentRevision": "black-flash-v30-r1",
+    "contentRevision": "black-flash-v30-r2",
     "version": "v30",
-    "publishedAt": "2026-12-24T00:01:19Z",
-    "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing.",
+    "publishedAt": "2026-12-24T00:07:48Z",
+    "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing. Also new: a 4th download, \"Rare ?% / Team-Wipe\" by Corrupted. It has a hidden rare chance and a big finisher when your heavy melee wipes a team. It is built on an older Black Flash, so it does not have v30's new trigger or look.",
     "artifacts": [
       {
         "id": "black-flash-normal",
@@ -62,6 +62,18 @@
         "hashes": {
           "sha256": "67bce5e78609472299d188caffbc78274bb59cbfc9bfaa920710cfffe282fe84"
         }
+      },
+      {
+        "id": "black-flash-rare-teamwipe",
+        "filename": "black_flash_rare_teamwipe.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/black-flash/v30/black_flash_rare_teamwipe.zip"
+        },
+        "size": 12621627,
+        "hashes": {
+          "sha256": "46911c069b5e4d92dde75ffc0174525fc827e297a59c86ebf678e207492591dd"
+        }
       }
     ],
     "installation": {
@@ -96,6 +108,16 @@
               "path": "black_flash_test_dir.vpk"
             }
           ]
+        },
+        {
+          "id": "rare-teamwipe",
+          "label": "Rare ?% / Team-Wipe",
+          "files": [
+            {
+              "artifactId": "black-flash-rare-teamwipe",
+              "path": "black_flash_rare_teamwipe_dir.vpk"
+            }
+          ]
         }
       ],
       "requiredComponents": [],
@@ -108,7 +130,8 @@
           "componentIds": [
             "normal",
             "high",
-            "test"
+            "test",
+            "rare-teamwipe"
           ],
           "defaultComponentIds": [
             "normal"

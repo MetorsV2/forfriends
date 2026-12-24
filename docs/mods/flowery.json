@@ -19,12 +19,12 @@
     "../media/flowery_omega_poster.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#flowery",
-  "updatedAt": "2026-12-24T00:01:19Z",
+  "updatedAt": "2026-12-24T00:07:48Z",
   "release": {
     "id": "flowery-v7.1",
     "contentRevision": "flowery-v7.1-r1",
     "version": "v7.1",
-    "publishedAt": "2026-12-24T00:01:19Z",
+    "publishedAt": "2026-12-24T00:07:48Z",
     "changelog": "v7.1: first version here. Omega lasts 10 seconds after the ult lands, and the afterimages are more see-through.",
     "artifacts": [
       {

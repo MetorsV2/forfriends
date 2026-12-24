@@ -22,9 +22,9 @@
       "descriptionFile": "black-flash.md",
       "release": {
         "id": "black-flash-v30",
-        "contentRevision": "black-flash-v30-r1",
+        "contentRevision": "black-flash-v30-r2",
         "version": "v30",
-        "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing.",
+        "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing. Also new: a 4th download, \"Rare ?% / Team-Wipe\" by Corrupted. It has a hidden rare chance and a big finisher when your heavy melee wipes a team. It is built on an older Black Flash, so it does not have v30's new trigger or look.",
         "filesDir": "black-flash/v30",
         "choiceLabel": "Black Flash chance",
         "variants": [
@@ -49,6 +49,13 @@
             "artifactId": "black-flash-test",
             "filename": "black_flash_test.zip",
             "vpkPath": "black_flash_test_dir.vpk"
+          },
+          {
+            "id": "rare-teamwipe",
+            "label": "Rare ?% / Team-Wipe",
+            "artifactId": "black-flash-rare-teamwipe",
+            "filename": "black_flash_rare_teamwipe.zip",
+            "vpkPath": "black_flash_rare_teamwipe_dir.vpk"
           }
         ]
       },

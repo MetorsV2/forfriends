@@ -17,12 +17,12 @@
     "../media/kunigami_tg_poster.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#kunigami",
-  "updatedAt": "2026-12-24T00:01:19Z",
+  "updatedAt": "2026-12-24T00:07:48Z",
   "release": {
     "id": "kunigami-v30",
     "contentRevision": "kunigami-v30-r1",
     "version": "v30",
-    "publishedAt": "2026-12-24T00:01:19Z",
+    "publishedAt": "2026-12-24T00:07:48Z",
     "changelog": "v30: Kunigami model, animations, voice, cards and ability names for Abrams.",
     "artifacts": [
       {
