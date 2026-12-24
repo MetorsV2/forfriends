@@ -1,5 +1,5 @@
 {
-  "snapshotId": "snap-e5d2ce6cb1f84173",
+  "snapshotId": "snap-6ee1322aeb726b74",
   "items": [
     {
       "id": "black-flash",
@@ -65,23 +65,6 @@
         "model change"
       ],
       "detailUrl": "./mods/flowery.json"
-    },
-    {
-      "id": "joker",
-      "title": "Joker",
-      "availability": "available",
-      "isNsfw": false,
-      "author": "MetorS",
-      "contentType": "skins",
-      "tags": [
-        "joker",
-        "persona 5",
-        "persona 5 royal",
-        "paradox",
-        "skin",
-        "model change"
-      ],
-      "detailUrl": "./mods/joker.json"
     }
   ]
 }
