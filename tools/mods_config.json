@@ -172,11 +172,11 @@
       "isNsfw": false,
       "descriptionFile": "flowery.md",
       "release": {
-        "id": "flowery-v7.1",
-        "contentRevision": "flowery-v7.1-r1",
-        "version": "v7.1",
-        "changelog": "v7.1: first version here. Omega lasts 10 seconds after the ult lands, and the afterimages are more see-through.",
-        "filesDir": "flowery/v7.1",
+        "id": "flowery-v7.2",
+        "contentRevision": "flowery-v7.2-r1",
+        "version": "v7.2",
+        "changelog": "v7.2: his hair no longer has big dark red patches, and the small ones on his legs, belly and shoulders are gone. The afterimages have their full hair too.",
+        "filesDir": "flowery/v7.2",
         "variants": [
           {
             "id": "flowery",

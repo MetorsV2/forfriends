@@ -19,24 +19,24 @@
     "../media/flowery_omega_poster.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#flowery",
-  "updatedAt": "2026-12-24T00:07:48Z",
+  "updatedAt": "2026-12-24T01:23:30Z",
   "release": {
-    "id": "flowery-v7.1",
-    "contentRevision": "flowery-v7.1-r1",
-    "version": "v7.1",
-    "publishedAt": "2026-12-24T00:07:48Z",
-    "changelog": "v7.1: first version here. Omega lasts 10 seconds after the ult lands, and the afterimages are more see-through.",
+    "id": "flowery-v7.2",
+    "contentRevision": "flowery-v7.2-r1",
+    "version": "v7.2",
+    "publishedAt": "2026-12-24T01:23:30Z",
+    "changelog": "v7.2: his hair no longer has big dark red patches, and the small ones on his legs, belly and shoulders are gone. The afterimages have their full hair too.",
     "artifacts": [
       {
         "id": "flowery-lash",
         "filename": "flowery_lash.zip",
         "format": "zip",
         "download": {
-          "url": "../files/flowery/v7.1/flowery_lash.zip"
+          "url": "../files/flowery/v7.2/flowery_lash.zip"
         },
-        "size": 39631584,
+        "size": 38011180,
         "hashes": {
-          "sha256": "c2870afe1b2358c00bfe5947621d9fa611eb0bcb93af1749902f4715e6ad08fd"
+          "sha256": "55069e02ebdc9ac7bc6636ba0779f1a8a9008288f9d605335073abeffb696020"
         }
       }
     ],
