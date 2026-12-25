@@ -175,11 +175,11 @@
       "isNsfw": false,
       "descriptionFile": "flowery.md",
       "release": {
-        "id": "flowery-v7.2",
-        "contentRevision": "flowery-v7.2-r1",
-        "version": "v7.2",
-        "changelog": "v7.2: his hair no longer has big dark red patches, and the small ones on his legs, belly and shoulders are gone. The afterimages have their full hair too.",
-        "filesDir": "flowery/v7.2",
+        "id": "flowery-v7.3.1",
+        "contentRevision": "flowery-v7.3.1-r1",
+        "version": "v7.3.1",
+        "changelog": "v7.3.1: new hero menu. He walks out from behind a lamppost at night, then strikes his pose while flowers burst open behind him. Lash's shadow is gone from the menu, and his player card after a match shows him instead of just his elbow.",
+        "filesDir": "flowery/v7.3.1",
         "variants": [
           {
             "id": "flowery",

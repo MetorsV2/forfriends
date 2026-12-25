@@ -19,12 +19,12 @@
     "../media/joker_eye_poster.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#joker",
-  "updatedAt": "2026-12-24T01:51:59Z",
+  "updatedAt": "2026-12-25T04:09:01Z",
   "release": {
     "id": "joker-v16",
     "contentRevision": "joker-v16-r1",
     "version": "v16",
-    "publishedAt": "2026-12-24T01:51:59Z",
+    "publishedAt": "2026-12-25T04:09:01Z",
     "changelog": "v16: Joker's face, dagger and gun now show in online matches and lobbies too, and the big name in hero select says JOKER. Known limit: online he does not grin, and the gun and dagger stay in his hands during the glove pull. Includes his model with moving coat, his own animations, English voice, hero select scene, dash splash, level up screen with sound, and hero portraits.",
     "artifacts": [
       {

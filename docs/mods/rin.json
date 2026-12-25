@@ -18,12 +18,12 @@
     "../media/rin.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#rin",
-  "updatedAt": "2026-12-24T01:23:30Z",
+  "updatedAt": "2026-12-25T04:09:01Z",
   "release": {
     "id": "rin-v29",
     "contentRevision": "rin-v29-r1",
     "version": "v29",
-    "publishedAt": "2026-12-24T01:23:30Z",
+    "publishedAt": "2026-12-25T04:09:01Z",
     "changelog": "v29: model fits Drifter's hitbox better (shorter torso and neck, smaller head).",
     "artifacts": [
       {

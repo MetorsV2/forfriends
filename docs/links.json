@@ -79,12 +79,12 @@
         "label": "Flowery",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=flowery&artifact=flowery-lash",
         "default": true,
-        "zip": "./files/flowery/v7.2/flowery_lash.zip",
-        "size": 38011180,
-        "sha256": "55069e02ebdc9ac7bc6636ba0779f1a8a9008288f9d605335073abeffb696020",
-        "vpk": "./files/flowery/v7.2/flowery_lash_dir.vpk",
-        "vpkSize": 44526600,
-        "vpkSha256": "ca935ad99f4ef302b695aa155fc25b27f66cea84d0f22917da65c675fea3b6b0"
+        "zip": "./files/flowery/v7.3.1/flowery_lash.zip",
+        "size": 39587969,
+        "sha256": "42355fdac304bfacc9fc99e602e6cb8b06c769c650f38e29dd0a7889e94b0c13",
+        "vpk": "./files/flowery/v7.3.1/flowery_lash_dir.vpk",
+        "vpkSize": 55336671,
+        "vpkSha256": "a16ccaa833b1b1be23574380797dd3c5d286bb28155b382b7fae0c314e2c69fb"
       }
     ],
     "joker": [

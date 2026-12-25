@@ -19,24 +19,24 @@
     "../media/flowery_omega_poster.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#flowery",
-  "updatedAt": "2026-12-24T01:23:30Z",
+  "updatedAt": "2026-12-25T04:09:01Z",
   "release": {
-    "id": "flowery-v7.2",
-    "contentRevision": "flowery-v7.2-r1",
-    "version": "v7.2",
-    "publishedAt": "2026-12-24T01:23:30Z",
-    "changelog": "v7.2: his hair no longer has big dark red patches, and the small ones on his legs, belly and shoulders are gone. The afterimages have their full hair too.",
+    "id": "flowery-v7.3.1",
+    "contentRevision": "flowery-v7.3.1-r1",
+    "version": "v7.3.1",
+    "publishedAt": "2026-12-25T04:09:01Z",
+    "changelog": "v7.3.1: new hero menu. He walks out from behind a lamppost at night, then strikes his pose while flowers burst open behind him. Lash's shadow is gone from the menu, and his player card after a match shows him instead of just his elbow.",
     "artifacts": [
       {
         "id": "flowery-lash",
         "filename": "flowery_lash.zip",
         "format": "zip",
         "download": {
-          "url": "../files/flowery/v7.2/flowery_lash.zip"
+          "url": "../files/flowery/v7.3.1/flowery_lash.zip"
         },
-        "size": 38011180,
+        "size": 39587969,
         "hashes": {
-          "sha256": "55069e02ebdc9ac7bc6636ba0779f1a8a9008288f9d605335073abeffb696020"
+          "sha256": "42355fdac304bfacc9fc99e602e6cb8b06c769c650f38e29dd0a7889e94b0c13"
         }
       }
     ],
